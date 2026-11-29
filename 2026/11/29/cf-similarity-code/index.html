@@ -1,0 +1,1120 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="协同过滤（Collaborative Filtering）的核心是相似度：先根据用户与物品的交互&#x2F;评分算出”谁和谁像”，再用近邻的偏好做预测。本笔记记录三个最基础的实现：基于用户的 UserCF、基于物品的 ItemCF，以及缓解热门物品相似度虚高的 Swing。代码均为 NumPy &#x2F; pandas 手写，没有用现成推荐库，每个方法都给出输入数据、代码讲解、程序输出和手算过程">
+<meta property="og:type" content="article">
+<meta property="og:title" content="协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/29/cf-similarity-code/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="协同过滤（Collaborative Filtering）的核心是相似度：先根据用户与物品的交互&#x2F;评分算出”谁和谁像”，再用近邻的偏好做预测。本笔记记录三个最基础的实现：基于用户的 UserCF、基于物品的 ItemCF，以及缓解热门物品相似度虚高的 Swing。代码均为 NumPy &#x2F; pandas 手写，没有用现成推荐库，每个方法都给出输入数据、代码讲解、程序输出和手算过程">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-29T02:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-29T14:59:49.091Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="协同过滤">
+<meta property="article:tag" content="相似度">
+<meta property="article:tag" content="UserCF">
+<meta property="article:tag" content="ItemCF">
+<meta property="article:tag" content="Swing">
+<meta property="article:tag" content="项目实战">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/PresonalWeb/css/site-custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-29 10:30" pubdate>
+          2026年11月29日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+
+<aside class="sidebar site-nav-panel">
+  <div class="site-nav-head">文章导航</div>
+  <select id="site-nav-mode">
+    <option value="category">按分类显示</option>
+    <option value="date">按时间显示</option>
+  </select>
+  <input type="text" id="site-nav-search" placeholder="搜索文章标题">
+  <div id="site-nav-groups"></div>
+</aside>
+<script id="site-nav-data" type="application/json">[{"title":"动手学数据分析：Datawhale 开源项目学习笔记","url":"/PresonalWeb/2026/11/29/hands-on-data-analysis/","date":"2026-11-29","category":"搜广推"},{"title":"协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现","url":"/PresonalWeb/2026/11/29/cf-similarity-code/","date":"2026-11-29","category":"搜广推"},{"title":"AI 产品经理的大模型知识地图","url":"/PresonalWeb/2026/11/22/ai-product-manager-llm/","date":"2026-11-22","category":"大模型"},{"title":"深度学习基础：CNN、RNN、LSTM 与激活函数","url":"/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/","date":"2026-11-22","category":"大模型"},{"title":"RAG、Agent 与 LangChain 实践","url":"/PresonalWeb/2026/11/22/llm-rag-agent/","date":"2026-11-22","category":"大模型"},{"title":"Prompt 工程：上下文学习与思维链","url":"/PresonalWeb/2026/11/22/llm-prompt-icl-cot/","date":"2026-11-22","category":"大模型"},{"title":"模型编辑：精准修改大模型知识","url":"/PresonalWeb/2026/11/22/llm-model-editing/","date":"2026-11-22","category":"大模型"},{"title":"PEFT 与 LoRA：大模型高效微调","url":"/PresonalWeb/2026/11/22/llm-peft-lora/","date":"2026-11-22","category":"大模型"},{"title":"LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU","url":"/PresonalWeb/2026/11/22/llm-llama-architecture/","date":"2026-11-22","category":"大模型"},{"title":"三大架构与主流模型演进","url":"/PresonalWeb/2026/11/22/llm-architectures/","date":"2026-11-22","category":"大模型"},{"title":"注意力机制与 Transformer 手写要点","url":"/PresonalWeb/2026/11/22/llm-attention-transformer/","date":"2026-11-22","category":"大模型"},{"title":"扩展法则、涌现能力与解码评测","url":"/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/","date":"2026-11-22","category":"大模型"},{"title":"语言模型基础：从 n-grams 到 Transformer","url":"/PresonalWeb/2026/11/22/llm-language-model-basics/","date":"2026-11-22","category":"大模型"},{"title":"搜广推项目选题参考：一份 DeepSeek 问答记录","url":"/PresonalWeb/2026/11/22/deepseek-project-ideas/","date":"2026-11-22","category":"搜广推"},{"title":"FM 模型：稀疏场景下的特征交叉","url":"/PresonalWeb/2026/11/22/fm-model/","date":"2026-11-22","category":"搜广推"},{"title":"58AI 与 OTTO 推荐竞赛总结","url":"/PresonalWeb/2026/11/22/58-otto-rec/","date":"2026-11-22","category":"搜广推"},{"title":"天池新闻推荐竞赛实战总结","url":"/PresonalWeb/2026/11/22/tianchi-news-rec/","date":"2026-11-22","category":"搜广推"},{"title":"多任务学习：MMoE、CGC、ESMM 与 AITM","url":"/PresonalWeb/2026/11/22/multi-task-learning/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC","url":"/PresonalWeb/2026/11/22/recommendation-metrics/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统特征工程与 Embedding","url":"/PresonalWeb/2026/11/22/feature-engineering-embedding/","date":"2026-11-22","category":"搜广推"},{"title":"粗排与精排：从双塔到 CTR 经典模型","url":"/PresonalWeb/2026/11/22/coarse-fine-ranking/","date":"2026-11-22","category":"搜广推"},{"title":"召回阶段：协同过滤、双塔、负样本与图召回","url":"/PresonalWeb/2026/11/22/recall-strategies/","date":"2026-11-22","category":"搜广推"},{"title":"优化、正则化与损失函数：训练技巧八股总结","url":"/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/","date":"2026-11-22","category":"搜广推"},{"title":"集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM","url":"/PresonalWeb/2026/11/22/ml-ensemble-models/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（二）：KNN 与 SVM","url":"/PresonalWeb/2026/11/22/ml-knn-svm/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯","url":"/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/","date":"2026-11-22","category":"搜广推"},{"title":"机器学习基础：信息论、模型评估与过拟合","url":"/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/","date":"2026-11-22","category":"搜广推"},{"title":"添加CMD到鼠标右键","url":"/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/","date":"2025-01-19","category":""},{"title":"我的第一篇博客","url":"/PresonalWeb/2025/01/17/Hello-World-0/","date":"2025-01-17","category":"搭建个人主页"}]</script>
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>协同过滤（Collaborative Filtering）的核心是相似度：先根据用户与物品的交互&#x2F;评分算出”谁和谁像”，再用近邻的偏好做预测。本笔记记录三个最基础的实现：基于用户的 UserCF、基于物品的 ItemCF，以及缓解热门物品相似度虚高的 Swing。代码均为 NumPy &#x2F; pandas 手写，没有用现成推荐库，每个方法都给出<strong>输入数据、代码讲解、程序输出和手算过程</strong>，便于看清每一步。</p>
+<p>整体数据流：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">用户-物品评分记录  →  两两计算相似度（皮尔逊 / Swing 衰减）  →  取 top-k 近邻  →  加权预测评分 / 召回相似物品<br></code></pre></td></tr></table></figure>
+
+<h2 id="一、基于用户的协同过滤（UserCF）"><a href="#一、基于用户的协同过滤（UserCF）" class="headerlink" title="一、基于用户的协同过滤（UserCF）"></a>一、基于用户的协同过滤（UserCF）</h2><h3 id="1-输入：评分记录"><a href="#1-输入：评分记录" class="headerlink" title="1. 输入：评分记录"></a>1. 输入：评分记录</h3><p>示例数据为 5 个用户对 5 个物品（A–E）的 1–5 分评分，<code>—</code> 表示该用户没有评过：</p>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alice</td>
+<td>5</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>user1</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>user2</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>user3</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>user4</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>目标：预测 Alice 还没打分的物品 E 会给多少分。</p>
+<h3 id="2-相似度计算（代码讲解）"><a href="#2-相似度计算（代码讲解）" class="headerlink" title="2. 相似度计算（代码讲解）"></a>2. 相似度计算（代码讲解）</h3><p>把每个用户在共同评分物品上的评分组成向量，只取两人都评过的物品，再用 <code>np.corrcoef</code> 计算皮尔逊相关系数，取值范围 −1 到 1：越接近 1 偏好越像，越接近 −1 越相反。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np<br><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd<br><br>similarity_matrix = pd.DataFrame(<br>    np.identity(<span class="hljs-built_in">len</span>(user_data)),<br>    index=user_data.keys(), columns=user_data.keys(),<br>)<br><br><span class="hljs-keyword">for</span> u1, items1 <span class="hljs-keyword">in</span> user_data.items():<br>    <span class="hljs-keyword">for</span> u2, items2 <span class="hljs-keyword">in</span> user_data.items():<br>        <span class="hljs-keyword">if</span> u1 == u2:<br>            <span class="hljs-keyword">continue</span><br>        vec1, vec2 = [], []<br>        <span class="hljs-keyword">for</span> item, rating1 <span class="hljs-keyword">in</span> items1.items():<br>            rating2 = items2.get(item, -<span class="hljs-number">1</span>)<br>            <span class="hljs-keyword">if</span> rating2 == -<span class="hljs-number">1</span>:          <span class="hljs-comment"># 只保留两人都评过的物品</span><br>                <span class="hljs-keyword">continue</span><br>            vec1.append(rating1)<br>            vec2.append(rating2)<br>        similarity_matrix[u1][u2] = np.corrcoef(vec1, vec2)[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]<br></code></pre></td></tr></table></figure>
+
+<p><strong>逐段说明：</strong></p>
+<ul>
+<li><code>np.identity</code> 先把对角线（用户自身）置为 1；</li>
+<li>双层遍历两两用户，跳过自己；</li>
+<li><code>items2.get(item, -1)</code> 取不到共同物品就跳过，避免缺评分污染向量；</li>
+<li><code>corrcoef(...)[0][1]</code> 取相关系数矩阵的非对角元。</li>
+</ul>
+<h3 id="3-输出：用户相似度矩阵"><a href="#3-输出：用户相似度矩阵" class="headerlink" title="3. 输出：用户相似度矩阵"></a>3. 输出：用户相似度矩阵</h3><p>程序运行后打印出的相似度矩阵（保留 6 位小数）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Alice</th>
+<th>user1</th>
+<th>user2</th>
+<th>user3</th>
+<th>user4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Alice</strong></td>
+<td>1.000000</td>
+<td>0.852803</td>
+<td>0.707107</td>
+<td>0.000000</td>
+<td>−0.792118</td>
+</tr>
+<tr>
+<td><strong>user1</strong></td>
+<td>0.852803</td>
+<td>1.000000</td>
+<td>0.467707</td>
+<td>0.489956</td>
+<td>−0.900149</td>
+</tr>
+<tr>
+<td><strong>user2</strong></td>
+<td>0.707107</td>
+<td>0.467707</td>
+<td>1.000000</td>
+<td>−0.161165</td>
+<td>−0.466569</td>
+</tr>
+<tr>
+<td><strong>user3</strong></td>
+<td>0.000000</td>
+<td>0.489956</td>
+<td>−0.161165</td>
+<td>1.000000</td>
+<td>−0.641503</td>
+</tr>
+<tr>
+<td><strong>user4</strong></td>
+<td>−0.792118</td>
+<td>−0.900149</td>
+<td>−0.466569</td>
+<td>−0.641503</td>
+<td>1.000000</td>
+</tr>
+</tbody></table>
+<p>可以看到 Alice 与 user1（0.853）、user2（0.707）最像，与 user4 明显负相关。</p>
+<h3 id="4-近邻选取"><a href="#4-近邻选取" class="headerlink" title="4. 近邻选取"></a>4. 近邻选取</h3><p>去掉用户自身后，按相似度降序取前 <code>k=2</code> 个近邻：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs python">target_user = <span class="hljs-string">&#x27;Alice&#x27;</span><br>num = <span class="hljs-number">2</span><br>sim_users = similarity_matrix[target_user].sort_values(ascending=<span class="hljs-literal">False</span>)[<span class="hljs-number">1</span>:num+<span class="hljs-number">1</span>].index.tolist()<br></code></pre></td></tr></table></figure>
+
+<p><strong>输出：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">与用户Alice最相似的2个用户为：[&#x27;user1&#x27;, &#x27;user2&#x27;]<br></code></pre></td></tr></table></figure>
+
+<h3 id="5-评分预测：两种口径"><a href="#5-评分预测：两种口径" class="headerlink" title="5. 评分预测：两种口径"></a>5. 评分预测：两种口径</h3><p><strong>（1）朴素加权</strong>——直接用相似度对近邻评分加权平均：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs python">pred = (user1[<span class="hljs-string">&#x27;E&#x27;</span>] * sim(Alice, user1) + user2[<span class="hljs-string">&#x27;E&#x27;</span>] * sim(Alice, user2)) \<br>       / (sim(Alice, user1) + sim(Alice, user2))<br></code></pre></td></tr></table></figure>
+
+<p>代入近邻对 E 的评分（user1&#x3D;3，user2&#x3D;5）与相似度（0.852803、0.707107）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">输出：3.9066<br></code></pre></td></tr></table></figure>
+
+<p><strong>（2）均值中心化加权</strong>——不同用户打分尺度不一样（有人偏宽松、有人偏严格），先减去各自平均分，用”偏离自身均值的幅度”加权，最后加回目标用户的平均分：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs python">weighted_scores = <span class="hljs-number">0.</span><br>corr_values_sum = <span class="hljs-number">0.</span><br>target_item = <span class="hljs-string">&#x27;E&#x27;</span><br><br><span class="hljs-keyword">for</span> user <span class="hljs-keyword">in</span> sim_users:<br>    corr_value = similarity_matrix[target_user][user]<br>    user_mean_rating = np.mean(<span class="hljs-built_in">list</span>(user_data[user].values()))<br>    weighted_scores += corr_value * (user_data[user][target_item] - user_mean_rating)<br>    corr_values_sum += corr_value<br><br>target_user_mean_rating = np.mean(<span class="hljs-built_in">list</span>(user_data[target_user].values()))<br>target_item_pred = target_user_mean_rating + weighted_scores / corr_values_sum<br></code></pre></td></tr></table></figure>
+
+<p>各用户平均分与相似度：</p>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>平均分</th>
+<th>与 Alice 相似度</th>
+<th>对 E 评分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alice</td>
+<td>4.00</td>
+<td>—</td>
+<td>未评分</td>
+</tr>
+<tr>
+<td>user1</td>
+<td>2.40</td>
+<td>0.852803</td>
+<td>3</td>
+</tr>
+<tr>
+<td>user2</td>
+<td>3.80</td>
+<td>0.707107</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p><strong>输出：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">用户Alice对物品E的预测评分为：4.87198<br></code></pre></td></tr></table></figure>
+
+<p>两种口径结果不同（3.91 vs 4.87）：朴素加权把 user2 偏高的打分尺度直接带了进来；中心化后消除了打分松紧的影响，结果更贴近 Alice 自己的平均水平再往上调。</p>
+<h3 id="6-示意：UserCF-的近邻关系"><a href="#6-示意：UserCF-的近邻关系" class="headerlink" title="6. 示意：UserCF 的近邻关系"></a>6. 示意：UserCF 的近邻关系</h3><svg viewBox="0 0 640 220" width="100%" role="img" aria-label="UserCF 示意图">
+  <defs>
+    <style>
+      .u-node{fill:#eef3f8;stroke:#34618f;stroke-width:1.5}
+      .i-node{fill:#f7f3ea;stroke:#8a7a4a;stroke-width:1.5}
+      .lbl{font:13px sans-serif;fill:#22252a;text-anchor:middle}
+      .lnk{stroke:#9aa7b3;stroke-width:1.4;fill:none}
+    </style>
+  </defs>
+  <rect x="30" y="80" width="120" height="60" rx="10" class="u-node"/>
+  <text x="90" y="115" class="lbl">目标用户 Alice</text>
+  <rect x="260" y="30" width="120" height="56" rx="10" class="u-node"/>
+  <text x="320" y="63" class="lbl">近邻 user1</text>
+  <rect x="260" y="134" width="120" height="56" rx="10" class="u-node"/>
+  <text x="320" y="167" class="lbl">近邻 user2</text>
+  <rect x="500" y="80" width="110" height="60" rx="10" class="i-node"/>
+  <text x="555" y="115" class="lbl">物品 E</text>
+  <path d="M150 100 L260 58" class="lnk"/>
+  <path d="M150 120 L260 162" class="lnk"/>
+  <path d="M380 58 L500 100" class="lnk"/>
+  <path d="M380 162 L500 120" class="lnk"/>
+</svg>
+
+<h2 id="二、基于物品的协同过滤（ItemCF）"><a href="#二、基于物品的协同过滤（ItemCF）" class="headerlink" title="二、基于物品的协同过滤（ItemCF）"></a>二、基于物品的协同过滤（ItemCF）</h2><h3 id="1-输入：物品视角的评分表"><a href="#1-输入：物品视角的评分表" class="headerlink" title="1. 输入：物品视角的评分表"></a>1. 输入：物品视角的评分表</h3><p>ItemCF 把视角换到物品上：每一行是一个物品，向量由各用户对它的评分组成。数据与 UserCF 同源，只是转置了行列：</p>
+<table>
+<thead>
+<tr>
+<th>物品</th>
+<th>Alice</th>
+<th>user1</th>
+<th>user2</th>
+<th>user3</th>
+<th>user4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>5.0</td>
+<td>3.0</td>
+<td>4.0</td>
+<td>3.0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>4.0</td>
+<td>2.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>5.0</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>E</td>
+<td>—</td>
+<td>3.0</td>
+<td>5.0</td>
+<td>4.0</td>
+<td>1.0</td>
+</tr>
+</tbody></table>
+<p>目标：找出与物品 E 最像、且 Alice 已经评过的物品，作为给 Alice 推荐 E 的参照。</p>
+<h3 id="2-相似度计算与输出"><a href="#2-相似度计算与输出" class="headerlink" title="2. 相似度计算与输出"></a>2. 相似度计算与输出</h3><p>物品之间同样用皮尔逊相关系数，向量是”各用户对该物品的评分”：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">for</span> i1, users1 <span class="hljs-keyword">in</span> item_data.items():<br>    <span class="hljs-keyword">for</span> i2, users2 <span class="hljs-keyword">in</span> item_data.items():<br>        <span class="hljs-keyword">if</span> i1 == i2:<br>            <span class="hljs-keyword">continue</span><br>        vec1, vec2 = [], []<br>        <span class="hljs-keyword">for</span> user, rating1 <span class="hljs-keyword">in</span> users1.items():<br>            rating2 = users2.get(user, -<span class="hljs-number">1</span>)<br>            <span class="hljs-keyword">if</span> rating2 == -<span class="hljs-number">1</span>:<br>                <span class="hljs-keyword">continue</span><br>            vec1.append(rating1)<br>            vec2.append(rating2)<br>        similarity_matrix[i1][i2] = np.corrcoef(vec1, vec2)[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]<br></code></pre></td></tr></table></figure>
+
+<p>程序输出的物品相似度矩阵：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>1.000000</td>
+<td>−0.476731</td>
+<td>−0.123091</td>
+<td>0.532181</td>
+<td>0.969458</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>−0.476731</td>
+<td>1.000000</td>
+<td>0.645497</td>
+<td>−0.310087</td>
+<td>−0.478091</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>−0.123091</td>
+<td>0.645497</td>
+<td>1.000000</td>
+<td>−0.720577</td>
+<td>−0.427618</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>0.532181</td>
+<td>−0.310087</td>
+<td>−0.720577</td>
+<td>1.000000</td>
+<td>0.581675</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>0.969458</td>
+<td>−0.478091</td>
+<td>−0.427618</td>
+<td>0.581675</td>
+<td>1.000000</td>
+</tr>
+</tbody></table>
+<h3 id="3-相似物品选取"><a href="#3-相似物品选取" class="headerlink" title="3. 相似物品选取"></a>3. 相似物品选取</h3><p>按与 E 的相似度降序排列，同时排除 Alice 没评过的物品，取前 <code>k=2</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python">sim_items = []<br>sim_items_list = similarity_matrix[target_item].sort_values(ascending=<span class="hljs-literal">False</span>).index.tolist()<br><span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> sim_items_list:<br>    <span class="hljs-keyword">if</span> target_user <span class="hljs-keyword">in</span> item_data[item]:   <span class="hljs-comment"># 只保留目标用户已评过的物品</span><br>        sim_items.append(item)<br>    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(sim_items) == num:<br>        <span class="hljs-keyword">break</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>输出：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">与物品E最相似的2个物品为：[&#x27;A&#x27;, &#x27;D&#x27;]<br></code></pre></td></tr></table></figure>
+
+<p>即 E 的偏好与 A（相似度 0.969）、D（0.582）最接近；Alice 给 A 打了 5、给 D 打了 4，据此可以推断她对 E 的接受度也偏高。</p>
+<h3 id="4-UserCF-与-ItemCF-的差别"><a href="#4-UserCF-与-ItemCF-的差别" class="headerlink" title="4. UserCF 与 ItemCF 的差别"></a>4. UserCF 与 ItemCF 的差别</h3><p>两者的相似度矩阵都是对称的，差别只在于：</p>
+<ul>
+<li><strong>UserCF</strong>：以用户为行，聚合的是”和你像的人”的偏好，适合用户规模不大、兴趣扩散明显的场景；</li>
+<li><strong>ItemCF</strong>：以物品为行，聚合的是”和你喜欢过的东西”相似的物品，物品相对稳定时线上最常用。</li>
+</ul>
+<h2 id="三、Swing-相似度"><a href="#三、Swing-相似度" class="headerlink" title="三、Swing 相似度"></a>三、Swing 相似度</h2><h3 id="1-要解决的问题"><a href="#1-要解决的问题" class="headerlink" title="1. 要解决的问题"></a>1. 要解决的问题</h3><p>物品被很多用户共同交互时，普通共现相似度容易把热门物品之间的相似度抬得过高。Swing 的思路是：对一对物品 <code>(i, j)</code>，考察同时交互过它们的用户对 <code>(u, v)</code>；如果这两个用户本身的兴趣交集越小（共同交互的物品越少），这对用户对物品相似度的贡献就越可信，相应做衰减。</p>
+<h3 id="2-输入格式与倒排表"><a href="#2-输入格式与倒排表" class="headerlink" title="2. 输入格式与倒排表"></a>2. 输入格式与倒排表</h3><p>输入是三列的交互记录文件（制表符分隔）：<code>userid, itemid, rate</code>：</p>
+<table>
+<thead>
+<tr>
+<th>userid</th>
+<th>itemid</th>
+<th>rate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>u1</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>u1</td>
+<td>B</td>
+<td>1</td>
+</tr>
+<tr>
+<td>u2</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>u2</td>
+<td>B</td>
+<td>1</td>
+</tr>
+<tr>
+<td>u3</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>u3</td>
+<td>B</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>先从记录构建两张倒排表：<code>u_items</code>（用户 → 交互过的物品集合）、<code>i_users</code>（物品 → 交互过的用户集合）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_uitems_iusers</span>(<span class="hljs-params">train</span>):<br>    u_items, i_users = <span class="hljs-built_in">dict</span>(), <span class="hljs-built_in">dict</span>()<br>    <span class="hljs-keyword">for</span> index, row <span class="hljs-keyword">in</span> train.iterrows():<br>        u_items.setdefault(row[<span class="hljs-string">&quot;userid&quot;</span>], <span class="hljs-built_in">set</span>())<br>        i_users.setdefault(row[<span class="hljs-string">&quot;itemid&quot;</span>], <span class="hljs-built_in">set</span>())<br>        u_items[row[<span class="hljs-string">&quot;userid&quot;</span>]].add(row[<span class="hljs-string">&quot;itemid&quot;</span>])<br>        i_users[row[<span class="hljs-string">&quot;itemid&quot;</span>]].add(row[<span class="hljs-string">&quot;userid&quot;</span>])<br>    <span class="hljs-keyword">return</span> u_items, i_users<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-计算公式与代码"><a href="#3-计算公式与代码" class="headerlink" title="3. 计算公式与代码"></a>3. 计算公式与代码</h3><p>对物品 <code>i, j</code> 取共同用户，再两两组成用户对 <code>(u, v)</code>；每对的贡献为 <code>1 / (α + u、v 共同交互的物品数)</code>，累加得到物品相似度，最后按分数排序保留 top-k：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations<br><br>alpha = <span class="hljs-number">0.5</span><br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">swing_model</span>(<span class="hljs-params">u_items, i_users</span>):<br>    item_pairs = <span class="hljs-built_in">list</span>(combinations(i_users.keys(), <span class="hljs-number">2</span>))<br>    item_sim_dict = <span class="hljs-built_in">dict</span>()<br>    <span class="hljs-keyword">for</span> (i, j) <span class="hljs-keyword">in</span> item_pairs:<br>        user_pairs = <span class="hljs-built_in">list</span>(combinations(i_users[i] &amp; i_users[j], <span class="hljs-number">2</span>))<br>        result = <span class="hljs-number">0</span><br>        <span class="hljs-keyword">for</span> (u, v) <span class="hljs-keyword">in</span> user_pairs:<br>            result += <span class="hljs-number">1</span> / (alpha + <span class="hljs-built_in">len</span>(u_items[u] &amp; u_items[v]))<br>        <span class="hljs-keyword">if</span> result != <span class="hljs-number">0</span>:<br>            item_sim_dict.setdefault(i, <span class="hljs-built_in">dict</span>())<br>            item_sim_dict[i][j] = <span class="hljs-built_in">format</span>(result, <span class="hljs-string">&#x27;.6f&#x27;</span>)<br>    <span class="hljs-keyword">return</span> item_sim_dict<br></code></pre></td></tr></table></figure>
+
+<p><strong>逐段说明：</strong></p>
+<ul>
+<li><code>combinations(i_users.keys(), 2)</code> 枚举所有物品对；</li>
+<li><code>i_users[i] &amp; i_users[j]</code> 取同时交互过两件物品的共同用户；</li>
+<li>再对共同用户两两配对；</li>
+<li>分母 <code>α + 共同物品数</code>：两个用户兴趣越重叠，这对用户的判别力越弱，贡献被压得越低。</li>
+</ul>
+<h3 id="4-手工算例（输入-→-输出）"><a href="#4-手工算例（输入-→-输出）" class="headerlink" title="4. 手工算例（输入 → 输出）"></a>4. 手工算例（输入 → 输出）</h3><p>设三个用户的交互物品集合为：</p>
+<ul>
+<li>u1 &#x3D; {A, B, C}</li>
+<li>u2 &#x3D; {A, B, D}</li>
+<li>u3 &#x3D; {A, B, C, D}</li>
+</ul>
+<p>物品 A、B 的共同用户是 {u1, u2, u3}，组成三对用户，<code>α = 0.5</code>：</p>
+<table>
+<thead>
+<tr>
+<th>用户对</th>
+<th>共同物品</th>
+<th>共同物品数</th>
+<th>贡献 <code>1/(0.5+数)</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(u1, u2)</td>
+<td>{A, B}</td>
+<td>2</td>
+<td>0.4000</td>
+</tr>
+<tr>
+<td>(u1, u3)</td>
+<td>{A, B, C}</td>
+<td>3</td>
+<td>0.2857</td>
+</tr>
+<tr>
+<td>(u2, u3)</td>
+<td>{A, B, D}</td>
+<td>3</td>
+<td>0.2857</td>
+</tr>
+</tbody></table>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">Swing(A, B) = 0.4000 + 0.2857 + 0.2857 = 0.9714<br></code></pre></td></tr></table></figure>
+
+<p>可见兴趣高度重合的用户对（u3 与 u1、u3 与 u2）贡献被衰减到 0.2857，而兴趣交集较小的 (u1, u2) 贡献更高——这正是 Swing 抑制热门物品虚高相似度的机制。</p>
+<h3 id="5-示意：Swing-的用户对衰减"><a href="#5-示意：Swing-的用户对衰减" class="headerlink" title="5. 示意：Swing 的用户对衰减"></a>5. 示意：Swing 的用户对衰减</h3><svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Swing 示意图">
+  <defs>
+    <style>
+      .it{fill:#f7f3ea;stroke:#8a7a4a;stroke-width:1.5}
+      .us{fill:#eef3f8;stroke:#34618f;stroke-width:1.5}
+      .l{font:13px sans-serif;fill:#22252a;text-anchor:middle}
+      .c{stroke:#9aa7b3;stroke-width:1.3;fill:none}
+    </style>
+  </defs>
+  <rect x="250" y="20" width="140" height="50" rx="10" class="it"/><text x="320" y="50" class="l">物品 A、B</text>
+  <rect x="60" y="150" width="130" height="50" rx="10" class="us"/><text x="125" y="180" class="l">u1={A,B,C}</text>
+  <rect x="255" y="150" width="130" height="50" rx="10" class="us"/><text x="320" y="180" class="l">u2={A,B,D}</text>
+  <rect x="450" y="150" width="130" height="50" rx="10" class="us"/><text x="515" y="180" class="l">u3={A,B,C,D}</text>
+  <path d="M300 70 L125 150" class="c"/>
+  <path d="M320 70 L320 150" class="c"/>
+  <path d="M340 70 L515 150" class="c"/>
+</svg>
+
+<h2 id="四、小结"><a href="#四、小结" class="headerlink" title="四、小结"></a>四、小结</h2><ul>
+<li><strong>UserCF</strong>：适合用户规模不大、兴趣扩散明显的场景，推荐结果偏向”和你相似的人喜欢什么”。</li>
+<li><strong>ItemCF</strong>：适合物品相对稳定的场景，推荐结果偏向”和你喜欢过的东西相似的是什么”，线上落地最常见。</li>
+<li><strong>Swing</strong>：在共现基础上引入用户对兴趣交集的衰减，缓解热门物品相似度虚高的问题，常作为物品相似度的改进项。</li>
+</ul>
+<p>这三个实现都基于小规模示例数据，重点在理解相似度构造与近邻聚合的流程；落到真实数据上还要处理评分稀疏、冷启动、相似度归一化与线上召回效率等问题。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/" class="category-chain-item">项目实战</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4/" class="print-no-link">#协同过滤</a>
+      
+        <a href="/PresonalWeb/tags/%E7%9B%B8%E4%BC%BC%E5%BA%A6/" class="print-no-link">#相似度</a>
+      
+        <a href="/PresonalWeb/tags/UserCF/" class="print-no-link">#UserCF</a>
+      
+        <a href="/PresonalWeb/tags/ItemCF/" class="print-no-link">#ItemCF</a>
+      
+        <a href="/PresonalWeb/tags/Swing/" class="print-no-link">#Swing</a>
+      
+        <a href="/PresonalWeb/tags/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/" class="print-no-link">#项目实战</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/29/cf-similarity-code/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/29/hands-on-data-analysis/" title="动手学数据分析：Datawhale 开源项目学习笔记">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">动手学数据分析：Datawhale 开源项目学习笔记</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ai-product-manager-llm/" title="AI 产品经理的大模型知识地图">
+                        <span class="hidden-mobile">AI 产品经理的大模型知识地图</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/PresonalWeb/js/site-custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

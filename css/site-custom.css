@@ -1,0 +1,193 @@
+/* ============================================================
+   站点自定义样式：卡片化列表 / 字体 / 文章导航侧栏
+   加载顺序在主题 main.css 之后，可覆盖主题默认样式
+   ============================================================ */
+
+/* ---------- 字体 ---------- */
+/* 标题：微软雅黑 */
+body,
+h1, h2, h3, h4, h5, h6,
+.index-header,
+#seo-header,
+.post-title,
+.navbar .nav-link,
+.sidebar .sidebar-title,
+.site-nav-head,
+.card-title {
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif;
+}
+
+/* 正文：仿宋 */
+body,
+.markdown-body,
+.index-excerpt,
+.index-info,
+.post-metas,
+.index-btm,
+.sidebar,
+.site-nav-panel,
+article p,
+article li {
+  font-family: "FangSong", "STFangsong", "仿宋", "FangSong_GB2312", serif;
+}
+
+/* 代码与命令行保持等宽，不随正文改字体 */
+code, pre, kbd, samp, .highlight, .code-widget {
+  font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+}
+
+/* ---------- 首页 / 归档列表卡片化 ---------- */
+.index-card {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 2px 10px rgba(31, 35, 42, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.index-card:hover {
+  border-color: #d6d3c9;
+  box-shadow: 0 8px 22px rgba(31, 35, 42, 0.12);
+  transform: translateY(-2px);
+}
+
+.index-card .index-header {
+  margin-top: 0.25rem;
+}
+
+.index-card .index-excerpt {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* 归档页列表同样卡片化 */
+.archive-list .archive-post,
+.category-list .archive-post,
+.tag-list .archive-post {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 1px 6px rgba(31, 35, 42, 0.05);
+}
+
+/* ---------- 文章页左侧导航面板 ---------- */
+.site-nav-panel {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  padding: 1rem 0.9rem;
+  box-shadow: 0 1px 6px rgba(31, 35, 42, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.site-nav-head {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-color, #22252a);
+}
+
+.site-nav-panel select,
+.site-nav-panel input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #d9d6cd;
+  border-radius: 8px;
+  background: #faf9f6;
+  color: var(--text-color, #22252a);
+  margin-bottom: 0.6rem;
+  outline: none;
+}
+
+.site-nav-panel select:focus,
+.site-nav-panel input[type="text"]:focus {
+  border-color: #34618f;
+}
+
+.site-nav-groups {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.site-nav-group {
+  margin-bottom: 0.35rem;
+}
+
+.site-nav-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-color, #22252a);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.site-nav-group-title:hover {
+  background: #f2f0ea;
+}
+
+.site-nav-group-title .arrow {
+  font-size: 0.7rem;
+  transition: transform 0.15s ease;
+  color: var(--sec-text-color, #6b6f76);
+}
+
+.site-nav-group.collapsed .site-nav-group-title .arrow {
+  transform: rotate(-90deg);
+}
+
+.site-nav-items {
+  display: none;
+  padding: 0.15rem 0 0.4rem 0.5rem;
+}
+
+.site-nav-group.expanded .site-nav-items {
+  display: block;
+}
+
+.site-nav-items a {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 0.35rem 0.5rem;
+  border-radius: 7px;
+  color: var(--sec-text-color, #6b6f76);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.site-nav-items a:hover {
+  background: #f2f0ea;
+  color: var(--text-color, #22252a);
+}
+
+.site-nav-items a.current {
+  color: #34618f;
+  font-weight: 700;
+}
+
+.site-nav-empty {
+  font-size: 0.8rem;
+  color: var(--sec-text-color, #6b6f76);
+  padding: 0.5rem 0.25rem;
+}
+
+/* 窄屏隐藏左栏时不影响布局 */
+@media (max-width: 991.98px) {
+  .site-nav-panel {
+    display: none;
+  }
+}

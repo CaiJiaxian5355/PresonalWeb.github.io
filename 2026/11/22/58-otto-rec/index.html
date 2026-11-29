@@ -71,6 +71,10 @@
 
 
 
+  
+<link rel="stylesheet" href="/PresonalWeb/css/site-custom.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
@@ -267,6 +271,18 @@
   <div class="row nomargin-x">
     <div class="side-col d-none d-lg-block col-lg-2">
       
+
+
+<aside class="sidebar site-nav-panel">
+  <div class="site-nav-head">文章导航</div>
+  <select id="site-nav-mode">
+    <option value="category">按分类显示</option>
+    <option value="date">按时间显示</option>
+  </select>
+  <input type="text" id="site-nav-search" placeholder="搜索文章标题">
+  <div id="site-nav-groups"></div>
+</aside>
+<script id="site-nav-data" type="application/json">[{"title":"动手学数据分析：Datawhale 开源项目学习笔记","url":"/PresonalWeb/2026/11/29/hands-on-data-analysis/","date":"2026-11-29","category":"搜广推"},{"title":"协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现","url":"/PresonalWeb/2026/11/29/cf-similarity-code/","date":"2026-11-29","category":"搜广推"},{"title":"AI 产品经理的大模型知识地图","url":"/PresonalWeb/2026/11/22/ai-product-manager-llm/","date":"2026-11-22","category":"大模型"},{"title":"深度学习基础：CNN、RNN、LSTM 与激活函数","url":"/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/","date":"2026-11-22","category":"大模型"},{"title":"RAG、Agent 与 LangChain 实践","url":"/PresonalWeb/2026/11/22/llm-rag-agent/","date":"2026-11-22","category":"大模型"},{"title":"Prompt 工程：上下文学习与思维链","url":"/PresonalWeb/2026/11/22/llm-prompt-icl-cot/","date":"2026-11-22","category":"大模型"},{"title":"模型编辑：精准修改大模型知识","url":"/PresonalWeb/2026/11/22/llm-model-editing/","date":"2026-11-22","category":"大模型"},{"title":"PEFT 与 LoRA：大模型高效微调","url":"/PresonalWeb/2026/11/22/llm-peft-lora/","date":"2026-11-22","category":"大模型"},{"title":"LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU","url":"/PresonalWeb/2026/11/22/llm-llama-architecture/","date":"2026-11-22","category":"大模型"},{"title":"三大架构与主流模型演进","url":"/PresonalWeb/2026/11/22/llm-architectures/","date":"2026-11-22","category":"大模型"},{"title":"注意力机制与 Transformer 手写要点","url":"/PresonalWeb/2026/11/22/llm-attention-transformer/","date":"2026-11-22","category":"大模型"},{"title":"扩展法则、涌现能力与解码评测","url":"/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/","date":"2026-11-22","category":"大模型"},{"title":"语言模型基础：从 n-grams 到 Transformer","url":"/PresonalWeb/2026/11/22/llm-language-model-basics/","date":"2026-11-22","category":"大模型"},{"title":"搜广推项目选题参考：一份 DeepSeek 问答记录","url":"/PresonalWeb/2026/11/22/deepseek-project-ideas/","date":"2026-11-22","category":"搜广推"},{"title":"FM 模型：稀疏场景下的特征交叉","url":"/PresonalWeb/2026/11/22/fm-model/","date":"2026-11-22","category":"搜广推"},{"title":"58AI 与 OTTO 推荐竞赛总结","url":"/PresonalWeb/2026/11/22/58-otto-rec/","date":"2026-11-22","category":"搜广推"},{"title":"天池新闻推荐竞赛实战总结","url":"/PresonalWeb/2026/11/22/tianchi-news-rec/","date":"2026-11-22","category":"搜广推"},{"title":"多任务学习：MMoE、CGC、ESMM 与 AITM","url":"/PresonalWeb/2026/11/22/multi-task-learning/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC","url":"/PresonalWeb/2026/11/22/recommendation-metrics/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统特征工程与 Embedding","url":"/PresonalWeb/2026/11/22/feature-engineering-embedding/","date":"2026-11-22","category":"搜广推"},{"title":"粗排与精排：从双塔到 CTR 经典模型","url":"/PresonalWeb/2026/11/22/coarse-fine-ranking/","date":"2026-11-22","category":"搜广推"},{"title":"召回阶段：协同过滤、双塔、负样本与图召回","url":"/PresonalWeb/2026/11/22/recall-strategies/","date":"2026-11-22","category":"搜广推"},{"title":"优化、正则化与损失函数：训练技巧八股总结","url":"/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/","date":"2026-11-22","category":"搜广推"},{"title":"集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM","url":"/PresonalWeb/2026/11/22/ml-ensemble-models/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（二）：KNN 与 SVM","url":"/PresonalWeb/2026/11/22/ml-knn-svm/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯","url":"/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/","date":"2026-11-22","category":"搜广推"},{"title":"机器学习基础：信息论、模型评估与过拟合","url":"/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/","date":"2026-11-22","category":"搜广推"},{"title":"添加CMD到鼠标右键","url":"/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/","date":"2025-01-19","category":""},{"title":"我的第一篇博客","url":"/PresonalWeb/2025/01/17/Hello-World-0/","date":"2025-01-17","category":"搭建个人主页"}]</script>
 
     </div>
 
@@ -678,6 +694,10 @@
   <script  src="/PresonalWeb/js/local-search.js" ></script>
 
 
+
+
+  
+<script src="/PresonalWeb/js/site-custom.js"></script>
 
 
 

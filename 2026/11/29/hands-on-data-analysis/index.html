@@ -1,0 +1,1027 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="这是 Datawhale 开源的「动手学数据分析」（hands-on data analysis）项目，以项目为主线把知识点嵌进实战练习：每个模块都配 Jupyter Notebook，留有需要完成的任务和引导提示，配套 CSV 数据，边敲代码边理解数据分析的完整流程。项目的实战任务是泰坦尼克号存活预测：输入乘客信息，输出每位乘客是否获救（0&#x2F;1）以及预测概率。笔记按三个单元记录输入数据">
+<meta property="og:type" content="article">
+<meta property="og:title" content="动手学数据分析：Datawhale 开源项目学习笔记">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/29/hands-on-data-analysis/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="这是 Datawhale 开源的「动手学数据分析」（hands-on data analysis）项目，以项目为主线把知识点嵌进实战练习：每个模块都配 Jupyter Notebook，留有需要完成的任务和引导提示，配套 CSV 数据，边敲代码边理解数据分析的完整流程。项目的实战任务是泰坦尼克号存活预测：输入乘客信息，输出每位乘客是否获救（0&#x2F;1）以及预测概率。笔记按三个单元记录输入数据">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://caijiaxian5355.github.io/PresonalWeb/img/sklearn-map.png">
+<meta property="og:image" content="https://caijiaxian5355.github.io/PresonalWeb/img/cv-fold.png">
+<meta property="og:image" content="https://caijiaxian5355.github.io/PresonalWeb/img/confusion-matrix.png">
+<meta property="og:image" content="https://caijiaxian5355.github.io/PresonalWeb/img/metrics-formula.png">
+<meta property="article:published_time" content="2026-11-29T03:10:00.000Z">
+<meta property="article:modified_time" content="2026-11-29T15:00:38.693Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="项目实战">
+<meta property="article:tag" content="数据分析">
+<meta property="article:tag" content="pandas">
+<meta property="article:tag" content="numpy">
+<meta property="article:tag" content="sklearn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://caijiaxian5355.github.io/PresonalWeb/img/sklearn-map.png">
+  
+  
+  
+  <title>动手学数据分析：Datawhale 开源项目学习笔记 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/PresonalWeb/css/site-custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="动手学数据分析：Datawhale 开源项目学习笔记"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-29 11:10" pubdate>
+          2026年11月29日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          13 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+
+<aside class="sidebar site-nav-panel">
+  <div class="site-nav-head">文章导航</div>
+  <select id="site-nav-mode">
+    <option value="category">按分类显示</option>
+    <option value="date">按时间显示</option>
+  </select>
+  <input type="text" id="site-nav-search" placeholder="搜索文章标题">
+  <div id="site-nav-groups"></div>
+</aside>
+<script id="site-nav-data" type="application/json">[{"title":"动手学数据分析：Datawhale 开源项目学习笔记","url":"/PresonalWeb/2026/11/29/hands-on-data-analysis/","date":"2026-11-29","category":"搜广推"},{"title":"协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现","url":"/PresonalWeb/2026/11/29/cf-similarity-code/","date":"2026-11-29","category":"搜广推"},{"title":"AI 产品经理的大模型知识地图","url":"/PresonalWeb/2026/11/22/ai-product-manager-llm/","date":"2026-11-22","category":"大模型"},{"title":"深度学习基础：CNN、RNN、LSTM 与激活函数","url":"/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/","date":"2026-11-22","category":"大模型"},{"title":"RAG、Agent 与 LangChain 实践","url":"/PresonalWeb/2026/11/22/llm-rag-agent/","date":"2026-11-22","category":"大模型"},{"title":"Prompt 工程：上下文学习与思维链","url":"/PresonalWeb/2026/11/22/llm-prompt-icl-cot/","date":"2026-11-22","category":"大模型"},{"title":"模型编辑：精准修改大模型知识","url":"/PresonalWeb/2026/11/22/llm-model-editing/","date":"2026-11-22","category":"大模型"},{"title":"PEFT 与 LoRA：大模型高效微调","url":"/PresonalWeb/2026/11/22/llm-peft-lora/","date":"2026-11-22","category":"大模型"},{"title":"LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU","url":"/PresonalWeb/2026/11/22/llm-llama-architecture/","date":"2026-11-22","category":"大模型"},{"title":"三大架构与主流模型演进","url":"/PresonalWeb/2026/11/22/llm-architectures/","date":"2026-11-22","category":"大模型"},{"title":"注意力机制与 Transformer 手写要点","url":"/PresonalWeb/2026/11/22/llm-attention-transformer/","date":"2026-11-22","category":"大模型"},{"title":"扩展法则、涌现能力与解码评测","url":"/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/","date":"2026-11-22","category":"大模型"},{"title":"语言模型基础：从 n-grams 到 Transformer","url":"/PresonalWeb/2026/11/22/llm-language-model-basics/","date":"2026-11-22","category":"大模型"},{"title":"搜广推项目选题参考：一份 DeepSeek 问答记录","url":"/PresonalWeb/2026/11/22/deepseek-project-ideas/","date":"2026-11-22","category":"搜广推"},{"title":"FM 模型：稀疏场景下的特征交叉","url":"/PresonalWeb/2026/11/22/fm-model/","date":"2026-11-22","category":"搜广推"},{"title":"58AI 与 OTTO 推荐竞赛总结","url":"/PresonalWeb/2026/11/22/58-otto-rec/","date":"2026-11-22","category":"搜广推"},{"title":"天池新闻推荐竞赛实战总结","url":"/PresonalWeb/2026/11/22/tianchi-news-rec/","date":"2026-11-22","category":"搜广推"},{"title":"多任务学习：MMoE、CGC、ESMM 与 AITM","url":"/PresonalWeb/2026/11/22/multi-task-learning/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC","url":"/PresonalWeb/2026/11/22/recommendation-metrics/","date":"2026-11-22","category":"搜广推"},{"title":"推荐系统特征工程与 Embedding","url":"/PresonalWeb/2026/11/22/feature-engineering-embedding/","date":"2026-11-22","category":"搜广推"},{"title":"粗排与精排：从双塔到 CTR 经典模型","url":"/PresonalWeb/2026/11/22/coarse-fine-ranking/","date":"2026-11-22","category":"搜广推"},{"title":"召回阶段：协同过滤、双塔、负样本与图召回","url":"/PresonalWeb/2026/11/22/recall-strategies/","date":"2026-11-22","category":"搜广推"},{"title":"优化、正则化与损失函数：训练技巧八股总结","url":"/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/","date":"2026-11-22","category":"搜广推"},{"title":"集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM","url":"/PresonalWeb/2026/11/22/ml-ensemble-models/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（二）：KNN 与 SVM","url":"/PresonalWeb/2026/11/22/ml-knn-svm/","date":"2026-11-22","category":"搜广推"},{"title":"经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯","url":"/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/","date":"2026-11-22","category":"搜广推"},{"title":"机器学习基础：信息论、模型评估与过拟合","url":"/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/","date":"2026-11-22","category":"搜广推"},{"title":"添加CMD到鼠标右键","url":"/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/","date":"2025-01-19","category":""},{"title":"我的第一篇博客","url":"/PresonalWeb/2025/01/17/Hello-World-0/","date":"2025-01-17","category":"搭建个人主页"}]</script>
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">动手学数据分析：Datawhale 开源项目学习笔记</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>这是 Datawhale 开源的「动手学数据分析」（hands-on data analysis）项目，以项目为主线把知识点嵌进实战练习：每个模块都配 Jupyter Notebook，留有需要完成的任务和引导提示，配套 CSV 数据，边敲代码边理解数据分析的完整流程。项目的实战任务是<strong>泰坦尼克号存活预测</strong>：输入乘客信息，输出每位乘客是否获救（0&#x2F;1）以及预测概率。笔记按三个单元记录输入数据、处理步骤、程序输出和关键代码。</p>
+<p>整体流程：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">原始 CSV(891×12)  →  载入与探索性分析  →  清洗 / 特征工程(one-hot)  →  划分训练/测试集  →  建模  →  交叉验证 / 混淆矩阵 / ROC 评估<br></code></pre></td></tr></table></figure>
+
+<h2 id="一、第一单元：数据载入与初步观察"><a href="#一、第一单元：数据载入与初步观察" class="headerlink" title="一、第一单元：数据载入与初步观察"></a>一、第一单元：数据载入与初步观察</h2><h3 id="1-输入：原始数据"><a href="#1-输入：原始数据" class="headerlink" title="1. 输入：原始数据"></a>1. 输入：原始数据</h3><p>读取原始 <code>train.csv</code>，共 <strong>891 行、12 列</strong>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd<br>train = pd.read_csv(<span class="hljs-string">&#x27;train.csv&#x27;</span>)<br>train.shape      <span class="hljs-comment"># 输出 (891, 12)</span><br>train.head()<br></code></pre></td></tr></table></figure>
+
+<p>字段含义与前 5 行样例：</p>
+<table>
+<thead>
+<tr>
+<th>PassengerId</th>
+<th>Survived</th>
+<th>Pclass</th>
+<th>Sex</th>
+<th>Age</th>
+<th>SibSp</th>
+<th>Parch</th>
+<th>Fare</th>
+<th>Cabin</th>
+<th>Embarked</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>male</td>
+<td>22.0</td>
+<td>1</td>
+<td>0</td>
+<td>7.2500</td>
+<td>NaN</td>
+<td>S</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>female</td>
+<td>38.0</td>
+<td>1</td>
+<td>0</td>
+<td>71.2833</td>
+<td>C85</td>
+<td>C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>female</td>
+<td>26.0</td>
+<td>0</td>
+<td>0</td>
+<td>7.9250</td>
+<td>NaN</td>
+<td>S</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>female</td>
+<td>35.0</td>
+<td>1</td>
+<td>0</td>
+<td>53.1000</td>
+<td>C123</td>
+<td>S</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>3</td>
+<td>male</td>
+<td>35.0</td>
+<td>0</td>
+<td>0</td>
+<td>8.0500</td>
+<td>NaN</td>
+<td>S</td>
+</tr>
+</tbody></table>
+<p>其中 <code>Survived</code> 是要预测的标签（1 获救、0 未获救），其余是输入特征；<code>Name</code>、<code>Ticket</code>、<code>Cabin</code> 是文本或编号类字段。</p>
+<h3 id="2-探索性数据分析（EDA）"><a href="#2-探索性数据分析（EDA）" class="headerlink" title="2. 探索性数据分析（EDA）"></a>2. 探索性数据分析（EDA）</h3><p>这一单元用 pandas 查看表结构、数值分布、缺失值与字段间相关性，先形成对数据的第一印象：哪些字段是数值型、哪些是类别型、哪些列缺失严重，为后面的清洗和建模做准备。</p>
+<h2 id="二、第二单元：数据清洗与特征处理"><a href="#二、第二单元：数据清洗与特征处理" class="headerlink" title="二、第二单元：数据清洗与特征处理"></a>二、第二单元：数据清洗与特征处理</h2><h3 id="1-清洗后的建模数据"><a href="#1-清洗后的建模数据" class="headerlink" title="1. 清洗后的建模数据"></a>1. 清洗后的建模数据</h3><p>经过缺失值处理、类别特征编码和无关文本字段剔除后，得到 <code>clear_data.csv</code>，可以直接喂给模型：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs python">data = pd.read_csv(<span class="hljs-string">&#x27;clear_data.csv&#x27;</span>)<br>data.head()<br></code></pre></td></tr></table></figure>
+
+<p>前 5 行样例（类别字段已展开为 0&#x2F;1 的数值列）：</p>
+<table>
+<thead>
+<tr>
+<th>Pclass</th>
+<th>Age</th>
+<th>SibSp</th>
+<th>Parch</th>
+<th>Fare</th>
+<th>Sex_female</th>
+<th>Sex_male</th>
+<th>Embarked_C</th>
+<th>Embarked_Q</th>
+<th>Embarked_S</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>22.0</td>
+<td>1</td>
+<td>0</td>
+<td>7.2500</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>38.0</td>
+<td>1</td>
+<td>0</td>
+<td>71.2833</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>26.0</td>
+<td>0</td>
+<td>0</td>
+<td>7.9250</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>35.0</td>
+<td>1</td>
+<td>0</td>
+<td>53.1000</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>35.0</td>
+<td>0</td>
+<td>0</td>
+<td>8.0500</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p><strong>清洗前后的变化：</strong></p>
+<ul>
+<li><code>Sex</code>（male&#x2F;female）拆成 <code>Sex_female</code>、<code>Sex_male</code> 两个 0&#x2F;1 列；</li>
+<li><code>Embarked</code>（C&#x2F;Q&#x2F;S）拆成 <code>Embarked_C</code>、<code>Embarked_Q</code>、<code>Embarked_S</code> 三个 0&#x2F;1 列；</li>
+<li>保留 <code>Pclass、Age、SibSp、Parch、Fare</code> 等数值列；</li>
+<li><code>Name</code>、<code>Ticket</code>、<code>Cabin</code> 等文本&#x2F;编号字段不再进入建模表。</li>
+</ul>
+<p>这一单元还包含数据重构（拼接、合并、行列转换、分组聚合）与基础可视化，把数据整理成建模需要的干净形态。</p>
+<h2 id="三、第三单元：建模与预测"><a href="#三、第三单元：建模与预测" class="headerlink" title="三、第三单元：建模与预测"></a>三、第三单元：建模与预测</h2><h3 id="1-划分训练集与测试集"><a href="#1-划分训练集与测试集" class="headerlink" title="1. 划分训练集与测试集"></a>1. 划分训练集与测试集</h3><p>先取出自变量 <code>X</code>（清洗后的数据）和因变量 <code>y</code>（<code>Survived</code>），用留出法划分，并按标签分层抽样、固定随机种子保证结果可复现：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split<br><br>X = data<br>y = train[<span class="hljs-string">&#x27;Survived&#x27;</span>]<br>X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y, random_state=<span class="hljs-number">0</span>)<br>X_train.shape, X_test.shape<br><span class="hljs-comment"># 输出：((668, 11), (223, 11))</span><br></code></pre></td></tr></table></figure>
+
+<p>即 <strong>668 条训练样本、223 条测试样本</strong>，每条样本 11 个特征。</p>
+<h3 id="2-模型搭建与对比"><a href="#2-模型搭建与对比" class="headerlink" title="2. 模型搭建与对比"></a>2. 模型搭建与对比</h3><p>先跑一个 baseline，再对比线性模型（逻辑回归）和树模型（随机森林）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LogisticRegression<br><span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> RandomForestClassifier<br><br>lr = LogisticRegression()<br>lr.fit(X_train, y_train)<br><br>rfc = RandomForestClassifier()<br>rfc.fit(X_train, y_train)<br></code></pre></td></tr></table></figure>
+
+<p>四个配置在训练集、测试集上的准确率输出：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>关键参数</th>
+<th>训练集得分</th>
+<th>测试集得分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>逻辑回归（默认）</td>
+<td>C&#x3D;1.0</td>
+<td>0.80</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>逻辑回归</td>
+<td>C&#x3D;100</td>
+<td>0.79</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>随机森林（默认）</td>
+<td>max_depth&#x3D;None</td>
+<td>1.00</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>max_depth&#x3D;5</td>
+<td>0.86</td>
+<td>0.81</td>
+</tr>
+</tbody></table>
+<p>可以看到：默认深度的随机森林在训练集上满分 1.00、测试集只有 0.83，存在明显过拟合；限制 <code>max_depth=5</code> 后训练集降到 0.86，测试集 0.81，泛化更稳。逻辑回归两侧得分接近，方差小但上限略低。</p>
+<h3 id="3-输出预测标签与概率"><a href="#3-输出预测标签与概率" class="headerlink" title="3. 输出预测标签与概率"></a>3. 输出预测标签与概率</h3><p><code>predict</code> 输出 0&#x2F;1 分类标签，<code>predict_proba</code> 输出属于每个类别的概率：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python">pred = lr.predict(X_train)            <span class="hljs-comment"># 预测标签</span><br>pred[:<span class="hljs-number">10</span>]<br><span class="hljs-comment"># 输出：array([0, 1, 1, 1, 0, 0, 1, 0, 1, 1])</span><br><br>pred_proba = lr.predict_proba(X_train)<br>pred_proba[:<span class="hljs-number">10</span>]<br></code></pre></td></tr></table></figure>
+
+<p>前 10 条样本的两类概率 <code>[P(未获救), P(获救)]</code>：</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>P(0)</th>
+<th>P(1)</th>
+<th>预测标签</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0.6087</td>
+<td>0.3913</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.1773</td>
+<td>0.8227</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.4075</td>
+<td>0.5925</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.1893</td>
+<td>0.8107</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.8797</td>
+<td>0.1203</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.9137</td>
+<td>0.0863</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.1329</td>
+<td>0.8671</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.9056</td>
+<td>0.0944</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0.0528</td>
+<td>0.9472</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.1094</td>
+<td>0.8906</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>概率除了定标签，还能反映模型对这条预测的把握程度，便于后续按阈值调整。</p>
+<h3 id="4-算法选择参考"><a href="#4-算法选择参考" class="headerlink" title="4. 算法选择参考"></a>4. 算法选择参考</h3><p><img src="/PresonalWeb/img/sklearn-map.png" srcset="/PresonalWeb/source/img/loading.gif" lazyload></p>
+<h2 id="四、模型评估"><a href="#四、模型评估" class="headerlink" title="四、模型评估"></a>四、模型评估</h2><h3 id="1-十折交叉验证"><a href="#1-十折交叉验证" class="headerlink" title="1. 十折交叉验证"></a>1. 十折交叉验证</h3><p>单次划分有偶然性，用 10 折交叉验证评估泛化能力：数据分成 10 份，轮流用其中 1 份做测试、其余 9 份训练，重复 10 次。</p>
+<p><img src="/PresonalWeb/img/cv-fold.png" srcset="/PresonalWeb/source/img/loading.gif" lazyload></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score<br>lr = LogisticRegression(C=<span class="hljs-number">100</span>)<br>scores = cross_val_score(lr, X_train, y_train, cv=<span class="hljs-number">10</span>)<br>scores.mean()<br><span class="hljs-comment"># 输出：Average cross-validation score: 0.80</span><br></code></pre></td></tr></table></figure>
+
+<p>十折得分依次为：0.8507、0.7463、0.7463、0.8060、0.8806、0.8358、0.7612、0.8358、0.7424、0.7576，<strong>平均准确率 0.80</strong>。</p>
+<h3 id="2-混淆矩阵与精确率、召回率"><a href="#2-混淆矩阵与精确率、召回率" class="headerlink" title="2. 混淆矩阵与精确率、召回率"></a>2. 混淆矩阵与精确率、召回率</h3><p>二分类混淆矩阵把预测结果分到四个格子：TN（真负）、FP（假正）、FN（假负）、TP（真正）。</p>
+<p><img src="/PresonalWeb/img/confusion-matrix.png" srcset="/PresonalWeb/source/img/loading.gif" lazyload></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> confusion_matrix, classification_report<br><br>pred = lr.predict(X_train)<br>confusion_matrix(y_train, pred)<br><span class="hljs-comment"># 输出：array([[354,  58],</span><br><span class="hljs-comment">#             [ 83, 173]])</span><br></code></pre></td></tr></table></figure>
+
+<p>即训练集上：TN&#x3D;354、FP&#x3D;58、FN&#x3D;83、TP&#x3D;173。各项指标公式：</p>
+<p><img src="/PresonalWeb/img/metrics-formula.png" srcset="/PresonalWeb/source/img/loading.gif" lazyload></p>
+<p><code>classification_report</code> 输出：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1-score</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0（未获救）</td>
+<td>0.81</td>
+<td>0.86</td>
+<td>0.83</td>
+<td>412</td>
+</tr>
+<tr>
+<td>1（获救）</td>
+<td>0.75</td>
+<td>0.68</td>
+<td>0.71</td>
+<td>256</td>
+</tr>
+<tr>
+<td>整体</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>668</td>
+</tr>
+</tbody></table>
+<p>整体准确率 0.79。可以看到模型对”未获救”一类召回更高（0.86），对”获救”一类漏判更多（召回 0.68）。</p>
+<h3 id="3-ROC-曲线"><a href="#3-ROC-曲线" class="headerlink" title="3. ROC 曲线"></a>3. ROC 曲线</h3><p>用 <code>roc_curve</code> 计算不同阈值下的假正率（FPR）与真正率（TPR&#x2F;召回率），绘制 ROC 曲线；曲线下面积（AUC）越大，模型区分两类的能力越强。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> roc_curve<br>fpr, tpr, thresholds = roc_curve(y_test, lr.decision_function(X_test))<br></code></pre></td></tr></table></figure>
+
+<h2 id="五、小结"><a href="#五、小结" class="headerlink" title="五、小结"></a>五、小结</h2><p>这个项目适合作为数据分析入门的主线练习：第一单元解决”数据怎么读、怎么看”，第二单元解决”脏数据怎么变干净”，第三单元解决”怎么建模、怎么判断好坏”。完整走一遍可以建立从原始 CSV 到预测标签与概率的端到端认识；工具操作之外，重点是养成每一步都想清楚”为什么要这样处理、处理后能回答什么问题”的习惯。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/" class="category-chain-item">项目实战</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/" class="print-no-link">#项目实战</a>
+      
+        <a href="/PresonalWeb/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/" class="print-no-link">#数据分析</a>
+      
+        <a href="/PresonalWeb/tags/pandas/" class="print-no-link">#pandas</a>
+      
+        <a href="/PresonalWeb/tags/numpy/" class="print-no-link">#numpy</a>
+      
+        <a href="/PresonalWeb/tags/sklearn/" class="print-no-link">#sklearn</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>动手学数据分析：Datawhale 开源项目学习笔记</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/29/hands-on-data-analysis/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/29/cf-similarity-code/" title="协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现">
+                        <span class="hidden-mobile">协同过滤与相似度：UserCF、ItemCF 与 Swing 基础实现</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/PresonalWeb/js/site-custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
