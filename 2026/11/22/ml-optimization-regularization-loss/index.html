@@ -1,0 +1,763 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="模型训练的本质是”选好优化器 + 控住过拟合 + 选对损失函数”。本文把笔记中这几类高频问题按优化器、批次、正则化、梯度与损失的顺序串起来。 一、梯度下降家族三种基本形式   方法 每次使用样本 特点    BGD 整个训练集 训练速度慢、内存占用高、稳定性好   SGD 一个样本 训练速度快、内存占用低、稳定性差   MiniBGD 部分样本 介于 BGD 与 SGD 之间   梯度下降向当前点">
+<meta property="og:type" content="article">
+<meta property="og:title" content="优化、正则化与损失函数：训练技巧八股总结">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="模型训练的本质是”选好优化器 + 控住过拟合 + 选对损失函数”。本文把笔记中这几类高频问题按优化器、批次、正则化、梯度与损失的顺序串起来。 一、梯度下降家族三种基本形式   方法 每次使用样本 特点    BGD 整个训练集 训练速度慢、内存占用高、稳定性好   SGD 一个样本 训练速度快、内存占用低、稳定性差   MiniBGD 部分样本 介于 BGD 与 SGD 之间   梯度下降向当前点">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:20:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.228Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="优化器">
+<meta property="article:tag" content="正则化">
+<meta property="article:tag" content="损失函数">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>优化、正则化与损失函数：训练技巧八股总结 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="优化、正则化与损失函数：训练技巧八股总结"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:20" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          18 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">优化、正则化与损失函数：训练技巧八股总结</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>模型训练的本质是”选好优化器 + 控住过拟合 + 选对损失函数”。本文把笔记中这几类高频问题按优化器、批次、正则化、梯度与损失的顺序串起来。</p>
+<h2 id="一、梯度下降家族"><a href="#一、梯度下降家族" class="headerlink" title="一、梯度下降家族"></a>一、梯度下降家族</h2><h3 id="三种基本形式"><a href="#三种基本形式" class="headerlink" title="三种基本形式"></a>三种基本形式</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>每次使用样本</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BGD</td>
+<td>整个训练集</td>
+<td>训练速度慢、内存占用高、稳定性好</td>
+</tr>
+<tr>
+<td>SGD</td>
+<td>一个样本</td>
+<td>训练速度快、内存占用低、稳定性差</td>
+</tr>
+<tr>
+<td>MiniBGD</td>
+<td>部分样本</td>
+<td>介于 BGD 与 SGD 之间</td>
+</tr>
+</tbody></table>
+<p>梯度下降向当前点梯度的反方向按规定步长迭代搜索，是常用的一阶最优化方法。</p>
+<h3 id="Momentum（一阶动量）"><a href="#Momentum（一阶动量）" class="headerlink" title="Momentum（一阶动量）"></a>Momentum（一阶动量）</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">m_t</span> = β·m_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β)·<span class="hljs-type">g_t</span><br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η·<span class="hljs-type">m_t</span><br></code></pre></td></tr></table></figure>
+
+<p>引入历史梯度信息，加速收敛、减小震荡。</p>
+<h3 id="Adagrad（二阶矩）"><a href="#Adagrad（二阶矩）" class="headerlink" title="Adagrad（二阶矩）"></a>Adagrad（二阶矩）</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">v_t</span> = √(∑_&#123;τ=<span class="hljs-number">1</span>&#125;^&#123;t&#125; g_τ² + ε)<br>η<span class="hljs-type">_t</span> = η_global / <span class="hljs-type">v_t</span><br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η<span class="hljs-type">_t</span>·<span class="hljs-type">g_t</span><br></code></pre></td></tr></table></figure>
+
+<p>对学习率动态调整，但需人为设置 global 参数；后期 v_t 过大导致学习率趋近 0，训练提前停止。</p>
+<h3 id="RMSProp"><a href="#RMSProp" class="headerlink" title="RMSProp"></a>RMSProp</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">v_t</span> = ρ·v_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−ρ)·<span class="hljs-type">g_t</span>²<br>η<span class="hljs-type">_t</span> = η_global / √(<span class="hljs-type">v_t</span> + ε)<br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η<span class="hljs-type">_t</span>·<span class="hljs-type">g_t</span><br></code></pre></td></tr></table></figure>
+
+<p>改进 Adagrad：v_t 不再累计全局梯度，只保留过去一部分梯度，缓解了学习率变 0 的问题，但仍需人为设置 global 参数。</p>
+<h3 id="Adam"><a href="#Adam" class="headerlink" title="Adam"></a>Adam</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">m_t</span> = β₁·m_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β₁)·<span class="hljs-type">g_t</span><br><span class="hljs-type">v_t</span> = β₂·v_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β₂)·<span class="hljs-type">g_t</span>²<br>m*<span class="hljs-type">_t</span> = <span class="hljs-type">m_t</span> / (<span class="hljs-number">1</span> − β₁^t)<br>v*<span class="hljs-type">_t</span> = <span class="hljs-type">v_t</span> / (<span class="hljs-number">1</span> − β₂^t)<br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η·m*<span class="hljs-type">_t</span> / (√v*<span class="hljs-type">_t</span> + ε)<br></code></pre></td></tr></table></figure>
+
+<p>同时引入一阶矩与二阶矩并做偏差校正，实现自适应学习率。</p>
+<h3 id="SGD-vs-Adam"><a href="#SGD-vs-Adam" class="headerlink" title="SGD vs Adam"></a>SGD vs Adam</h3><ul>
+<li>SGD 没有动量概念，下降速度慢、对学习率要求严格；</li>
+<li>Adam 引入一阶和二阶动量，下降更快、可自适应学习率，初始学习率可以设得较大；</li>
+<li>SGD 相比 Adam 更容易达到全局最优——后期 Adam 学习率太低，影响有效收敛；</li>
+<li>实践中可<strong>前期用 Adam、后期用 SGD</strong> 进一步调优。</li>
+</ul>
+<h2 id="二、batch-size-的影响"><a href="#二、batch-size-的影响" class="headerlink" title="二、batch size 的影响"></a>二、batch size 的影响</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>大 batch size</th>
+<th>小 batch size</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>优点</td>
+<td>内存利用率高、训练快；减小震荡、过程稳定</td>
+<td>内存需求低；随机性大，可摆脱局部最优</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>内存可能放不下；一个 epoch 迭代次数减少，达到相同精度需更多 epoch；易陷入局部最优</td>
+<td>训练速度慢；容易震荡</td>
+</tr>
+</tbody></table>
+<p>实际选择 batch size 时需要在内存占用、训练速度与收敛稳定性之间权衡：大 batch 虽稳定但可能需要更多 epoch，小 batch 虽能带来随机性却容易震荡。</p>
+<h2 id="三、网络收敛慢与初始化"><a href="#三、网络收敛慢与初始化" class="headerlink" title="三、网络收敛慢与初始化"></a>三、网络收敛慢与初始化</h2><p>网络收敛慢时，可从以下方向着手：调整学习率；使用 BN（规范化每层输入，加速收敛并减少对初始权重的依赖）；正则化（L1&#x2F;L2、Dropout 防过拟合，间接影响收敛）；采用 He 或 Xavier 初始化；更换激活函数；使用预训练模型；数据增强；减少模型复杂度；适当增大 batch（但过大会有内存问题且收益递减）。</p>
+<p><strong>为什么要初始化</strong>：① 防止梯度消失或爆炸——不当初始化会让梯度在反向传播中迅速衰减或增大，造成数值不稳定；② 加速收敛——好的初始化让模型更快逼近最优；③ 避免对称性破坏——若所有权重初始化为相同值，神经元会对输入做出相同响应，无法学习复杂特征；随机初始化打破这种对称，使各神经元学到不同特征。</p>
+<h2 id="四、正则化与训练技巧"><a href="#四、正则化与训练技巧" class="headerlink" title="四、正则化与训练技巧"></a>四、正则化与训练技巧</h2><h3 id="L1-与-L2"><a href="#L1-与-L2" class="headerlink" title="L1 与 L2"></a>L1 与 L2</h3><p>降低模型复杂度可抑制过拟合：L1 让参数变稀疏（解空间菱形，更易相交于坐标轴，假设参数服从 Laplace 分布）；L2 让参数趋近 0（解空间球型，假设参数服从正态分布）。</p>
+<h3 id="Dropout-的两种缩放"><a href="#Dropout-的两种缩放" class="headerlink" title="Dropout 的两种缩放"></a>Dropout 的两种缩放</h3><p>训练时随机失活、推理时不失活，导致两阶段期望不同，需要缩放：</p>
+<ul>
+<li><strong>缩放权重法（Scale Weights）</strong>：训练阶段不缩放，测试阶段把每个神经元的权重乘以保留概率 p，使输出变为训练时期望的缩放版本；</li>
+<li><strong>缩放激活法（Scale Activations）</strong>：训练阶段把被保留神经元的输出乘以 1&#x2F;p，保证训练与测试输出期望一致；测试阶段直接用全部神经元，不再随机丢弃。</li>
+</ul>
+<p>等价说法是：可把训练阶段输出除以 (1−p)，或在推理阶段输出乘以 p。</p>
+<h3 id="BN-与-Dropout-的顺序"><a href="#BN-与-Dropout-的顺序" class="headerlink" title="BN 与 Dropout 的顺序"></a>BN 与 Dropout 的顺序</h3><p><strong>BN 应放在 Dropout 之前</strong>。BN 是在 mini-batch 内对每个特征做标准化；若 Dropout 放在 BN 之前，随机丢弃神经元会改变 mini-batch 的分布，从而影响 BN 的标准化效果。</p>
+<h3 id="BN-的缺点与推理行为"><a href="#BN-的缺点与推理行为" class="headerlink" title="BN 的缺点与推理行为"></a>BN 的缺点与推理行为</h3><ul>
+<li><strong>依赖 batch size</strong>：小 batch 下均值方差估计不稳定；也不适合动态变化的 batch（如序列数据、动态计算图）。</li>
+<li><strong>增加复杂度与开销</strong>：每个 BN 层需额外的缩放&#x2F;偏移参数及额外计算。</li>
+<li><strong>推理行为不同</strong>：训练用 batch 统计量，推理用整个训练集累积的均值和方差。推理时即使用的是 batch 也不能用——为保证一致性、确定性（相同输入输出相同）和效率（无需重复计算统计量），应使用训练阶段累积的统计量。</li>
+<li><strong>CNN 上</strong>：针对每个通道独立归一化，形状为 (N,C,H,W) 的输入按通道计算均值方差。</li>
+</ul>
+<h2 id="五、梯度消失与梯度爆炸"><a href="#五、梯度消失与梯度爆炸" class="headerlink" title="五、梯度消失与梯度爆炸"></a>五、梯度消失与梯度爆炸</h2><h3 id="梯度消失"><a href="#梯度消失" class="headerlink" title="梯度消失"></a>梯度消失</h3><p><strong>原因</strong>：Sigmoid、Tanh 在输入绝对值较大或较小时梯度接近 0，深网中微小梯度连乘后到达输入层几乎消失；权重初始化太小也会让信号逐层缩小；网络越深风险越高。<br><strong>解决</strong>：使用 ReLU；He &#x2F; Glorot(Xavier) 初始化；BN 调整每层输入分布；ResNet 残差连接；梯度裁剪；用 LSTM 或 GRU 替代传统 RNN。</p>
+<h3 id="梯度爆炸"><a href="#梯度爆炸" class="headerlink" title="梯度爆炸"></a>梯度爆炸</h3><p><strong>原因</strong>：深网中多个较大权重连乘使梯度迅速增大；权重初始化太大使前几次迭代梯度激增。<br><strong>解决</strong>：梯度裁剪；正则化；合理初始化；BN 规范层输入分布；使用较小学习率。</p>
+<h2 id="六、损失函数与数值稳定"><a href="#六、损失函数与数值稳定" class="headerlink" title="六、损失函数与数值稳定"></a>六、损失函数与数值稳定</h2><h3 id="sigmoid-为什么配交叉熵而不是-MSE"><a href="#sigmoid-为什么配交叉熵而不是-MSE" class="headerlink" title="sigmoid 为什么配交叉熵而不是 MSE"></a>sigmoid 为什么配交叉熵而不是 MSE</h3><ol>
+<li><strong>避免梯度消失</strong>：Sigmoid 梯度在 0~0.25 之间，若用 MSE，反向传播包含 Sigmoid 梯度，容易梯度消失；交叉熵的梯度中不含 Sigmoid 梯度，没有这个担忧。</li>
+<li><strong>凸优化</strong>：交叉熵配合 Sigmoid 是凸优化问题，有全局最优解；MSE 不是，容易产生局部最优。</li>
+<li><strong>收敛更快</strong>：交叉熵配合 Sigmoid 时梯度与误差成正比，误差大时更新快、误差小时更新慢。</li>
+</ol>
+<p>二元交叉熵形式为 <code>−[y·log h_θ(x) + (1−y)·log(1−h_θ(x))]</code>，与逻辑回归的对数损失一致。从建模角度看，逻辑回归用 MLE 推导，最大似然等价于交叉熵最小；而平方损失偏向对距离建模、对离群点敏感，因此不适合概率预测。</p>
+<h3 id="Softmax-的数值稳定"><a href="#Softmax-的数值稳定" class="headerlink" title="Softmax 的数值稳定"></a>Softmax 的数值稳定</h3><p><code>Softmax(x_i) = e^&#123;x_i&#125; / ∑_j e^&#123;x_j&#125;</code></p>
+<p>直接计算可能数值溢出，做法是<strong>计算前先减去最大值</strong>：<code>e^&#123;x_i−max(x)&#125;</code>，再做归一化，结果不变但数值稳定。</p>
+<h3 id="交叉熵的代码实现要点"><a href="#交叉熵的代码实现要点" class="headerlink" title="交叉熵的代码实现要点"></a>交叉熵的代码实现要点</h3><p>笔记中的实现先设一个很小的 <code>epsilon = 1e-15</code> 防止 <code>log(0)</code>，把预测概率裁剪到安全区间后再计算损失：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">categorical_cross_entropy_loss</span>(<span class="hljs-params">y_true, y_pred</span>):<br>    epsilon = <span class="hljs-number">1e-15</span>  <span class="hljs-comment"># 防止 log(0)</span><br>    y_pred = np.clip(y_pred, epsilon, <span class="hljs-number">1</span> - epsilon)<br>    loss = -np.mean(np.<span class="hljs-built_in">sum</span>(y_true * np.log(y_pred), axis=<span class="hljs-number">1</span>))<br>    <span class="hljs-keyword">return</span> loss<br></code></pre></td></tr></table></figure>
+
+<p>Softmax 的实现则是 <code>X_exp = torch.exp(X)</code> 后按行求和再相除。裁剪与减去最大值这两个技巧，分别对应 <code>log(0)</code> 和指数溢出两个数值陷阱，是损失层实现时最容易忽略的细节。</p>
+<h3 id="常用激活函数"><a href="#常用激活函数" class="headerlink" title="常用激活函数"></a>常用激活函数</h3><ul>
+<li><strong>Sigmoid</strong>：<code>1/(1+e^&#123;−x&#125;)</code>，把实值映射到 (0,1)，可解释为概率；但梯度最大仅 0.25，深网中易梯度消失。</li>
+<li><strong>Tanh</strong>：与 Sigmoid 同属饱和型激活，输入绝对值大时梯度接近 0，是梯度消失的常见来源之一。</li>
+<li><strong>ReLU</strong>：缓解梯度消失的常用选择。</li>
+<li><strong>LSTM &#x2F; GRU</strong>：用门控结构替代传统 RNN，缓解循环网络中的梯度消失问题。</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/" class="category-chain-item">机器学习基础</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/PresonalWeb/tags/%E4%BC%98%E5%8C%96%E5%99%A8/" class="print-no-link">#优化器</a>
+      
+        <a href="/PresonalWeb/tags/%E6%AD%A3%E5%88%99%E5%8C%96/" class="print-no-link">#正则化</a>
+      
+        <a href="/PresonalWeb/tags/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" class="print-no-link">#损失函数</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>优化、正则化与损失函数：训练技巧八股总结</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/recall-strategies/" title="召回阶段：协同过滤、双塔、负样本与图召回">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">召回阶段：协同过滤、双塔、负样本与图召回</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-ensemble-models/" title="集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM">
+                        <span class="hidden-mobile">集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

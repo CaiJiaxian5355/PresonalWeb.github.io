@@ -1,0 +1,739 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="随着模型规模与能力增长，NLP 范式从”预训练-微调-预测”转向”预训练-提示预测”：通过精心设计的 Prompt 引导预训练模型直接适应下游任务，免去微调开销。这就是 Prompt 工程。 Prompt 四元素与分词Prompt 是指用于指导生成式模型执行任务的输入指令。一个好的 Prompt 通常由四个基本元素构成：  任务说明：清晰、明确地提出具体任务要求； 上下文：提供背景信息、知识前提、">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt 工程：上下文学习与思维链">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-prompt-icl-cot/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="随着模型规模与能力增长，NLP 范式从”预训练-微调-预测”转向”预训练-提示预测”：通过精心设计的 Prompt 引导预训练模型直接适应下游任务，免去微调开销。这就是 Prompt 工程。 Prompt 四元素与分词Prompt 是指用于指导生成式模型执行任务的输入指令。一个好的 Prompt 通常由四个基本元素构成：  任务说明：清晰、明确地提出具体任务要求； 上下文：提供背景信息、知识前提、">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:55:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.529Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="Prompt">
+<meta property="article:tag" content="ICL">
+<meta property="article:tag" content="CoT">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>Prompt 工程：上下文学习与思维链 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Prompt 工程：上下文学习与思维链"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:55" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          16 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Prompt 工程：上下文学习与思维链</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>随着模型规模与能力增长，NLP 范式从”预训练-微调-预测”转向”预训练-提示预测”：通过精心设计的 Prompt 引导预训练模型直接适应下游任务，免去微调开销。这就是 Prompt 工程。</p>
+<h2 id="Prompt-四元素与分词"><a href="#Prompt-四元素与分词" class="headerlink" title="Prompt 四元素与分词"></a>Prompt 四元素与分词</h2><p>Prompt 是指用于指导生成式模型执行任务的输入指令。一个好的 Prompt 通常由四个基本元素构成：</p>
+<ul>
+<li><strong>任务说明</strong>：清晰、明确地提出具体任务要求；</li>
+<li><strong>上下文</strong>：提供背景信息、知识前提、示例等，增强任务理解；</li>
+<li><strong>问题</strong>：用户的具体查询或待处理信息；</li>
+<li><strong>输出格式</strong>：期望的回答形式，如”以 JSON 格式返回”。</li>
+</ul>
+<p>优化前后的对比很直观：把”判断下面句子的情感……”改写成带示例、带 <code>&#123;&quot;结果&quot;: &quot; &quot;&#125;</code> JSON 格式要求的规范 Prompt，模型输出质量显著提升。</p>
+<p>Prompt 送入模型前要先<strong>分词</strong>：拆成 Token 序列，每个 Token 有唯一 Token ID，再经嵌入矩阵变成向量。分词算法有 BBPE、BPE、WordPiece 等。以 **BBPE（Byte-Level BPE）**为例，流程四步：①把所有字符按底层编码拆成字节作为初始词表；②统计所有相邻 Token 对的出现频率；③合并频率最高的 Token 对，加入词表；④迭代合并直到达到预设词表大小或合并次数。</p>
+<p><strong>词表大小是权衡</strong>：词表过小（如 256 个单字节）虽能组合出所有汉字与英文，但形态相近意义不同的词难以区分，且生成序列变长；词表过大则长尾词学习不深入、难以捕捉同词不同形态的关联。高频词&#x2F;短语可收为独立 Token（如”干脆”），生僻字则由多个 Token 组合表示。表中可见 DeepSeek、Qwen 对中文优化后平均每个 Token 表示约 1.3 个字，而 LLaMA、GPT-4 以英文语料为主、中文分词效率较低。</p>
+<p>不同模型的分词器差异直接影响性能。词表大小决定分词粒度：LLaMA1&#x2F;2 为 32000、LLaMA3 为 128256、DeepSeek-V2 为 100002、GPT-3.5&#x2F;4 为 100256、Qwen-1.5 为 151646。中文优化好的模型平均每个 Token 表示约 1.3 个字，常用词甚至一个 Token 表示；英文中因有 “ly”、”ist” 等后缀 Token，一个单词通常需 1 个以上 Token。单个 Token 承载更多语义，表达同样文本只需更少 Token，显著提升推理效率。</p>
+<p>Prompt 越丰富，推理速度越慢、成本越高。<strong>Prompt 压缩</strong>技术因此重要：LLMLingua 用由粗到细的压缩把 Prompt 压到原来的 1&#x2F;20 且几乎不损失性能；FIT-RAG 压缩检索内容，把上下文缩短到约 50% 并保持性能稳定。分词之后，Token 经嵌入矩阵转为固定维度的表征向量输入模型；生成时模型计算词表上每个词的概率，采样出 Token 再转回文本。</p>
+<h2 id="上下文学习（ICL）"><a href="#上下文学习（ICL）" class="headerlink" title="上下文学习（ICL）"></a>上下文学习（ICL）</h2><p>ICL 通过构造含演示示例、任务说明的 Prompt，让模型从上下文中学习任务逻辑，无需额外训练。按示例数量分三种形式：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>示例数</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zero-shot</td>
+<td>0</td>
+<td>只给任务说明，泛化强但完全依赖模型能力</td>
+</tr>
+<tr>
+<td>One-shot</td>
+<td>1</td>
+<td>贴合”举一反三”，效果强依赖示例代表性</td>
+</tr>
+<tr>
+<td>Few-shot</td>
+<td>几个~十几个</td>
+<td>显著提升任务表现，但推理成本随示例增加</td>
+</tr>
+</tbody></table>
+<p><strong>为何奏效</strong>？一种解释是”将 ICL 视为隐式贝叶斯推理”：模型预训练时已学到大量潜在概念，演示示例起到”锚定”作用，把模型锚定到相关概念（如积极情感的表现形式）上，从而基于这些概念预测答案。</p>
+<p><strong>演示示例选择</strong>主要靠相似性与多样性。三类方法：①<strong>直接检索</strong>（如 KATE，用 RoBERTa 编码去掉标签的示例与问题，按余弦相似度取 Top-K，简单易用但易同质化）；②<strong>聚类检索</strong>（先聚类再从各簇选代表，兼顾多样性）；③<strong>迭代检索</strong>（多轮筛选优化）。</p>
+<p><strong>影响因素</strong>：预训练数据的领域丰富度、任务多样性、分布特性（突发性分布与罕见类别）都影响 ICL；模型参数需达亿级才涌现 ICL，规模越大越强；演示示例的格式、输入-标签映射正确性（大模型对错误映射更敏感）、数量（增多但边际递减）与顺序（有模型依赖性）也都关键；任务说明质量直接影响效果。</p>
+<h2 id="思维链（CoT）"><a href="#思维链（CoT）" class="headerlink" title="思维链（CoT）"></a>思维链（CoT）</h2><p>面对算术、常识、符号推理等复杂任务，仅靠扩大规模会遇到”平坦扩展曲线（Flat Scaling Curves）”。CoT 模拟人类逐步推理，在 Prompt 中引入中间推理步骤，引导模型一步一步生成答案，突破该限制。早期方法手工构造少量含推理过程的示例（Few-Shot Demonstrations）。</p>
+<p>CoT 衍生方法按推理方式归纳为三大模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>思想</th>
+<th>代表方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按部就班</td>
+<td>一步步形成逻辑连贯链条</td>
+<td>CoT、Zero-Shot CoT、Auto-CoT</td>
+</tr>
+<tr>
+<td>三思后行</td>
+<td>每步评估当前情况、从多方向选最佳</td>
+<td>ToT（思维树）、GoT（思维图）</td>
+</tr>
+<tr>
+<td>集思广益</td>
+<td>生成多条路径再整合结果</td>
+<td>Self-Consistency</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Zero-Shot CoT</strong>：无需手工示例，用”Let’s think step by step（让我们一步一步思考）”触发；两阶段——先生成推理步骤，再把原问题+推理步骤+”因此，最终答案为”拼回去让模型输出最终答案。多个推理任务上可与少样本 CoT 媲美甚至更优。</li>
+<li><strong>Auto-CoT</strong>：在 Zero-Shot CoT 基础上，用模型自动生成相关问题及推理链作示例（问题聚类→构造样例），免去人工标注。</li>
+<li><strong>ToT &#x2F; GoT</strong>：每步停下来评估、探索多个推理方向，像在森林中边走边看，找出最佳路径。</li>
+<li><strong>Self-Consistency</strong>：三步——①用 CoT&#x2F;Zero-Shot CoT 在随机采样下生成一组多样化推理路径；②收集每条路径的最终答案并统计频率；③选出现频率最高的答案作为最一致结果。它不依赖特定 CoT 形式，可与其他方法兼容。</li>
+</ul>
+<h2 id="实用技巧：心理暗示"><a href="#实用技巧：心理暗示" class="headerlink" title="实用技巧：心理暗示"></a>实用技巧：心理暗示</h2><p>除了规范编写、合理归纳、适时用 CoT，还可<strong>善用心理暗示</strong>——通过角色扮演与情景代入激发模型潜力。</p>
+<p><strong>角色扮演（Role-Playing）</strong>：用 Prompt 给模型设定详尽角色（如”专业的小浣熊营养顾问”），包含具体属性、职责、知识与技能。有效角色要对任务有明显优势，额外描述强调优势通常带来更好结果。例子中，设定角色后模型既坚持小浣熊自然饮食原则，又给出”干脆面作零食、控制分量、搭配果蔬”的合理建议。</p>
+<p><strong>情景代入</strong>：把特定情境所需的专业知识、历史背景嵌入响应。例子中，先描述”90 年代街头、放学小朋友玩弹珠卡片”的情景，再问小浣熊干脆面带来的快乐，模型便从口味描述上升到收集水浒卡片的童年记忆，唤起情感共鸣。此外，多模态场景下 Prompt 还可包含画面描述，指导文生图等任务。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/Prompt/" class="category-chain-item">Prompt</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/Prompt/" class="print-no-link">#Prompt</a>
+      
+        <a href="/PresonalWeb/tags/ICL/" class="print-no-link">#ICL</a>
+      
+        <a href="/PresonalWeb/tags/CoT/" class="print-no-link">#CoT</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Prompt 工程：上下文学习与思维链</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-prompt-icl-cot/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-rag-agent/" title="RAG、Agent 与 LangChain 实践">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">RAG、Agent 与 LangChain 实践</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-model-editing/" title="模型编辑：精准修改大模型知识">
+                        <span class="hidden-mobile">模型编辑：精准修改大模型知识</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,711 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="语言模型的核心任务，是给语言符号序列赋予概率。为什么语言是”概率的”？因为语言符号（词、Token）之间存在依赖关系，我们无法用确定性规则穷尽所有表达，只能估计”在给定上下文后，下一个符号出现的可能性”。一个语言模型通过对语料库（Corpus）中的语料进行统计或学习，获得预测语言符号概率的能力，其形式化目标就是建模 P(w₁:N)。 为什么语言是概率的维特根斯坦说”我的语言的界限意味着我的世界的界">
+<meta property="og:type" content="article">
+<meta property="og:title" content="语言模型基础：从 n-grams 到 Transformer">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-language-model-basics/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="语言模型的核心任务，是给语言符号序列赋予概率。为什么语言是”概率的”？因为语言符号（词、Token）之间存在依赖关系，我们无法用确定性规则穷尽所有表达，只能估计”在给定上下文后，下一个符号出现的可能性”。一个语言模型通过对语料库（Corpus）中的语料进行统计或学习，获得预测语言符号概率的能力，其形式化目标就是建模 P(w₁:N)。 为什么语言是概率的维特根斯坦说”我的语言的界限意味着我的世界的界">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:20:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.403Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="语言模型">
+<meta property="article:tag" content="n-gram">
+<meta property="article:tag" content="RNN">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>语言模型基础：从 n-grams 到 Transformer - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="语言模型基础：从 n-grams 到 Transformer"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:20" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          18 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">语言模型基础：从 n-grams 到 Transformer</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>语言模型的核心任务，是给语言符号序列赋予概率。为什么语言是”概率的”？因为语言符号（词、Token）之间存在依赖关系，我们无法用确定性规则穷尽所有表达，只能估计”在给定上下文后，下一个符号出现的可能性”。一个语言模型通过对语料库（Corpus）中的语料进行统计或学习，获得预测语言符号概率的能力，其形式化目标就是建模 P(w₁:N)。</p>
+<h2 id="为什么语言是概率的"><a href="#为什么语言是概率的" class="headerlink" title="为什么语言是概率的"></a>为什么语言是概率的</h2><p>维特根斯坦说”我的语言的界限意味着我的世界的界限”。对人类而言，语言承载意义；对机器而言，要让模型”理解”并生成语言，首先要把语言转化为可计算的对象——概率。现实中的语言符号并非随意堆砌：词与词之间存在搭配、语义与语法约束，”长颈鹿脖子长”远比”长颈鹿脖子短”在某些语境中自然。我们无法用有限规则穷尽所有合法句子，却可以统计大量语料，估计”给定上文后下一个符号出现的可能性”。因此，语言模型的目标被形式化为建模 P(w₁:N)：把对语言的掌握，转化为对语言符号概率的估计。统计方法直接数频率，神经网络方法则用样本训练模型隐式地学会这种概率分布。</p>
+<h2 id="统计语言模型：n-grams"><a href="#统计语言模型：n-grams" class="headerlink" title="统计语言模型：n-grams"></a>统计语言模型：n-grams</h2><p>n-grams 是最具代表性的统计语言模型。设长度为 N 的词序列为 w₁:N，n-gram 指长度为 n 的词序列。它通过统计 n-gram 及其对应的 (n−1)-gram 在语料库中出现的相对频率来计算整句概率：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">P_n-grams</span><span class="hljs-params">(w₁:N)</span></span> = ∏_&#123;i=n&#125;^&#123;N&#125; <span class="hljs-built_in">C</span>(w_&#123;i-n+<span class="hljs-number">1</span>:i&#125;) / <span class="hljs-built_in">C</span>(w_&#123;i-n+<span class="hljs-number">1</span>:i-<span class="hljs-number">1</span>&#125;)<br></code></pre></td></tr></table></figure>
+
+<p>其中 C(·) 表示词序列在语料库中出现的次数。当 n&#x3D;1（unigram）不考虑上下文；n&#x3D;2（bigram）只看前一个词；n&#x3D;3（trigram）看前两个词，依此类推。书中给出示例语料库，用 bigram 计算”长颈鹿脖子长”的概率为 2&#x2F;5 × 2&#x2F;6 &#x3D; 2&#x2F;15。可见该短语并未直接出现在语料中，模型仍能给出非零概率，这体现了对未知文本的<strong>泛化能力</strong>——这也是它相对规则方法的优势。</p>
+<p>但泛化能力随 n 增大而减弱：用 trigram 计算同一短语时，因找不到完全匹配的词序列而出现”零概率”。因此 <strong>n 是拟合能力与泛化能力之间的权衡</strong>：n 过大易出现大量零概率，n 过小又承载不足语言信息。零概率问题可通过**平滑（Smoothing）**技术缓解。</p>
+<h2 id="n-阶马尔可夫假设与极大似然估计"><a href="#n-阶马尔可夫假设与极大似然估计" class="headerlink" title="n 阶马尔可夫假设与极大似然估计"></a>n 阶马尔可夫假设与极大似然估计</h2><p>n-grams 背后的统计学原理是：在 n 阶马尔可夫假设下，对语料中长度为 n 的词序列概率做极大似然估计。</p>
+<ul>
+<li><strong>n 阶马尔可夫假设</strong>：当前状态 w_N 的出现概率只与前 n 个状态有关，即 P(w_N | w₁,…,w_{N−1}) ≈ P(w_N | w_{N−n},…,w_{N−1})。</li>
+<li><strong>离散变量极大似然估计</strong>：给定样本，构造似然函数 L(θ|x) &#x3D; ∏ p(x_i;θ)，寻找使 L 最大的参数 θ。</li>
+</ul>
+<p>对文本概率用条件概率链式法则展开：P(w₁:N) &#x3D; ∏<em>{i&#x3D;1}^{N} P(w_i | w₁:i−1)。n-grams 用 P(w_i | w</em>{i−n:i−1}) 近似 P(w_i | w₁:i−1)，再用频率比 C(w_{i−n:i})&#x2F;C(w_{i−n:i−1}) 近似该条件概率。以 bigram 为例，构造对数似然并加入 Σ_j P(w_j|w_i)&#x3D;1 的约束，用拉格朗日乘子法求偏导，当导数为 0 时可解得 P(w_j|w_i) &#x3D; C(w_i,w_j)&#x2F;Σ_j C(w_i,w_j) &#x3D; C(w_i,w_j)&#x2F;C(w_i)。这正说明 bigram 中的频率比是对语料中 P(w_j|w_i) 的极大似然估计，该结论可推广到任意 n。</p>
+<h2 id="基于-RNN-的语言模型"><a href="#基于-RNN-的语言模型" class="headerlink" title="基于 RNN 的语言模型"></a>基于 RNN 的语言模型</h2><p>循环神经网络（RNN）是一类网络连接中包含环路的神经网络。环路把历史状态叠加到当前状态：h_t &#x3D; g(W_H h_{t−1} + W_I x_t)，o_t &#x3D; f(W_O h_t)。相比前馈网络只考虑当前输入，RNN 能以隐变量形式编码历史信息——给定”脖子”预测下一词时，RNN 同时考虑”长颈鹿”与”脖子”，更易预测出”长”。</p>
+<p>基于 RNN 的语言模型每次根据当前词 w_i 和隐状态 h_{i−1} 预测 w_{i+1}：P(w_{i+1}|w₁:i) &#x3D; P(w_{i+1}|w_i, h_{i−1})，输出是词典 |D| 维的概率向量，训练用交叉熵损失 l_CE(o_i) &#x3D; −log o_i[w_{i+1}]。</p>
+<p>但 RNN 训练涉及大量矩阵联乘，容易引发<strong>梯度衰减或梯度爆炸</strong>。在自回归生成中，模型把自身上一轮输出拼接到输入继续预测，这会带来两个问题：一是<strong>错误级联放大</strong>——用自己生成的（可能错误的）词循环输入会不断放大误差；二是<strong>串行计算效率低</strong>——每步依赖上一步，难以并行。</p>
+<p><strong>Teacher Forcing</strong> 被广泛用于在预训练阶段缓解上述问题：每轮仅把输出结果与”标准答案”（Ground Truth）拼接作为下一轮输入，而不是用模型自己的预测。但 Teacher Forcing 又导致<strong>曝光偏差（Exposure Bias）</strong>：训练时依赖标准答案，推理时却没有标准答案可参考，只能自回归生成，训练与推理存在差异，可能使推理效果变差。Bengio 等人提出 <strong>Scheduled Sampling</strong>：在训练中循序渐进地用一小部分模型自己生成的词替代标准答案，提前”预演”推理时无标准答案的情形。</p>
+<h2 id="基于-Transformer-的语言模型"><a href="#基于-Transformer-的语言模型" class="headerlink" title="基于 Transformer 的语言模型"></a>基于 Transformer 的语言模型</h2><p>Transformer 由注意力模块与全连接前馈模块组合构建。注意力层把输入编码为 query、key、value，用加权平均把前文信息叠加到当前状态：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">Attention</span><span class="hljs-params">(x_t)</span></span> = Σ_&#123;i=<span class="hljs-number">1</span>&#125;^&#123;t&#125; α_&#123;t,i&#125; v_i<br>α_&#123;t,i&#125; = <span class="hljs-built_in">softmax</span>(<span class="hljs-built_in">sim</span>(q_t, k_i)) = <span class="hljs-built_in">exp</span>(<span class="hljs-built_in">sim</span>(q_t,k_i)) / Σ_j <span class="hljs-built_in">exp</span>(<span class="hljs-built_in">sim</span>(q_t,k_j))<br>q_i = W^<span class="hljs-selector-tag">q</span> x_i,  k_i = W^k x_i,  v_i = W^v x_i<br></code></pre></td></tr></table></figure>
+
+<p>全连接前馈层占据 Transformer 近三分之二参数，可视为 Key-Value 模式的记忆存储：FFN(v) &#x3D; max(0, W₁v+b₁)W₂+b₂。此外还有层正则化（α(v_i−μ)&#x2F;δ+β）与残差连接（缓解梯度消失）。</p>
+<p>基于 Transformer 的语言模型根据 {w₁,…,w_i} 预测 w_{i+1}，整句概率 P(w₁:N) &#x3D; ∏<em>{i&#x3D;1}^{N−1} o_i[w</em>{i+1}]，同样用交叉熵损失训练。其预训练同样采用 Teacher Forcing 范式。训练完成后，可以把 Encoder 输出作为特征解决下游任务，也可以在自回归范式下完成生成：第一轮把首词输入模型解码出一个词，再把它与输入拼接作为第二轮输入，如此循环迭代生成文本。</p>
+<p>Transformer 与 RNN 的对比很有代表性：RNN 每个时间步串行计算，难以并行，序列越长训练越慢，且容易梯度消失&#x2F;爆炸；Transformer 的自注意力让每个位置能与序列中任意位置并行计算相关性，能捕捉长期依赖与全局信息，并行效率更高。代价是网络规模随序列长度平方增长，且自注意力本身不区分顺序，因此需要位置编码。概括起来：n-grams 靠显式频率统计，泛化弱、受零概率困扰；RNN 用循环隐状态编码历史，能建模变长上下文但串行、难并行；Transformer 用注意力通盘考虑全局、易并行，成为当下大语言模型的主流底座，而 Teacher Forcing 与自回归解码则是贯穿其中的训练与生成范式。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>上下文建模方式</th>
+<th>主要问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n-grams</td>
+<td>前 n−1 个词的频率统计</td>
+<td>n 大零概率、n 小信息不足</td>
+</tr>
+<tr>
+<td>RNN LM</td>
+<td>循环隐状态 h_t 累积历史</td>
+<td>串行慢、梯度消失&#x2F;爆炸</td>
+</tr>
+<tr>
+<td>Transformer LM</td>
+<td>自注意力加权汇总全局</td>
+<td>序列长度平方复杂度、需位置编码</td>
+</tr>
+</tbody></table>
+<p>从 n-grams 到 Transformer，语言模型始终围绕同一个目标：更准确地估计 P(w_i | 上下文)，并在拟合能力与泛化能力、计算效率与建模能力之间取得平衡。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/" class="category-chain-item">基础概念</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="print-no-link">#语言模型</a>
+      
+        <a href="/PresonalWeb/tags/n-gram/" class="print-no-link">#n-gram</a>
+      
+        <a href="/PresonalWeb/tags/RNN/" class="print-no-link">#RNN</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>语言模型基础：从 n-grams 到 Transformer</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-language-model-basics/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/" title="扩展法则、涌现能力与解码评测">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">扩展法则、涌现能力与解码评测</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/deepseek-project-ideas/" title="搜广推项目选题参考：一份 DeepSeek 问答记录">
+                        <span class="hidden-mobile">搜广推项目选题参考：一份 DeepSeek 问答记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

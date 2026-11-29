@@ -1,0 +1,864 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  
+  
+  
+  <entry>
+    <title>AI 产品经理的大模型知识地图</title>
+    <link href="/PresonalWeb/2026/11/22/ai-product-manager-llm/"/>
+    <url>/PresonalWeb/2026/11/22/ai-product-manager-llm/</url>
+    
+    <content type="html"><![CDATA[<p>大模型时代，AI 产品经理成为热门方向。本文聚焦大模型产品相关的知识体系，梳理岗位分类、转行准备路径、能力地图与项目预备知识，帮助建立系统认知。（已排除简历撰写、投递话术与课程广告等非知识内容。）</p><h2 id="岗位分类：应用产品经理-vs-能力-平台产品经理"><a href="#岗位分类：应用产品经理-vs-能力-平台产品经理" class="headerlink" title="岗位分类：应用产品经理 vs 能力&#x2F;平台产品经理"></a>岗位分类：应用产品经理 vs 能力&#x2F;平台产品经理</h2><p>AI 产品经理大致分两类：</p><table><thead><tr><th>类型</th><th>主要工作</th><th>要求与需求</th></tr></thead><tbody><tr><td>AI 应用产品经理</td><td>根据 AI 能力（图像生成、LLM）构建产品功能，或在原有产品上做 AI 微创新；热门的 AIGC 产品经理多归此类</td><td>需求量大，能力要求与传统互联网产品经理差异较小，补充领域 AI 知识即可，相对好转岗</td></tr><tr><td>AI 能力&#x2F;平台产品经理</td><td>构建 AI 服务或基石类模型，类似 toB 的 PaaS，含标注平台、开放性 AI 平台</td><td>需求稍少，对技术理解与积累要求较高</td></tr></tbody></table><p>当前市场早期、缺口较大，但更值得关注的是能力结构本身，而非短期薪资数字。</p><h2 id="转行准备路径与-AIGC-四方向"><a href="#转行准备路径与-AIGC-四方向" class="headerlink" title="转行准备路径与 AIGC 四方向"></a>转行准备路径与 AIGC 四方向</h2><p>准备路径可以概括为五步：</p><ol><li><strong>多看行业资讯</strong>：关注深度文章、行业动态、新产品、融资信息、插件导航等渠道，建立信息源。</li><li><strong>多看行业研报</strong>：通过研报平台、Github 等形成宏观且系统的认知。</li><li><strong>明确细分领域、搭建知识库</strong>：AIGC 核心四大方向是<strong>文本、图片、音频、视频</strong>。建议按三个维度选定一个方向深耕——求职城市的岗位数量、工作背景与 AI 的相关度、个人兴趣。知识库可用在线文档，按时间、核心观点、个人理解、原文链接等维度汇总。</li><li><strong>系统掌握 AIGC 基础知识</strong>：按能力地图逐块补齐（见下）。</li><li><strong>完成实战项目</strong>：把方法论落到项目，再沉淀为作品。项目经验要能与过往工作背景结合，体现”我是有相关经验的”，而不是空洞的转行叙述。</li></ol><p>整个准备过程强调两点：一是<strong>形成自己的知识库</strong>并持续更新——按时间、核心观点、个人理解、原文链接等维度沉淀，方便后续浏览；二是<strong>选定一个方向深耕</strong>，不要贪多，文本&#x2F;图片&#x2F;音频&#x2F;视频四条路的能力要求差异很大。</p><h2 id="能力地图"><a href="#能力地图" class="headerlink" title="能力地图"></a>能力地图</h2><p>AIGC 产品经理的能力地图覆盖几个层次：</p><ul><li><strong>宏观认知</strong>：深度学习发展史、人工智能公司分类、AI 产品经理分类、大模型时代 AI 应用上下游关系、产品界面从图形用户界面（GUI）转向自然语言用户界面（NUI）。</li><li><strong>机器学习算法</strong>：AI&#x2F;ML&#x2F;DL 三者关系、ML 分类与一般流程；监督学习（线性回归、逻辑回归、贝叶斯、KNN、决策树、SVM）、无监督学习（K-means）、强化学习、GAN。</li><li><strong>计算机视觉</strong>：图像分类、目标检测、图像分割、OCR 文档分析系统。</li><li><strong>NLP</strong>：情感分析、商品评价、舆情分析、电影评价、常见 AI 框架。</li><li><strong>深度学习</strong>：神经网络、反向传播、CNN（含多层卷积抽取复杂特征）、RNN、LSTM。</li><li><strong>大模型算法</strong>：什么是大模型、为什么需要、大模型特点、生成式 AI 各方向企业分布、创新应用（AI 机器人、文案生成、图片生成、视频生成）、AIGC 对内容生产力的价值。</li></ul><h2 id="项目预备知识清单"><a href="#项目预备知识清单" class="headerlink" title="项目预备知识清单"></a>项目预备知识清单</h2><p>做项目前需要补齐的知识：</p><ol><li><strong>Prompt</strong>：什么是 Prompt、规范编写与技巧。</li><li><strong>LLMs 历程</strong>：通向 AGI 的两个阶段总览、LLMs 发展历程、近 10 年深度学习模型主要迭代、为什么大模型有如此大的表现力、ChatGPT 如何训练。</li><li><strong>微调</strong>：大模型的微调、几种常见微调方法（PEFT&#x2F;LoRA 等）、通用大模型存在的问题。</li><li><strong>RAG（检索增强生成）</strong>：原理与流程。</li><li><strong>LangChain</strong>：框架介绍、组件、基于 LangChain 的 RAG 流程、LangChain-Chatchat、如何配置自己的 LangChain + LLM 服务。</li><li><strong>向量数据库</strong>：向量搜索。</li><li><strong>效果评估</strong>：模型效果评估方法。</li></ol><h2 id="实战项目与面试高频题分类"><a href="#实战项目与面试高频题分类" class="headerlink" title="实战项目与面试高频题分类"></a>实战项目与面试高频题分类</h2><p>AIGC 产品经理的实战项目一般应包含：市场调研、需求分析、竞品分析、技术可行性调研、产品脑图与流程图、原型图设计、产品说明文档、算法验收及迭代。方法论的价值在于可迁移——换个业务场景就能包装成新项目。</p><p>面试高频题可按类归纳，便于针对性准备：</p><table><thead><tr><th>类别</th><th>典型问题方向</th></tr></thead><tbody><tr><td>AI 技术背景</td><td>特征清洗与数据变换、过拟合欠拟合、训练&#x2F;验证&#x2F;测试集、核心算法优缺点、深度学习应用场景、ML 三大类场景、逻辑回归与线性回归区别、KNN&#x2F;朴素贝叶斯&#x2F;SVM&#x2F;CNN&#x2F;Diffusion&#x2F;NLP 原理</td></tr><tr><td>工作场景</td><td>算法实现不了怎么办、研发资源不足怎么办、数据集来源与清洗、如何评估模型好坏</td></tr><tr><td>AI 产品经验</td><td>系统介绍负责的 AI 产品、最失败的项目&#x2F;最大困难、主要竞品</td></tr><tr><td>产品素养</td><td>AI 与传统产品经理区别、工作流程职责、B&#x2F;C 端落地场景、什么样的 AI 产品算成功</td></tr><tr><td>行业认知</td><td>对 AI 行业的认知、结合公司业务用 AI 提升体验</td></tr><tr><td>AIGC 项目</td><td>近年算法模型变化、模型选型的职责与案例、性能&#x2F;精度&#x2F;成本与业务目标的关系、大模型训练与特征工程、数据采集清洗标注与质量保障、数据合规、GAN 被扩散模型取代的原因</td></tr></tbody></table><p>此外，”AI 产品经验”类问题还会追问：工作中最失败的事情或最大困难、产品的主要竞品是谁；”产品素养”类关注 AI 产品经理与传统产品经理的区别、工作流程职责、B&#x2F;C 端落地场景、什么样的 AI 产品算成功；”行业认知”类则要求结合公司业务谈 AI 能如何提升用户体验。准备时不必死记答案，而应结合自己做过或设想的项目，把”技术如何转化为功能、如何验证效果、如何控制成本”讲清楚。</p><p>对大模型产品岗而言，真正的核心竞争力是：理解能力边界（什么能做、什么做不好）、懂得用 RAG&#x2F;Prompt&#x2F;微调等手段在成本与效果间权衡，并能把技术可能性翻译成用户价值。大模型时代产品形态正从图形用户界面转向自然语言用户界面，这也要求产品经理重新思考交互设计与用户体验的度量方式。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>产品应用</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>AI产品经理</tag>
+      
+      <tag>RAG</tag>
+      
+      <tag>LangChain</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>深度学习基础：CNN、RNN、LSTM 与激活函数</title>
+    <link href="/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/"/>
+    <url>/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/</url>
+    
+    <content type="html"><![CDATA[<p>机器学习的流程是数据提取、特征工程、建立模型、评估应用，其中<strong>特征工程是最重要的部分</strong>——数据特征决定模型上限，算法与参数只决定如何逼近这个上限。深度学习最大的亮点，正是解决特征工程中”人工选择特征”的问题：它能自动从数据中学到有效表示。数据规模越大，越适合深度学习。</p><h2 id="得分函数、损失与正则化"><a href="#得分函数、损失与正则化" class="headerlink" title="得分函数、损失与正则化"></a>得分函数、损失与正则化</h2><p><strong>得分函数</strong>做从输入到输出的映射。以图像分类为例，一张 <code>32×32×3</code> 的图片有 3072 个像素值，假设分 10 类，则每个类别对应一组权重 W，计算 <code>W·X + b</code> 得到各类得分，最高分即预测类别。权重越大说明该像素对结果越重要：正值促进、负值抑制。W 最初随机假设，再根据结果不断迭代优化。</p><p><strong>Multiclass SVM 损失</strong>衡量分类好坏：对正确类别得分 vs 其他类别得分，用 <code>max(0, 错误得分 − 正确得分 + 1)</code> 累加。+1 是安全边距，保证预测正确的值要”远大于”错误值，而不是刚刚好。书中例子算出 cat&#x3D;2.9、car&#x3D;0、frog&#x3D;10.9，car 预测最好、frog 最差。</p><p><strong>Softmax 分类器</strong>用于分类：把得分 exp 后归一化成概率，再算 <code>−log(概率)</code> 作为损失。例：e^3.2&#x3D;24.5，归一化 24.5&#x2F;(24.5+164+0.18)&#x3D;0.13，−log(0.13)&#x3D;0.89；概率越接近 1 损失越小。</p><p><strong>正则化</strong>：同样的损失值不代表模型一样（如 w₁&#x3D;[1,0,0,0] 与 w₂&#x3D;[0.25,0.25,0.25,0.25] 结果都等于 1，但后者更可靠）。因此 <code>损失函数 = 数据损失 + 正则化惩罚项</code>，惩罚项关注权重 w，w 越大惩罚越大，避免过拟合。λ 控制惩罚力度，λ 增大切分更平滑。</p><h2 id="反向传播与网络架构"><a href="#反向传播与网络架构" class="headerlink" title="反向传播与网络架构"></a>反向传播与网络架构</h2><p>反向传播基于<strong>链式法则</strong>：梯度一步步从后往前传，分别求各变量对结果的偏导。神经网络由输入层、隐藏层、输出层构成，层与层之间是全连接权重矩阵（如 3 输入→4 隐藏，W1 为 [3,4]）。神经元个数越多，对数据的切分越明显——1 个神经元近似”一刀切”，10 个就能切分得很细；但过强也可能过拟合。</p><p>激活函数做非线性变换（Sigmoid、ReLU、Tanh 等），让网络能逼近任意非线性函数。Sigmoid 的缺点是靠两边的曲线过于平缓，梯度约等于 0，权重难以更新；ReLU 是市面上绝大多数神经网络的选择，它保证有梯度、不会出现梯度消失。过拟合的应对方法包括：标准化等预处理（不同预处理会让结果差异很大）、随机参数初始化、DROP-OUT（训练时随机去掉部分神经元，每次训练的网络都相对简单）。惩罚力度过小时容易过拟合——有些本应靠近绿色区域的红点被判为红色；随着 λ 增大，切分更平滑。神经元个数过多同样容易过拟合，因为模型”太强大”了。</p><h2 id="CNN：卷积、池化与-ResNet"><a href="#CNN：卷积、池化与-ResNet" class="headerlink" title="CNN：卷积、池化与 ResNet"></a>CNN：卷积、池化与 ResNet</h2><p>CNN 与传统网络的区别是输出保持三维（多了深度），整体架构为输入层→卷积层→池化层→全连接层。卷积提取局部特征：把图像分割成小区域，用卷积核（如 3×3）与对应区域逐元素相乘再相加（内积），加上偏置得到特征值。以 RGB 三通道左上角 3×3 为例，分别计算各通道内积后相加加 bias 得到输出。</p><p>卷积层参数包括：<strong>步长</strong>（移动格数，图像识别一般用 1，步长越小特征越多）、<strong>卷积核尺寸</strong>（越小越细粒度、特征越多）、<strong>边缘填充 pad</strong>（让边缘数据点也被滑动更多次；文本分类中把不同长度补齐到相同长度）、<strong>卷积核个数</strong>（决定输出特征图数量）。<strong>参数共享</strong>让 CNN 比全连接大幅减少参数。</p><p><strong>池化层</strong>压缩数据（减小长宽），最大池化选区域内最大值（前面乘过权重，最大值代表最重要），平均池化基本没人用；池化层不做计算、没有参数。<strong>ResNet</strong> 解决”层数越多反而越差”的问题：加入残差旁路 <code>x</code> 直接跳过两层，若新增层效果不好就沿用上一层结果，保证效果不退化。层数越多收益可能递减，但结果一定向好。</p><h2 id="RNN、LSTM、GRU-与-Word2Vec"><a href="#RNN、LSTM、GRU-与-Word2Vec" class="headerlink" title="RNN、LSTM、GRU 与 Word2Vec"></a>RNN、LSTM、GRU 与 Word2Vec</h2><p>常规神经网络无法考虑时间序列特征，<strong>RNN</strong> 的隐藏层循环把前一次结果用于下一次：h_t &#x3D; g(W_H·h_{t−1} + W_I·x_t)，能联合历史信息。但越靠前的数据越难感知——<strong>梯度消失</strong>。</p><p><strong>LSTM</strong> 用细胞状态 C 和三个门解决长期依赖：遗忘门 <code>f_t = σ(W_f·[h_&#123;t−1&#125;, x_t] + b_f)</code> 决定丢弃多少旧信息（0 不保留、1 全保留）；输入门 <code>i_t = σ(W_i·[h_&#123;t−1&#125;,x_t]+b_i)</code> 与候选 <code>C̃_t = tanh(W_C·[h_&#123;t−1&#125;,x_t]+b_C)</code> 决定添加哪些新信息；更新 <code>C_t = f_t·C_&#123;t−1&#125; + i_t·C̃_t</code>；输出门 <code>o_t = σ(W_o·[h_&#123;t−1&#125;,x_t]+b_o)</code> 与 <code>h_t = o_t·tanh(C_t)</code> 决定输出多少。</p><p><strong>GRU</strong> 把遗忘门与输入门合并为更新门 z_t，另有重置门 r_t：<code>z_t = σ(W_z·[h_&#123;t−1&#125;,x_t])</code>，<code>r_t = σ(W_r·[h_&#123;t−1&#125;,x_t])</code>，<code>h̃_t = tanh(W·[r_t·h_&#123;t−1&#125;, x_t])</code>，<code>h_t = (1−z_t)·h_&#123;t−1&#125; + z_t·h̃_t</code>，参数更少。</p><p><strong>Word2Vec</strong> 把词转成向量，分 CBOW（用周围词预测中心词）与 Skip-gram（用中心词预测周围词）。Skip-gram 准确率高、训练时间长、对生僻词效果更好，因训练样本更多。大词表用全 Softmax 极慢，改用<strong>负采样</strong>：把任务变成二分类，1 个正样本配 5 个负样本（gensim 默认），负样本从词表按非均匀概率随机选。</p><h2 id="LSTM-情感分析实战"><a href="#LSTM-情感分析实战" class="headerlink" title="LSTM 情感分析实战"></a>LSTM 情感分析实战</h2><p>流程五步：①制作词向量（可用 gensim 或现成的）→②词与 ID 映射→③构建 RNN&#x2F;LSTM 网络→④训练模型→⑤评估结果。使用 GloVe 词向量（40 万词、每词 50 维），IMDB 数据集 25000 条（正负各 12500）。由词数直方图把最大序列长度设为 250；用 <code>tf.nn.embedding_lookup</code> 把索引转为 <code>(batch, maxSeqLength, numDimensions)</code> 的三维向量；用 <code>BasicLSTMCell(lstmUnits)</code> + <code>DropoutWrapper(output_keep_prob=0.75)</code> + <code>tf.nn.dynamic_rnn</code> 构建网络，取最后隐藏状态接权重与偏置得 prediction；交叉熵损失 + Adam 优化器。超参：<code>batchSize=24</code>、<code>lstmUnits=64</code>、<code>numClasses=2</code>、<code>iterations=50000</code>。学习率经验值 0.001（过大波动大、过小训练慢），优化器常用 Adam，LSTM 单元数取决于文本平均长度，词向量维度一般 50~300。训练中每 1000 次打印 loss&#x2F;accuracy、每 10000 次保存模型；accuracy 达 1.0 往往意味着过拟合，需用测试集监控并<strong>提前终止</strong>。</p><h2 id="激活函数：两类与非饱和优势"><a href="#激活函数：两类与非饱和优势" class="headerlink" title="激活函数：两类与非饱和优势"></a>激活函数：两类与非饱和优势</h2><p>激活函数为神经元引入非线性，使网络能逼近任意非线性函数；不用激活函数时无论多少层都只是线性组合（最原始的感知机）。</p><ul><li><strong>饱和激活函数</strong>：Sigmoid、Tanh。Sigmoid 两侧曲线过于平缓，梯度约等于 0，权重无法更新；Tanh 类似。</li><li><strong>非饱和激活函数</strong>：ReLU、Leaky ReLU、ELU、PReLU、RReLU 等。相对饱和激活函数，非饱和激活函数的优势有两点：①缓解深层网络带来的<strong>梯度消失</strong>问题；②<strong>加快收敛速度</strong>。ReLU 解决了梯度消失，是绝大多数神经网络的选择；Leaky ReLU 解决 ReLU 在输入为负时神经元”死亡”的问题；PReLU 的负半轴斜率 α 是通过学习得到的，而非固定值；此外还有 SELU、Swish、Mish、Softmax 等。</li></ul><p>（注：源资料中各激活函数的具体导数公式与图像为图片形式，此处仅给出可确认的文字结论，未臆造公式。）</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>深度学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>深度学习</tag>
+      
+      <tag>CNN</tag>
+      
+      <tag>LSTM</tag>
+      
+      <tag>激活函数</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>RAG、Agent 与 LangChain 实践</title>
+    <link href="/PresonalWeb/2026/11/22/llm-rag-agent/"/>
+    <url>/PresonalWeb/2026/11/22/llm-rag-agent/</url>
+    
+    <content type="html"><![CDATA[<p>大语言模型会”一本正经地胡说八道”——生成内容看似合理却逻辑混乱或与事实相悖，即<strong>幻觉</strong>。检索增强生成（RAG）通过引入外部知识缓解这一问题，是当下最热门的应用方向之一。</p><h2 id="幻觉成因与-RAG-组成"><a href="#幻觉成因与-RAG-组成" class="headerlink" title="幻觉成因与 RAG 组成"></a>幻觉成因与 RAG 组成</h2><p>幻觉有两类成因：</p><ul><li><strong>训练数据</strong>：知识过时（训练截止后的信息不知道）、知识边界（缺乏垂域知识）、知识偏差（爬取数据未核验，含偏见或事实错误）。</li><li><strong>模型自身</strong>：即使知识在训练数据中，也会因知识长尾（低频知识学得差）、曝光偏差（训练与推理不一致）、对齐不当（偏好标注引入不良偏好）、解码偏差（随机因素影响准确性）而答错。实验显示，模型单独回答”树袋熊和考拉的关系”会答错，但先问”考拉的别名”答对后再问就答对了——说明知识其实存在，只是提取失败。</li></ul><p>RAG 的核心思想正如人类查资料：遇到不懂的问题就检索外部信息再回答。它集成了<strong>外部知识库（Corpus）、检索器（Retriever）、生成器（Generator，即大模型）</strong>：检索器把查询编码，从知识库检索相关文档，再与原始问题一起通过 Prompt 交给大模型生成答案。其优势是不更新模型内部知识就能改善幻觉，避免内部知识更新的计算成本与灾难性遗忘。围绕”如何优化”，RAG 有三个核心问题：①如何优化检索器与大模型的协作（黑盒&#x2F;白盒架构）；②如何优化检索过程（知识库构建、查询增强、检索器、检索效率、重排）；③如何优化增强过程（何时、何处、多次增强与降本增效）。</p><h2 id="架构：黑盒与白盒"><a href="#架构：黑盒与白盒" class="headerlink" title="架构：黑盒与白盒"></a>架构：黑盒与白盒</h2><p>按大模型参数是否可感知&#x2F;微调，RAG 架构分两类：<strong>黑盒增强</strong>（如 GPT-4，闭源，只利用输出反馈优化，不访问内部参数）；<strong>白盒增强</strong>（开源模型，允许微调）。还可按是否微调大模型、是否微调检索器进一步细分，例如不微调、仅微调大模型、同时微调检索器与大模型等组合。白盒架构由于能访问模型内部，可让检索器与生成器更紧密协作（如用大模型的交叉注意力得分标注偏好文档来微调检索器）；黑盒架构则靠 Prompt 工程与输出反馈优化，通用性更强但优化空间受限。选择哪种取决于业务对效果、成本与数据安全的要求。</p><p>检索前的<strong>知识库构建</strong>强调全面与高质量：收集多源文档、清洗过滤、分割为合适块并建立索引。<strong>查询增强</strong>则改进原始查询，使其更精确、更易匹配知识库信息——如对模糊查询做改写、分解或补充上下文。这两步与检索器、效率增强、重排共同构成”如何优化检索过程”的完整答案。</p><h2 id="检索：检索器与向量索引"><a href="#检索：检索器与向量索引" class="headerlink" title="检索：检索器与向量索引"></a>检索：检索器与向量索引</h2><p><strong>检索器</strong>分判别式与生成式。判别式又分：</p><ul><li><strong>稀疏检索器</strong>：基于词频统计编码，典型是 TF-IDF 与 BM25。TF-IDF 用词频 TF（词在文档中出现频率，按文档总词数标准化）乘逆文档频率 IDF（log(总文档数&#x2F;含该词文档数)），高词频+低文档频率得高权重，过滤常见词、保留重要词。BM25 在其基础上加入文档长度归一化与词项饱和度调整，大规模数据表现优异。</li><li><strong>稠密检索器</strong>：用神经网络生成低维稠密向量。<strong>交叉编码类</strong>把查询与文档拼接后送 BERT 类编码器，输出 0~1 相似度，交互充分但计算量大，适合少量候选重排；<strong>双编码器类</strong>分别编码查询与文档再算相似度，可离线预存文档向量，适合工业部署但缺乏交互。代表方法 DPR 用两个独立 BERT 编码器映射查询与段落、点积算相似度并用对比学习优化；ColBERT 引入 Token 级交互改善双编码器；长查询可用 Poly-encoder 的 m 个向量捕获多特征。</li><li><strong>生成式检索器</strong>：把文档信息记在模型参数里，直接生成文档标识符 DocID（数字或基于标题&#x2F;URL&#x2F;N-gram），用 T5、BART 等 Encoder-Decoder，经 MLE 训练加数据增强、排名优化。性能仍稍逊稠密检索，且面临输入长度、大规模文档与动态新增文档的挑战。</li></ul><p><strong>检索效率</strong>靠向量索引。三类方法：基于空间划分（KD 树、Ball 树、LSH 哈希）、基于图（NSW、HNSW，小世界网络思想、贪婪遍历逼近最近邻）、基于量化（PQ 乘积量化，把高维空间切分子空间聚类得码本，用码字 ID 序列近似向量，省内存但引入误差，可再精确排序）。工具库方面，Faiss 支持多索引但不完整；向量数据库如 Milvus、Qdrant、Chroma、Weaviate 等整合存储与管理。</p><p><strong>重排</strong>在送入大模型前精选文档：基于交叉编码（如 MiniLM-L5、Cohere）或用大模型上下文学习（RankGPT，用滑动窗口处理超长文档，按相关性降序输出标识符）。</p><h2 id="生成增强：何时-何处-多次与降本增效"><a href="#生成增强：何时-何处-多次与降本增效" class="headerlink" title="生成增强：何时&#x2F;何处&#x2F;多次与降本增效"></a>生成增强：何时&#x2F;何处&#x2F;多次与降本增效</h2><ul><li><strong>何时增强</strong>：判断模型是否具备内部知识，非必要不增强。方法分外部观测法（直接 Prompt 询问、多次询问看一致性、伪训练数据统计量估计）与内部观测法（探测内部神经元状态）。盲目增强可能因外部知识有噪音而”画蛇添足”。</li><li><strong>何处增强</strong>：在输入端、中间层（交叉注意力编码到隐藏状态）或输出端融合知识。</li><li><strong>多次增强</strong>：针对复杂&#x2F;模糊查询做问题细化、迭代检索（如 Tree of Clarifications 的剪枝）。</li><li><strong>降本增效</strong>：去冗余（LongLLMLingua 按困惑度删 Token；FIT-RAG 双标签打分器按事实性与模型偏好删低分子文档）与复用计算（KV-cache 缓存注意力 Key&#x2F;Value 避免重复计算，但随输入变长显存剧增；RAGCache 设计多级动态缓存：KV 张量缓存库、缓存检索器、RAG 控制器，配 PGDSF 替换策略、重排策略与动态推测流水线）。</li></ul><h2 id="Agent、数据合成与工具"><a href="#Agent、数据合成与工具" class="headerlink" title="Agent、数据合成与工具"></a>Agent、数据合成与工具</h2><p>RAG 在 Agent 中扮演重要角色。经典 Agent 框架含四模块：<strong>配置 Profile</strong>（角色设定）、<strong>记忆 Memory</strong>（检索增强辅助记忆读写）、<strong>计划 Planning</strong>（CoT 分解任务、ICL 调控子任务粒度）、<strong>行动 Action</strong>（调用工具 API 执行）。此外，Self-Instruct 用少量人工指令 + 多步调用大模型合成大量多样化指令数据；Text-to-SQL 的 C3 方法由<strong>清晰提示 Clear Prompting、提示校准 Calibration with Hints、一致输出 Consistent Output</strong>三部分组成；GPTs 允许用户用 Prompt 定制专属 GPT（Description 说明功能、Instructions 预设提示），并可配置知识库与搜索&#x2F;画图&#x2F;代码解释器能力。</p><h2 id="LangChain-最小-RAG-流程"><a href="#LangChain-最小-RAG-流程" class="headerlink" title="LangChain 最小 RAG 流程"></a>LangChain 最小 RAG 流程</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># 1) 安装：pip install langchain langchain_community langchain_chroma</span><br><span class="hljs-keyword">from</span> langchain_community.document_loaders <span class="hljs-keyword">import</span> WebBaseLoader<br>docs = WebBaseLoader(<span class="hljs-string">&quot;https://example.com/page&quot;</span>).load()<br><span class="hljs-comment"># 2) 切分文档</span><br><span class="hljs-keyword">from</span> langchain_text_splitters <span class="hljs-keyword">import</span> RecursiveCharacterTextSplitter<br>splits = RecursiveCharacterTextSplitter(<br>    chunk_size=<span class="hljs-number">1000</span>, chunk_overlap=<span class="hljs-number">200</span>).split_documents(docs)<br><span class="hljs-comment"># 3) 建向量索引</span><br><span class="hljs-keyword">from</span> langchain_chroma <span class="hljs-keyword">import</span> Chroma<br><span class="hljs-keyword">from</span> langchain_openai <span class="hljs-keyword">import</span> OpenAIEmbeddings<br>vectorstore = Chroma.from_documents(splits, OpenAIEmbeddings())<br><span class="hljs-comment"># 4) 检索器 + 生成器 + Prompt + LCEL 链</span><br>retriever = vectorstore.as_retriever()<br><span class="hljs-keyword">from</span> langchain_openai <span class="hljs-keyword">import</span> ChatOpenAI<br>llm = ChatOpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo-0125&quot;</span>)<br><span class="hljs-keyword">from</span> langchain <span class="hljs-keyword">import</span> hub<br>prompt = hub.pull(<span class="hljs-string">&quot;rlm/rag-prompt&quot;</span>)<br><span class="hljs-keyword">from</span> langchain_core.runnables <span class="hljs-keyword">import</span> RunnablePassthrough<br><span class="hljs-keyword">from</span> langchain_core.output_parsers <span class="hljs-keyword">import</span> StrOutputParser<br><span class="hljs-keyword">def</span> <span class="hljs-title function_">format_docs</span>(<span class="hljs-params">docs</span>):<br>    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;\n\n&quot;</span>.join(d.page_content <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> docs)<br>rag_chain = (&#123;<span class="hljs-string">&quot;context&quot;</span>: retriever | format_docs,<br>              <span class="hljs-string">&quot;question&quot;</span>: RunnablePassthrough()&#125;<br>             | prompt | llm | StrOutputParser())<br>rag_chain.invoke(<span class="hljs-string">&quot;What is Task Decomposition?&quot;</span>)<br></code></pre></td></tr></table></figure><p>LangChain 的六大模块是 Model IO、Retrieval、Chains、Memory、Agents、Callbacks；LlamaIndex 更专注数据索引与检索，适合大数据量场景。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>应用</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>RAG</tag>
+      
+      <tag>LangChain</tag>
+      
+      <tag>Agent</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>Prompt 工程：上下文学习与思维链</title>
+    <link href="/PresonalWeb/2026/11/22/llm-prompt-icl-cot/"/>
+    <url>/PresonalWeb/2026/11/22/llm-prompt-icl-cot/</url>
+    
+    <content type="html"><![CDATA[<p>随着模型规模与能力增长，NLP 范式从”预训练-微调-预测”转向”预训练-提示预测”：通过精心设计的 Prompt 引导预训练模型直接适应下游任务，免去微调开销。这就是 Prompt 工程。</p><h2 id="Prompt-四元素与分词"><a href="#Prompt-四元素与分词" class="headerlink" title="Prompt 四元素与分词"></a>Prompt 四元素与分词</h2><p>Prompt 是指用于指导生成式模型执行任务的输入指令。一个好的 Prompt 通常由四个基本元素构成：</p><ul><li><strong>任务说明</strong>：清晰、明确地提出具体任务要求；</li><li><strong>上下文</strong>：提供背景信息、知识前提、示例等，增强任务理解；</li><li><strong>问题</strong>：用户的具体查询或待处理信息；</li><li><strong>输出格式</strong>：期望的回答形式，如”以 JSON 格式返回”。</li></ul><p>优化前后的对比很直观：把”判断下面句子的情感……”改写成带示例、带 <code>&#123;&quot;结果&quot;: &quot; &quot;&#125;</code> JSON 格式要求的规范 Prompt，模型输出质量显著提升。</p><p>Prompt 送入模型前要先<strong>分词</strong>：拆成 Token 序列，每个 Token 有唯一 Token ID，再经嵌入矩阵变成向量。分词算法有 BBPE、BPE、WordPiece 等。以 **BBPE（Byte-Level BPE）**为例，流程四步：①把所有字符按底层编码拆成字节作为初始词表；②统计所有相邻 Token 对的出现频率；③合并频率最高的 Token 对，加入词表；④迭代合并直到达到预设词表大小或合并次数。</p><p><strong>词表大小是权衡</strong>：词表过小（如 256 个单字节）虽能组合出所有汉字与英文，但形态相近意义不同的词难以区分，且生成序列变长；词表过大则长尾词学习不深入、难以捕捉同词不同形态的关联。高频词&#x2F;短语可收为独立 Token（如”干脆”），生僻字则由多个 Token 组合表示。表中可见 DeepSeek、Qwen 对中文优化后平均每个 Token 表示约 1.3 个字，而 LLaMA、GPT-4 以英文语料为主、中文分词效率较低。</p><p>不同模型的分词器差异直接影响性能。词表大小决定分词粒度：LLaMA1&#x2F;2 为 32000、LLaMA3 为 128256、DeepSeek-V2 为 100002、GPT-3.5&#x2F;4 为 100256、Qwen-1.5 为 151646。中文优化好的模型平均每个 Token 表示约 1.3 个字，常用词甚至一个 Token 表示；英文中因有 “ly”、”ist” 等后缀 Token，一个单词通常需 1 个以上 Token。单个 Token 承载更多语义，表达同样文本只需更少 Token，显著提升推理效率。</p><p>Prompt 越丰富，推理速度越慢、成本越高。<strong>Prompt 压缩</strong>技术因此重要：LLMLingua 用由粗到细的压缩把 Prompt 压到原来的 1&#x2F;20 且几乎不损失性能；FIT-RAG 压缩检索内容，把上下文缩短到约 50% 并保持性能稳定。分词之后，Token 经嵌入矩阵转为固定维度的表征向量输入模型；生成时模型计算词表上每个词的概率，采样出 Token 再转回文本。</p><h2 id="上下文学习（ICL）"><a href="#上下文学习（ICL）" class="headerlink" title="上下文学习（ICL）"></a>上下文学习（ICL）</h2><p>ICL 通过构造含演示示例、任务说明的 Prompt，让模型从上下文中学习任务逻辑，无需额外训练。按示例数量分三种形式：</p><table><thead><tr><th>形式</th><th>示例数</th><th>特点</th></tr></thead><tbody><tr><td>Zero-shot</td><td>0</td><td>只给任务说明，泛化强但完全依赖模型能力</td></tr><tr><td>One-shot</td><td>1</td><td>贴合”举一反三”，效果强依赖示例代表性</td></tr><tr><td>Few-shot</td><td>几个~十几个</td><td>显著提升任务表现，但推理成本随示例增加</td></tr></tbody></table><p><strong>为何奏效</strong>？一种解释是”将 ICL 视为隐式贝叶斯推理”：模型预训练时已学到大量潜在概念，演示示例起到”锚定”作用，把模型锚定到相关概念（如积极情感的表现形式）上，从而基于这些概念预测答案。</p><p><strong>演示示例选择</strong>主要靠相似性与多样性。三类方法：①<strong>直接检索</strong>（如 KATE，用 RoBERTa 编码去掉标签的示例与问题，按余弦相似度取 Top-K，简单易用但易同质化）；②<strong>聚类检索</strong>（先聚类再从各簇选代表，兼顾多样性）；③<strong>迭代检索</strong>（多轮筛选优化）。</p><p><strong>影响因素</strong>：预训练数据的领域丰富度、任务多样性、分布特性（突发性分布与罕见类别）都影响 ICL；模型参数需达亿级才涌现 ICL，规模越大越强；演示示例的格式、输入-标签映射正确性（大模型对错误映射更敏感）、数量（增多但边际递减）与顺序（有模型依赖性）也都关键；任务说明质量直接影响效果。</p><h2 id="思维链（CoT）"><a href="#思维链（CoT）" class="headerlink" title="思维链（CoT）"></a>思维链（CoT）</h2><p>面对算术、常识、符号推理等复杂任务，仅靠扩大规模会遇到”平坦扩展曲线（Flat Scaling Curves）”。CoT 模拟人类逐步推理，在 Prompt 中引入中间推理步骤，引导模型一步一步生成答案，突破该限制。早期方法手工构造少量含推理过程的示例（Few-Shot Demonstrations）。</p><p>CoT 衍生方法按推理方式归纳为三大模式：</p><table><thead><tr><th>模式</th><th>思想</th><th>代表方法</th></tr></thead><tbody><tr><td>按部就班</td><td>一步步形成逻辑连贯链条</td><td>CoT、Zero-Shot CoT、Auto-CoT</td></tr><tr><td>三思后行</td><td>每步评估当前情况、从多方向选最佳</td><td>ToT（思维树）、GoT（思维图）</td></tr><tr><td>集思广益</td><td>生成多条路径再整合结果</td><td>Self-Consistency</td></tr></tbody></table><ul><li><strong>Zero-Shot CoT</strong>：无需手工示例，用”Let’s think step by step（让我们一步一步思考）”触发；两阶段——先生成推理步骤，再把原问题+推理步骤+”因此，最终答案为”拼回去让模型输出最终答案。多个推理任务上可与少样本 CoT 媲美甚至更优。</li><li><strong>Auto-CoT</strong>：在 Zero-Shot CoT 基础上，用模型自动生成相关问题及推理链作示例（问题聚类→构造样例），免去人工标注。</li><li><strong>ToT &#x2F; GoT</strong>：每步停下来评估、探索多个推理方向，像在森林中边走边看，找出最佳路径。</li><li><strong>Self-Consistency</strong>：三步——①用 CoT&#x2F;Zero-Shot CoT 在随机采样下生成一组多样化推理路径；②收集每条路径的最终答案并统计频率；③选出现频率最高的答案作为最一致结果。它不依赖特定 CoT 形式，可与其他方法兼容。</li></ul><h2 id="实用技巧：心理暗示"><a href="#实用技巧：心理暗示" class="headerlink" title="实用技巧：心理暗示"></a>实用技巧：心理暗示</h2><p>除了规范编写、合理归纳、适时用 CoT，还可<strong>善用心理暗示</strong>——通过角色扮演与情景代入激发模型潜力。</p><p><strong>角色扮演（Role-Playing）</strong>：用 Prompt 给模型设定详尽角色（如”专业的小浣熊营养顾问”），包含具体属性、职责、知识与技能。有效角色要对任务有明显优势，额外描述强调优势通常带来更好结果。例子中，设定角色后模型既坚持小浣熊自然饮食原则，又给出”干脆面作零食、控制分量、搭配果蔬”的合理建议。</p><p><strong>情景代入</strong>：把特定情境所需的专业知识、历史背景嵌入响应。例子中，先描述”90 年代街头、放学小朋友玩弹珠卡片”的情景，再问小浣熊干脆面带来的快乐，模型便从口味描述上升到收集水浒卡片的童年记忆，唤起情感共鸣。此外，多模态场景下 Prompt 还可包含画面描述，指导文生图等任务。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>Prompt</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>Prompt</tag>
+      
+      <tag>ICL</tag>
+      
+      <tag>CoT</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>模型编辑：精准修改大模型知识</title>
+    <link href="/PresonalWeb/2026/11/22/llm-model-editing/"/>
+    <url>/PresonalWeb/2026/11/22/llm-model-editing/</url>
+    
+    <content type="html"><![CDATA[<p>大语言模型有时会输出偏见、毒性或知识错误（如把”斑马的皮肤颜色”答成”肉色”，实际是黑色）。重新预训练成本巨大且无法保证数据永远完美，微调十亿级参数又成本高、易过拟合和灾难性遗忘。**模型编辑（Model Editing）**由此应运而生：精准、高效地修正模型中的特定知识点，同时不影响无关输出。</p><h2 id="定义与五个性质"><a href="#定义与五个性质" class="headerlink" title="定义与五个性质"></a>定义与五个性质</h2><p>书中把 KME、KE 等概念统一为模型编辑（ME），把”编辑””事实”统一为<strong>知识点</strong>。每次编辑修改一个知识点 k，k 由问题 x_k 与答案 y_k 组成，目标是：</p><figure class="highlight gml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs gml">M*(<span class="hljs-variable language_">x</span>) = y_k,  若 <span class="hljs-variable language_">x</span> = x_k 或与 x_k 相关<br>M*(<span class="hljs-variable language_">x</span>) = M(<span class="hljs-variable language_">x</span>), 若 <span class="hljs-variable language_">x</span> 与 x_k 无关<br></code></pre></td></tr></table></figure><p>由于知识内在关联，”牵一发而动全身”，精准可控是核心挑战。模型编辑需满足五个性质：</p><table><thead><tr><th>性质</th><th>含义</th><th>斑马示例</th></tr></thead><tbody><tr><td>准确性 Accuracy</td><td>编辑后能正确回答目标问题 x_k</td><td>“斑马的皮肤是什么颜色的？”→黑色</td></tr><tr><td>泛化性 Generality</td><td>能回答 x_k 的语义相似改写</td><td>“剃毛后的斑马是什么颜色的？”→黑色</td></tr><tr><td>可迁移性 Portability</td><td>能把知识迁移到间接相关问题</td><td>“皮肤为黑色的马是什么马？”→斑马（反向&#x2F;推理&#x2F;实体替换）</td></tr><tr><td>局部性 Locality</td><td>不影响无关问题的输出</td><td>“鸵鸟会飞吗？”答案不变</td></tr><tr><td>高效性 Efficiency</td><td>编辑效率高，支持批量编辑</td><td>—</td></tr></tbody></table><p>其中准确性用指示函数 <code>Acc = I(M*(x_k) = y_k)</code> 衡量，是最基本的要求；泛化性在数据集 D_G 上取平均 <code>Gen = (1/|D_G|)Σ I(M*(x_i)=y_k)</code>，防止编辑后模型只过拟合特定输入；可迁移性在 D_P 上取平均 <code>Port = (1/|D_P|)Σ I(M*(x_i)=y_i)</code>，D_P 中的是与 k 相关但<strong>答案不同</strong>的问题（反向、推理、实体替换三类），且不与 D_G 重叠。局部性要求编辑后不影响无关问题（如”斑马喜欢吃什么？””鸵鸟会飞吗？”），高效性关注编辑速度与是否支持批量。多数方法难以同时兼顾五项——尤其可迁移性往往是短板，这也是模型编辑的核心挑战。</p><h2 id="常用数据集"><a href="#常用数据集" class="headerlink" title="常用数据集"></a>常用数据集</h2><table><thead><tr><th>数据集</th><th>类型</th><th>测试规模</th><th>输入→输出</th></tr></thead><tbody><tr><td>zsRE</td><td>知识关联</td><td>244,173</td><td>事实陈述→对象</td></tr><tr><td>COUNTERFACT</td><td>知识关联</td><td>21,919</td><td>事实问题→对象</td></tr><tr><td>WikiGen</td><td>文本生成</td><td>68,000</td><td>Wiki 段落→续写</td></tr><tr><td>T-REx-100&#x2F;-1000</td><td>知识关联</td><td>100&#x2F;1,000</td><td>事实陈述→对象</td></tr><tr><td>ParaRel</td><td>知识关联</td><td>253,448</td><td>事实问题→对象</td></tr><tr><td>MQuAKE-CF&#x2F;-T</td><td>知识关联</td><td>9,218&#x2F;1,825</td><td>多跳问题→对象</td></tr></tbody></table><p>zsRE 使用最广，通过众包模板问题评估模型对实体间关系（如出生地、职业）的编辑能力。</p><h2 id="方法分类：外部拓展法与内部修改法"><a href="#方法分类：外部拓展法与内部修改法" class="headerlink" title="方法分类：外部拓展法与内部修改法"></a>方法分类：外部拓展法与内部修改法</h2><p>类比冒险游戏升级：外部拓展像”置办装备”，内部修改像”锻炼身体”。</p><ul><li><strong>外部拓展法</strong>：把新知识存入外部参数或知识库，与原模型一起作为编辑后模型，不改原参数。又分<strong>知识缓存法</strong>（如 SERAC，含门控单元、编辑缓存、推理模块，门控判断问题是否与缓存知识相关，相关知识交给推理模块、无关则交原模型；存储形式有事实知识、自然语言补丁、正则表达式三种）与<strong>附加参数法</strong>（如 CaliNET、T-Patcher，直接在模型层间插入补丁）。</li><li><strong>内部修改法</strong>：调整模型内部特定层或神经元。又分<strong>元学习法</strong>（KE、MEND，把元知识看作超网络，让模型”学习如何编辑”，支持批量编辑）与<strong>定位编辑法</strong>（KN、ROME、MEMIT，先定位知识存储位置再精确编辑）。</li></ul><h2 id="T-Patcher：附加参数法代表"><a href="#T-Patcher：附加参数法代表" class="headerlink" title="T-Patcher：附加参数法代表"></a>T-Patcher：附加参数法代表</h2><p>T-Patcher 在<strong>最后一个 Transformer 层的全连接前馈层</strong>添加额外参数（补丁）。它把 FFN 视为键值存储体：查询 q 与键矩阵 W_fc 相乘得激活 a，再与值矩阵 W_proj 相乘得输出 FFN(q)&#x3D;a·W_proj+b_v。补丁形式是键值对 (k_p, v_p) 加偏置 b_p，添加后输出变为 <code>FFN_p(q) = FFN(q) + a_p·v_p</code>——补丁像一个很小的修正器，只被相关输入激活。</p><p>训练时冻结原参数，为每个待编辑 Token 添加补丁，损失从两个角度设计：</p><ul><li><strong>准确性损失</strong> L_Acc &#x3D; l_a(k_p, b_p) + α·l_e(k_p, v_p, b_p)，其中激活损失 l_a 确保补丁在目标输入下被激活，编辑损失 l_e 确保激活后输出符合预期。</li><li><strong>局部性损失</strong>：约束补丁不被无关输入激活，从而不影响无关输出。</li></ul><h2 id="ROME：定位编辑法代表"><a href="#ROME：定位编辑法代表" class="headerlink" title="ROME：定位编辑法代表"></a>ROME：定位编辑法代表</h2><p>ROME（Rank-One Model Editing）先用<strong>因果跟踪实验</strong>定位知识存储位置。知识表示为元组 t&#x3D;(s, r, o)（主体、关系、客体），实验三步：①正常推理，保存各模块输出；②干扰推理，向主体嵌入加噪声形成混乱状态；③恢复推理，逐个把某 Token 在某层的输出恢复为”干净”状态，记录恢复前后答案概率的增量（<strong>因果效应</strong>）。在 1000 个知识陈述上的实验揭示：中间层 Transformer 处理主体末尾 Token 时的因果效应主要来自<strong>全连接前馈层</strong>。阻断实验进一步佐证。由此 ROME 认为<strong>知识存储于中间层，关键参数在全连接前馈层</strong>。</p><p>知识存储机制上，ROME 假设 FFN 是键值存储体：起始层注意力把主体信息汇入末尾 Token 表示，中间层 FFN 查询该表示并把知识融入残差流，末尾注意力整理信息生成输出。</p><p><strong>编辑三步</strong>：①确定键向量（在主体末尾 Token 位置计算编辑事实在目标 FFN 的键 k*）；②优化值向量 v*；③插入知识——求解约束优化得到 W_proj 的更新矩阵，向 FFN 插入新键值对。与 T-Patcher 不同，ROME 把下投影矩阵的<strong>输入向量</strong>看作键、<strong>输出向量</strong>看作值（T-Patcher 则把上投影的参数向量看作键、下投影的参数向量看作值）；上投影矩阵 W_fc 与激活函数 σ 计算出查询键 k*，下投影矩阵 W_proj 与之运算输出值 v*。ROME 是秩一编辑（Rank-One），每次插入一对键值；MEMIT 在此基础上设计并行批量编辑技术，能同时编辑大量事实，在保持四项性质稳定的同时满足高效性。</p><h2 id="方法对比"><a href="#方法对比" class="headerlink" title="方法对比"></a>方法对比</h2><table><thead><tr><th>方法</th><th>类别</th><th>准确性</th><th>泛化性</th><th>可迁移性</th><th>局部性</th><th>批量编辑</th></tr></thead><tbody><tr><td>SERAC</td><td>知识缓存</td><td>高</td><td>高</td><td>低</td><td>高</td><td>支持</td></tr><tr><td>CaliNET</td><td>附加参数</td><td>低</td><td>低</td><td>—</td><td>中</td><td>支持</td></tr><tr><td>T-Patcher</td><td>附加参数</td><td>高</td><td>高</td><td>高</td><td>中</td><td>不支持</td></tr><tr><td>KE</td><td>元学习</td><td>低</td><td>低</td><td>—</td><td>高</td><td>支持</td></tr><tr><td>MEND</td><td>元学习</td><td>中</td><td>高</td><td>中</td><td>高</td><td>支持</td></tr><tr><td>KN</td><td>定位编辑</td><td>中</td><td>低</td><td>—</td><td>中</td><td>不支持</td></tr><tr><td>ROME</td><td>定位编辑</td><td>高</td><td>高</td><td>高</td><td>高</td><td>不支持</td></tr><tr><td>MEMIT</td><td>定位编辑</td><td>高</td><td>高</td><td>高</td><td>高</td><td>支持</td></tr></tbody></table><p>SERAC 无需额外训练、适合快速响应与批量编辑但可迁移性差；T-Patcher 准确性&#x2F;泛化&#x2F;迁移都高但批量编辑内存需求高；元学习方法训练设计复杂、在大模型上可能受限；ROME 与 MEMIT 四项性质都高，主要针对 decoder-only 模型设计，MEMIT 还针对批量编辑做了优化。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>进阶主题</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>模型编辑</tag>
+      
+      <tag>ROME</tag>
+      
+      <tag>MEMIT</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>PEFT 与 LoRA：大模型高效微调</title>
+    <link href="/PresonalWeb/2026/11/22/llm-peft-lora/"/>
+    <url>/PresonalWeb/2026/11/22/llm-peft-lora/</url>
+    
+    <content type="html"><![CDATA[<p>预训练大模型在通用语料上积累了丰富知识，但开源模型的训练数据有限，在医学、金融、法学等垂直领域存在知识边界，需要<strong>下游任务适配</strong>。上下文学习与指令微调是两条有效途径，但各有缺陷；参数高效微调（PEFT）正是为弥补这些不足而生。</p><h2 id="上下文学习-vs-指令微调"><a href="#上下文学习-vs-指令微调" class="headerlink" title="上下文学习 vs 指令微调"></a>上下文学习 vs 指令微调</h2><p>**上下文学习（In-Context Learning）**把任务转化为生成任务，通过设计 Prompt 驱动模型完成下游任务。Few-shot ICL 把样本-标签对转为自然语言指令与示例，拼接测试样本一起输入，无需更新任何参数即可快速把单一模型用于多种任务。但它有两个缺点：性能与微调仍有差距，且 Prompt 设计耗费人力、不同 Prompt 差异大；推理代价会随样例增多快速增加。</p><p><strong>指令微调（Instruction Tuning）<strong>先构建指令数据集再做监督微调，让模型学习并遵循任务指令。指令数据通常包含指令（任务描述）、可选示例、问题与回答，构建有两条路：①</strong>数据集成</strong>——用模板把带标签的自然语言数据集转为 <code>&lt;输入, 输出&gt;</code> 指令对，如 Flan、P3；②<strong>大语言模型生成</strong>——人工手写少量指令数据，再用 GPT-3.5-Turbo、GPT-4 等闭源模型扩展，如 InstructWild、Self-Instruct。微调后模型的指令跟随能力显著提升，但代价高昂：以 LLaMA2-7B 为例，全量微调需要近 60GB 内存，消费级 RTX4090（24GB）根本无法完成。</p><h2 id="PEFT-三大类"><a href="#PEFT-三大类" class="headerlink" title="PEFT 三大类"></a>PEFT 三大类</h2><p>参数高效微调旨在避免微调全部参数，只更新一小部分参数以降低成本。主流方法分三类：</p><table><thead><tr><th>类别</th><th>思想</th><th>典型方法</th></tr></thead><tbody><tr><td>参数附加方法</td><td>冻结原模型，只微调新增的小模块</td><td>Prompt-tuning、Prefix-tuning、Adapter-tuning、Proxy-tuning</td></tr><tr><td>参数选择方法</td><td>只选部分参数微调，冻结其余</td><td>BitFit、Child-tuning、FishMask</td></tr><tr><td>低秩适配方法</td><td>用低秩矩阵近似权重更新</td><td>LoRA、AdaLoRA、DyLoRA、DoRA</td></tr></tbody></table><p>PEFT 的优势有三：计算效率高（更新参数少）、存储效率高（微调后只需存少量参数）、适应性强（无需重训整个模型即可切换任务）。在 A100（80GB）上的对比显示，全量微调 7B&#x2F;12B 模型会显存溢出（OOM），而 LoRA 分别只需 32GB&#x2F;56GB，让单卡微调成为可能。</p><h2 id="主流方法要点"><a href="#主流方法要点" class="headerlink" title="主流方法要点"></a>主流方法要点</h2><ul><li><strong>Prompt-tuning（加在输入）</strong>：在输入嵌入前拼接可微分的连续张量（软提示）。输入 X∈R^{n×d}，软提示 P∈R^{m×d}，拼成 <code>[P;X]∈R^&#123;(m+n)×d&#125;</code> 送入 Transformer，训练时只更新 P。软提示长度通常 20 以上，用词表 Token 或类名初始化优于随机初始化。T5-XXL 用 Prompt-tuning 只需 20480 个参数（软提示长度 5），还能用单一冻结模型做多任务。它最初的动机是自动学习提示词，替代不可微的硬提示（Hard prompt）。</li><li><strong>Prefix-tuning（加在模型）</strong>：把连续可训练前缀插入到每一层注意力模块的键 K 和值 V 之前（P_k、P_v），相比 Prompt-tuning 参数量更大。为稳定优化，通常先用 MLP 重参数化，训练完丢弃 MLP 只留前缀参数。</li><li><strong>Adapter-tuning（加在模型）</strong>：在注意力层与全连接层之后插入适配器模块，采用瓶颈结构——下投影压缩到低维、非线性映射、上投影还原。训练时冻结原参数，只微调适配器、层正则化与分类层。</li><li><strong>BitFit（参数选择）</strong>：只优化网络每层的偏置项（Biases）与任务分类头。偏置仅占总参数约 0.08%–0.09%，参数效率极高，在 GLUE 上可与全量微调媲美，甚至某些任务更好；且允许更大学习率、优化更稳定。但主要在 BERT&#x2F;RoBERTa 等小模型上验证，大模型表现尚不明确。</li></ul><h2 id="LoRA：低秩适配"><a href="#LoRA：低秩适配" class="headerlink" title="LoRA：低秩适配"></a>LoRA：低秩适配</h2><p><strong>核心公式</strong>：基于”过参数化模型固有维度很低”的假设，LoRA 把权重更新矩阵 ΔW 低秩分解为两个小矩阵 B∈R^{d×r}、A∈R^{r×k}（r ≪ min{d,k}）：</p><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">W</span> = W₀ + α·B·A<br></code></pre></td></tr></table></figure><p>其中 α 是缩放因子。初始化时 <strong>A 用随机高斯分布、B 用零</strong>（这样训练开始时 ΔW&#x3D;0，不扰动预训练权重）。训练中固定 W₀，只微调 A、B，更新参数量为 r×(d+k)，远小于全量的 d×k。原本 LoRA 应用于注意力层权重，后续工作表明用于 FFN 层还能进一步提升性能。它不增加推理延迟，且训练后可把 B、A 从模型分离封装成<strong>可插拔插件</strong>。</p><p><strong>参数效率案例</strong>：LLaMA2-7B 第一个 FFN 层权重全量微调需 11008×4096 ≈ 4509 万参数；r&#x3D;4 时 LoRA 只需 11008×4 + 4×4096 &#x3D; 60416 个参数，不到原参数量的千分之一。</p><p><strong>显存对比</strong>：微调显存包括权重、激活、梯度、优化器四部分。RTX4090（24GB）上 LLaMA2-7B 全量微调约需 60GB（溢出），LoRA 只需约 23GB——优化器内存减少约 25GB、梯度内存减少约 14GB，虽因增量参数使权重&#x2F;激活略增约 2GB，但整体大幅下降；反向传播涉及参数更少，速度还提升约 1.9 倍。</p><h2 id="LoRA-变体"><a href="#LoRA-变体" class="headerlink" title="LoRA 变体"></a>LoRA 变体</h2><p>复杂任务（如数学推理）上 LoRA 与全量微调仍有差距，变体从三个角度改进：</p><ul><li><strong>打破低秩瓶颈</strong>：ReLoRA 提出合并-重置（merge-and-reinit），周期性地把 LoRA 模块合并进主模型 <code>Wᵢ ← Wᵢ + αBᵢAᵢ</code>，再把 A 置零、B 用 Kaiming 重新初始化，并用幅度剪枝重置优化器状态。多次低秩更新累积成高秩，接近全秩训练效果。</li><li><strong>动态秩分配</strong>：AdaLoRA 把 ΔW 参数化为 SVD 形式 <code>W = W₀ + PΛQ</code>（P、Q 正交，Λ 为奇异值对角阵），按梯度-权重乘积的移动平均构造重要性得分，迭代剪枝不重要的奇异值，并加正交性惩罚保证稳定。</li><li><strong>训练过程优化</strong>：DoRA（权重分解低秩适应）把预训练权重分解为<strong>大小向量 m 与方向矩阵 V</strong>，只对方向分量施加 LoRA，约束梯度更新聚焦方向变化，增强训练稳定性、缓解过拟合与超参敏感。</li><li><strong>插件化泛化</strong>：LoRAHub 把多个任务的 LoRA 插件逐元素线性加权组合成单一模块，再用无梯度方法（Shiwa）在新任务示例上自适应学习组合权重，融合多任务能力迁移到新任务。</li></ul><p>从实践角度看，PEFT 的价值不只是”省显存”：由于每个任务只需保存一份很小的增量参数，同一基座模型可以同时服务多个任务，推理时按任务加载对应插件即可；训练后插件可与基座合并，不引入额外推理延迟。Hugging Face 的 HF-PEFT 库已把这些方法封装成开箱即用的工具，在表格数据处理、金融 Text-to-SQL 等垂直场景都有落地。需要注意的是，LoRA 的秩 r 并非越大越好——冗余的秩会带来性能与效率退化，因此 AdaLoRA 等动态分配方法才有意义；而在数学推理等复杂任务上，LoRA 与全量微调仍有差距，选用时要结合任务复杂度权衡。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>微调</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>PEFT</tag>
+      
+      <tag>LoRA</tag>
+      
+      <tag>微调</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU</title>
+    <link href="/PresonalWeb/2026/11/22/llm-llama-architecture/"/>
+    <url>/PresonalWeb/2026/11/22/llm-llama-architecture/</url>
+    
+    <content type="html"><![CDATA[<p>LLaMA 是 Meta AI 开发的开源大语言模型，权重在非商业许可下向学术界开放。它在 Transformer 原始架构上做了三处关键改造，并坚持”小模型 + 大数据”路线，催生出繁荣的衍生生态。</p><h2 id="版本、语料与”小模型-大数据”"><a href="#版本、语料与”小模型-大数据”" class="headerlink" title="版本、语料与”小模型 + 大数据”"></a>版本、语料与”小模型 + 大数据”</h2><table><thead><tr><th>版本</th><th>时间</th><th>参数量（亿）</th><th>语料规模</th></tr></thead><tbody><tr><td>LLaMA-1</td><td>2023.02</td><td>67 &#x2F; 130 &#x2F; 325 &#x2F; 652</td><td>约 5TB</td></tr><tr><td>LLaMA-2</td><td>2023.07</td><td>70 &#x2F; 130 &#x2F; 340 &#x2F; 700</td><td>约 7TB</td></tr><tr><td>LLaMA-3</td><td>2024.04</td><td>80 &#x2F; 700</td><td>约 50TB</td></tr></tbody></table><p>与 GPT 系列”模型规模与语料同步提升”不同，LLaMA 在模型规模上保持相对稳定，更专注扩大预训练数据。LLaMA-1 在 Chinchilla 扩展法则指引下实践”小模型 + 大数据”：用 5TB 优质数据训练相对较小的模型，参数越小推理越快，更适合算力有限场景。其预训练数据涵盖 Common Crawl、C4，以及 GitHub、Wikipedia、Gutenberg、Books3、Arxiv、StackExchange 等来源。LLaMA-1 四个版本的层数&#x2F;隐维&#x2F;头数依次为 32&#x2F;4096&#x2F;32、40&#x2F;5120&#x2F;40、60&#x2F;6656&#x2F;52、80&#x2F;8192&#x2F;64，对应 7B&#x2F;13B&#x2F;32B&#x2F;65B（67&#x2F;130&#x2F;325&#x2F;652 亿参数）。</p><p>LLaMA-2 语料扩至约 7TB，并引入 RLHF：先用公开指令微调数据集做有监督微调，再训练 RLHF 奖励模型，基于 PPO（近端策略优化）与拒绝采样更新模型。其 7B&#x2F;13B&#x2F;34B&#x2F;70B 中，34B 与 70B 额外采用 GQA。LLaMA-3 语料高达 50TB（是 LLaMA-2 的 7 倍），含丰富代码与超 5% 非英文数据（30 多种语言），同样做了 RLHF；架构几乎不变，仅把词表扩大三倍，减少了中文等字符被拆成多个 Token 的情况、提升推理效率，8B 版本性能超越 LLaMA-2 70B，70B 版本多项任务超越 GPT-4。</p><h2 id="三大改造"><a href="#三大改造" class="headerlink" title="三大改造"></a>三大改造</h2><ol><li><strong>Pre-Norm + RMSNorm</strong>：受 GPT-3 启发，把归一化从子层输出移到输入（前置归一化），提升训练稳定性；具体方法用 RMSNorm 而非 LayerNorm。</li><li><strong>SwiGLU 激活函数</strong>：受 PaLM 启发，用 SwiGLU 替代 ReLU，在很多评测集上效果明显提升。</li><li><strong>RoPE 旋转位置编码</strong>：受 GPT-Neo 启发，用相对位置编码 RoPE 替代绝对位置编码，在自注意力前对 Q、K 施加旋转，增强位置表达。</li></ol><p>三项改造分别借鉴不同模型，可归纳如下：</p><table><thead><tr><th>改造</th><th>借鉴来源</th><th>作用</th></tr></thead><tbody><tr><td>Pre-Norm + RMSNorm</td><td>GPT-3 &#x2F; T5</td><td>归一化子层输入，训练更稳定</td></tr><tr><td>SwiGLU 激活</td><td>PaLM</td><td>替代 ReLU，提升模型效果</td></tr><tr><td>RoPE 位置编码</td><td>GPT-Neo</td><td>相对位置编码，增强序列顺序理解</td></tr></tbody></table><p>SwiGLU 的公式中 σ 为 Sigmoid 函数，替代原始 ReLU 后在很多评测集上带来明显提升；RoPE 在自注意力操作之前加到查询与键上；全连接前馈模块则改用 Pre-Norm。整体来看，LLaMA 解码块与标准 Transformer 解码器的差异集中在：词嵌入层换 RoPE、注意力块用 SwiGLU、前馈块前置 RMSNorm。RMSNorm 通过均方根归一化简化了 LayerNorm 的均值&#x2F;方差计算，在保持效果的同时更高效，是 LLaMA 稳定性的重要保障。</p><p>此外，**GQA（分组查询注意力）**在 LLaMA-2 的 34B&#x2F;70B 与 LLaMA-3 两个版本上采用：键和值不再与查询一一对应，而是一组查询共享同一份 K&#x2F;V，有效降低内存占用与参数量、提升计算效率。</p><p><strong>训练细节</strong>：使用 AdamW 优化器（β₁&#x3D;0.9，β₂&#x3D;0.95）；cosine 学习率调度，最终学习率为最大值的 10%；权重衰减 0.1；梯度裁剪（剪枝）设为 1；2000 步热启动（warmup）；不同尺寸模型用不同学习率与 batch size。这些细节共同保障了大规模预训练的稳定性。</p><h2 id="RMSNorm-代码逻辑"><a href="#RMSNorm-代码逻辑" class="headerlink" title="RMSNorm 代码逻辑"></a>RMSNorm 代码逻辑</h2><p>LlamaRMSNorm 相当于 T5LayerNorm，核心是算均方根而非均值&#x2F;方差：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">LlamaRMSNorm</span>(nn.Module):<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, hidden_states</span>):<br>        input_dtype = hidden_states.dtype<br>        variance = hidden_states.to(torch.float32).<span class="hljs-built_in">pow</span>(<span class="hljs-number">2</span>).mean(-<span class="hljs-number">1</span>, keepdim=<span class="hljs-literal">True</span>)<br>        hidden_states = hidden_states * torch.rsqrt(variance + <span class="hljs-variable language_">self</span>.variance_epsilon)<br>        <span class="hljs-keyword">return</span> (<span class="hljs-variable language_">self</span>.weight * hidden_states).to(input_dtype)<br></code></pre></td></tr></table></figure><p>先转 float32 算方差、用 <code>rsqrt</code> 归一化，再乘可学习缩放因子 <code>weight</code>，最后转回原 dtype。相比原始 RMSNorm，LLaMA 加入了可学习的缩放因子（与偏移参数）。</p><h2 id="RoPE：inv-freq、rotate-half-与-apply-rotary-pos-emb"><a href="#RoPE：inv-freq、rotate-half-与-apply-rotary-pos-emb" class="headerlink" title="RoPE：inv_freq、rotate_half 与 apply_rotary_pos_emb"></a>RoPE：inv_freq、rotate_half 与 apply_rotary_pos_emb</h2><p>RoPE 用复数旋转的几何操作把位置信息引入 Q、K，实现相对位置编码效果。其中 θ 是位置编码的频率参数，m 表示位置；通过这种方式能在任意偶数维度上实现位置编码，且矩阵形式具有稀疏性，计算更快。其核心不是像 BERT 那样加一个绝对位置向量，而是让 Q、K 随位置旋转，使注意力分数天然包含相对位置信息。源码还会在序列长度超过缓存时重算 sin&#x2F;cos 并更新缓冲区，保证长序列推理正确。</p><ul><li><strong>inv_freq</strong>：<code>1.0 / (base ** (torch.arange(0, dim, 2) / dim))</code>，注册为 buffer（不可训练但持久保存）；再用 <code>einsum(&quot;i,j-&gt;ij&quot;, t, inv_freq)</code> 得到位置-频率矩阵，拼接后缓存 sin&#x2F;cos，避免每次前向重复计算。</li><li><strong>rotate_half</strong>：把张量后半部分取负并与前半部分交换拼接——<code>cat((-x2, x1), dim=-1)</code>，实现旋转效果。</li><li><strong>apply_rotary_pos_emb</strong>：对 cos&#x2F;sin 去掉冗余维度并用 <code>position_ids</code> 取出后扩展维度，然后分别作用到 Q、K：</li></ul><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs python">q_embed = (q * cos) + (rotate_half(q) * sin)<br>k_embed = (k * cos) + (rotate_half(k) * sin)<br></code></pre></td></tr></table></figure><p>若序列长度超过缓存，会重新计算 sin&#x2F;cos 并更新缓冲区。这种矩阵形式具有稀疏性，计算更快。</p><h2 id="HuggingFace-LlamaDecoderLayer-前向流程"><a href="#HuggingFace-LlamaDecoderLayer-前向流程" class="headerlink" title="HuggingFace LlamaDecoderLayer 前向流程"></a>HuggingFace LlamaDecoderLayer 前向流程</h2><p><code>LlamaDecoderLayer</code> 在 <code>__init__</code> 中初始化：自注意力 <code>LlamaAttention</code>、<code>LlamaMLP</code>（中间层大小 <code>intermediate_size</code> 通常是隐藏层的 4 倍，激活函数由 <code>hidden_act</code> 指定）、输入归一化 <code>input_layernorm</code> 与注意力后归一化 <code>post_attention_layernorm</code>（都用 RMSNorm，<code>eps</code> 来自 <code>rms_norm_eps</code>）。其 forward 是典型的 Pre-Norm + 双残差结构：</p><figure class="highlight makefile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs makefile">residual = hidden_states<br>hidden_states = input_layernorm(hidden_states)          <span class="hljs-comment"># 前置归一化</span><br>hidden_states, attn_weights, present_kv = self_attn(...)  <span class="hljs-comment"># 自注意力</span><br>hidden_states = residual + hidden_states                 <span class="hljs-comment"># 第一次残差</span><br>residual = hidden_states<br>hidden_states = post_attention_layernorm(hidden_states)<br>hidden_states = mlp(hidden_states)                       <span class="hljs-comment"># 前馈网络</span><br>hidden_states = residual + hidden_states                 <span class="hljs-comment"># 第二次残差</span><br></code></pre></td></tr></table></figure><p>输入形状为 <code>[batch_size, seq_len, hidden_size]</code>；<code>past_key_value</code> 与 <code>use_cache</code> 用于推理时缓存 KV 加速，<code>output_attentions</code> 控制是否返回注意力权重。</p><h2 id="衍生生态三类"><a href="#衍生生态三类" class="headerlink" title="衍生生态三类"></a>衍生生态三类</h2><p>开源共享吸引了大量二次创作，形成三类主流衍生模型：</p><ul><li><strong>性能改进类</strong>：Alpaca（用 GPT-3.5 生成的指令数据微调 LLaMA-1）、Vicuna（用 ShareGPT 对话数据微调提升对话能力）、Guanaco（引入 QLoRA 降低微调成本）。</li><li><strong>垂域任务类</strong>：CodeLLaMA（代码数据微调，用于生成&#x2F;检错&#x2F;优化）、LawGPT（30 万条法律问答微调）、GOAT（数学题库微调）、Cornucopia（金融问答微调）。</li><li><strong>多模态任务类</strong>：LLaVA（Vicuna 基础上用 CLIP 提特征 + 线性投影层对齐图文）、MiniGPT-4（用 ViT-G&#x2F;14 与 Q-Former 作图像编码器 + 线性投影层对齐）。</li></ul><p>从工程实现角度看，还有几个细节值得留意：RMSNorm 先转 float32 计算再转回原 dtype 是为了数值稳定；RoPE 的 cos&#x2F;sin 缓存用 <code>register_buffer(..., persistent=False)</code> 注册，既不参与训练也不写入状态字典；<code>use_cache</code> 打开时注意力层返回 <code>present_key_value</code>，把当前层的 K&#x2F;V 缓存下来供后续 Token 生成复用，这是自回归推理加速的关键。理解这些代码逻辑，能更清楚地看到”论文中的三项改造”是如何落到每一层前向传播里的。</p><p>LLaMA 系列的成功说明：在扩展法则指导下，”把数据做扎实”与”把结构做精简”同样重要——小模型配合大数据既能降低推理成本，又能通过更充分的训练获得强性能。RoPE、RMSNorm、SwiGLU 这三项改造如今已被大量开源模型广泛采用，成为现代 LLM 的事实标准组件。</p><p>这些衍生模型有的继续提升性能（Alpaca 用 GPT-3.5 生成的指令遵循样例微调 LLaMA-1，以较小规模媲美 GPT-3.5；Vicuna 用 ShareGPT 日常对话数据微调增强对话能力；Guanaco 引入 QLoRA 降低微调时间成本），有的适配垂直领域（LawGPT 用 30 万条法律问答、GOAT 用脚本生成的数学题库、Cornucopia 用金融问答、CodeLLaMA 用公开代码数据），有的扩展到多模态（LLaVA、MiniGPT-4 都通过线性投影层实现图文对齐）。开源共享形成”众智众创”的生态，是 LLaMA 系列影响力的重要来源。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>模型架构</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>LLaMA</tag>
+      
+      <tag>RoPE</tag>
+      
+      <tag>RMSNorm</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>三大架构与主流模型演进</title>
+    <link href="/PresonalWeb/2026/11/22/llm-architectures/"/>
+    <url>/PresonalWeb/2026/11/22/llm-architectures/</url>
+    
+    <content type="html"><![CDATA[<p>绝大多数大语言模型以 Transformer 为核心，并演化出三种经典架构：Encoder-only、Encoder-Decoder 与 Decoder-only。本文从注意力矩阵与适用任务切入，梳理三大架构及 BERT、T5、GPT 等主流模型的演进。</p><h2 id="三种架构：注意力矩阵与适用任务"><a href="#三种架构：注意力矩阵与适用任务" class="headerlink" title="三种架构：注意力矩阵与适用任务"></a>三种架构：注意力矩阵与适用任务</h2><p>三种架构都源自 Transformer，但<strong>注意力矩阵</strong>显著不同，决定了功能与适用任务：</p><table><thead><tr><th>架构</th><th>注意力矩阵</th><th>特点</th><th>适用任务</th></tr></thead><tbody><tr><td>Encoder-only</td><td>“完全”的双向注意力</td><td>每个 Token 依赖整个输入序列</td><td>NLU 判别任务（情感分析、文本分类、命名实体识别）</td></tr><tr><td>Encoder-Decoder</td><td>编码器双向 + 解码器下三角 + 交叉注意力</td><td>解码只关注已生成 Token，交叉注意力参考编码上下文</td><td>条件生成（机器翻译、摘要、问答）</td></tr><tr><td>Decoder-only</td><td>“下三角”掩码自注意力</td><td>单向，只能依赖历史 Token，自回归生成</td><td>无条件开放生成（故事、新闻、对话）</td></tr></tbody></table><p>Encoder-only 双向注意力能同时利用前后文，深入理解语义，但缺少解码器，做生成需反复掩码预测、多次前向传播，计算昂贵；Encoder-Decoder 加了解码器能处理复杂 Seq2Seq，但参数量与计算量庞大；Decoder-only 删去编码器与交叉注意力，结构轻、可扩展性强，配合大规模预训练数据生成质量高，但在参数规模有限时理解复杂输入不如 Encoder-Decoder。</p><p><strong>演进原因</strong>：早期（2018 前后）受限于参数规模，BERT 的上下文理解比 GPT-1 的生成能力更亮眼，Encoder-only 广受探索；随着翻译等生成需求增长，2019 年末 Encoder-Decoder 成为主流；2019 年末起算力快速发展，研究者靠扩大参数激发生成能力，Decoder-only 参数易扩展，2021 年后在 GPT-3 推动下占据主流。主流架构经历了 <strong>Encoder-only → Encoder-Decoder → Decoder-only</strong> 的更迭，根源在于生成能力与计算效率的差异。</p><h2 id="Encoder-only-代表模型对比"><a href="#Encoder-only-代表模型对比" class="headerlink" title="Encoder-only 代表模型对比"></a>Encoder-only 代表模型对比</h2><table><thead><tr><th>模型</th><th>时间</th><th>参数量（亿）</th><th>语料规模</th><th>预训练任务</th></tr></thead><tbody><tr><td>BERT</td><td>2018.10</td><td>1.1 &#x2F; 3.4</td><td>约 15GB（33 亿 Token）</td><td>MLM + NSP</td></tr><tr><td>RoBERTa</td><td>2019.07</td><td>1.2 &#x2F; 3.5</td><td>约 160GB</td><td>Dynamic MLM</td></tr><tr><td>ALBERT</td><td>2019.09</td><td>0.12 &#x2F; 0.18 &#x2F; 0.6 &#x2F; 2.2</td><td>约 15GB</td><td>MLM + SOP</td></tr><tr><td>ELECTRA</td><td>2020.03</td><td>0.28 &#x2F; 2.2 &#x2F; 6.6</td><td>约 20–200GB</td><td>RTD</td></tr></tbody></table><ul><li><strong>BERT</strong>：Base 12 层&#x2F;隐维 768&#x2F;12 头&#x2F;1.1 亿参数，Large 24 层&#x2F;1024&#x2F;16 头&#x2F;3.4 亿。用 BookCorpus（约 8 亿 Token）+ 维基百科（约 25 亿 Token）预训练，提出<strong>掩码语言建模 MLM</strong>（随机遮掩约 15% Token 做完形填空）与<strong>下文预测 NSP</strong>（判断两句是否连续）。用 [CLS] 聚合整句表示、[SEP] 分隔句子。</li><li><strong>RoBERTa</strong>：结构上与 BERT 基本一致，但用更大语料（加入 CC-News、OpenWebText、Stories）、更大 batch、更长训练；<strong>移除 NSP</strong>，把静态掩码改为<strong>动态掩码</strong>（数据复制 10 份分别掩码），提升多样性。</li><li><strong>ALBERT</strong>：通过<strong>参数因子分解</strong>（Embedding 先降到 E&#x3D;128 再升到 H，约省至 1&#x2F;6~1&#x2F;8 参数）与<strong>跨层参数共享</strong>（只学第一层参数共享给所有层）大幅压缩参数；把 NSP 换成<strong>句序预测 SOP</strong>（判断两句是否正序&#x2F;反序）。</li><li><strong>ELECTRA</strong>：引入生成器-判别器结构，生成器做 MLM 恢复掩码，判别器做<strong>替换词检测 RTD</strong>（判断每个 Token 是否被替换），对所有 Token 学习而不只是 15%，训练效率更高。三种版本为 Small(0.28 亿)&#x2F;Base(2.2 亿)&#x2F;Large(6.6 亿)。</li></ul><p>BERT 的下游适配依赖特殊标记：序列开头加 [CLS]（Classification Token），句尾加 [SEP]。[CLS] 通过注意力聚合整句信息，生成固定长度向量——文本分类时接到全连接层判断情感；问答时输入”[CLS] 问题 [SEP] 文本 [SEP]”，用 [CLS] 接两个全连接层输出答案起止位置；语义相似度可拼两段文本后接线性层，或直接用余弦相似度比较 [CLS] 向量。ALBERT 则进一步提出 Base&#x2F;Large&#x2F;XLarge&#x2F;XXLarge 四个版本，通过参数分解与跨层共享把参数压到 0.12~2.2 亿。</p><p>这些模型参数上限止步 6.6 亿，预训练任务服务于自然语言理解，难以应对生成式任务。</p><h2 id="Encoder-Decoder-代表模型"><a href="#Encoder-Decoder-代表模型" class="headerlink" title="Encoder-Decoder 代表模型"></a>Encoder-Decoder 代表模型</h2><table><thead><tr><th>模型</th><th>时间</th><th>参数量（亿）</th><th>语料规模</th></tr></thead><tbody><tr><td>T5</td><td>2019.10</td><td>0.6–110</td><td>750GB</td></tr><tr><td>mT5</td><td>2020.10</td><td>3–130</td><td>9.7TB</td></tr><tr><td>T0</td><td>2021.10</td><td>30–110</td><td>约 400GB</td></tr><tr><td>BART</td><td>2019.10</td><td>1.4–4</td><td>约 20GB</td></tr><tr><td>mBART</td><td>2020.06</td><td>0.4–6.1</td><td>约 1TB</td></tr></tbody></table><ul><li><strong>T5（Text-to-Text Transfer Transformer）</strong>：把翻译、摘要、问答统一为”文本到文本”框架，用不同输入前缀指示任务，可视为早期 Prompt 应用。提供 Small(0.6 亿) 到 11B(110 亿) 五个版本。在 C4 语料上提出 <strong>Span Corruption</strong>：选 15% Token，把连续 3 个 Token 作为一个 span 整体掩码，让模型预测整段连续文本，更利于摘要、问答、文本补全。</li><li><strong>BART</strong>：结构与原始 Transformer 相同，用与 RoBERTa 相同的约 160GB 语料。以<strong>重建被破坏文本</strong>为目标，用五种破坏任务：Token 遮挡（随机替换为 [MASK]）、Token 删除（随机删词，训练推断位置与内容）、连续文本填空（span 整体替换，长度服从 λ&#x3D;3 的泊松分布，长度为 0 则插入一个 [MASK]，训练推断片段及其长度）、句子打乱（随机打乱句序）、文档旋转（随机选一个 Token 作为新开头）。这些任务锻炼模型对文本结构与语义的深入理解，增强面对不完整信息时的鲁棒性。</li></ul><p>T5 的统一框架还衍生出 mT5（支持 100 多种语言）、T0（多任务训练增强零样本）、Flan-T5（专注指令微调）等变体；BART 也有跨语言生成的 mBART。Encoder-Decoder 模型参数上限已达 110 亿，在翻译、摘要、问答等任务上效果优于 Encoder-only。</p><h2 id="Decoder-only-代表模型"><a href="#Decoder-only-代表模型" class="headerlink" title="Decoder-only 代表模型"></a>Decoder-only 代表模型</h2><table><thead><tr><th>模型</th><th>时间</th><th>参数量（亿）</th><th>语料规模</th></tr></thead><tbody><tr><td>GPT-1</td><td>2018.06</td><td>1.17</td><td>约 5GB</td></tr><tr><td>GPT-2</td><td>2019.02</td><td>1.24 &#x2F; 3.55 &#x2F; 7.74 &#x2F; 15</td><td>40GB</td></tr><tr><td>GPT-3</td><td>2020.05</td><td>最高 1750</td><td>1TB</td></tr><tr><td>ChatGPT</td><td>2022.11</td><td>未知</td><td>未知</td></tr><tr><td>GPT-4 &#x2F; GPT-4o</td><td>2023.03 &#x2F; 2024.05</td><td>未知</td><td>未知</td></tr></tbody></table><ul><li><strong>GPT-1</strong>：12 个解码块、隐维 768、12 头，用 BookCorpus 做<strong>下一词预测</strong>，开创 Decoder-only 无监督文本生成先河；结构上与 BERT-Base 高度类似，本质区别是掩码单向注意力 vs 双向注意力。</li><li><strong>GPT-2</strong>：延续 Decoder-only，四个版本（Small&#x2F;Medium&#x2F;Large&#x2F;XL）最大 15 亿参数，用 40GB 经清洗的 WebText，任务泛化能力改善，部分任务可零样本、无需微调。GPT-1 则受限于数据量与参数量，生成能力不足，且其单向注意力在理解上下文上有欠缺——四个月后 BERT 凭借双向编码”遮盖”了它的锋芒，但 GPT-1 作为 Decoder-only 的开端意义重大。</li><li><strong>GPT-3</strong>：最高 1750 亿参数、近 1TB 语料，涌现出**上下文学习（ICL）**能力，无需微调仅靠任务描述或少量示例即可完成多种任务；自第三代起走向闭源。</li><li><strong>InstructGPT 与 RLHF</strong>：在 GPT-3 基础上，InstructGPT 通过**人类反馈强化学习（RLHF）**提升指令跟随能力，是 ChatGPT 前身。RLHF 三步：①有监督微调（收集”问题-人类回答”对）；②训练奖励模型（人工对多候选输出排名，训练打分模型）；③强化学习微调（用奖励模型评分，通过强化学习优化语言模型）。RLHF 计算成本高——奖励模型训练复杂、需多模型联合训练。</li><li><strong>DPO（直接偏好优化，斯坦福 2023）</strong>：为克服 RLHF 效率缺陷，直接用人类偏好数据训练模型，省略单独构建奖励模型与复杂强化学习步骤。它先收集包含多个响应的人类偏好数据并标注偏好顺序，再据此增加优选响应、降低次优响应的概率，显著简化对齐流程、提升训练效率与模型稳定性，但在处理复杂人类偏好时可能略逊于 RLHF。</li></ul><p>GPT 系列参数与语料呈激增趋势：GPT-1 用 12 个解码块、隐维 768、12 头，1.17 亿参数；GPT-2 四个版本从 1.24 亿到 15 亿，用 40GB WebText；GPT-3 参数最高 1750 亿、语料近 1TB，设计了从 Small 到 1750 亿的多个版本。ChatGPT 版本起转向闭源，具体参数与数据不再公开，但根据扩展法则可推测其规模继续增长。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>模型架构</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>BERT</tag>
+      
+      <tag>GPT</tag>
+      
+      <tag>T5</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>注意力机制与 Transformer 手写要点</title>
+    <link href="/PresonalWeb/2026/11/22/llm-attention-transformer/"/>
+    <url>/PresonalWeb/2026/11/22/llm-attention-transformer/</url>
+    
+    <content type="html"><![CDATA[<p>注意力机制是 Transformer 的核心。本文先梳理注意力与 Transformer 的关键设计，再逐段拆解两份手写源码 <code>attention.py</code> 与 <code>transformer.py</code> 的实现要点，并对比二者写法差异。</p><h2 id="为什么要除以-√d-k"><a href="#为什么要除以-√d-k" class="headerlink" title="为什么要除以 √d_k"></a>为什么要除以 √d_k</h2><p>缩放点积注意力中，QK 点积要除以 √d_k，原因有三：</p><ol><li><strong>缓解点积量级过大</strong>：d_k 较大时点积结果也大，容易产生数值稳定性问题（如溢出），影响精度。</li><li><strong>保持训练稳定</strong>：点积过大经 softmax 后输出趋于极端（某些位置≈1、其余≈0），这些位置的梯度接近 0，会造成梯度消失。</li><li><strong>数学上的合理性</strong>：假设 Q、K 元素为均值 0、方差 1 的独立同分布随机变量，维度为 d_k，则内积期望为 0、方差为 d_k；除以 √d_k 把方差重新拉回 1，数值与梯度传播更稳定。</li></ol><h2 id="QKV、多头与位置编码"><a href="#QKV、多头与位置编码" class="headerlink" title="QKV、多头与位置编码"></a>QKV、多头与位置编码</h2><p>注意力层采用加权平均思想把前文信息叠加到当前状态。它把输入 {x₁,…,x_t} 编码为 {(q₁,k₁,v₁),…,(q_t,k_t,v_t)}：<code>q_i = W^q x_i, k_i = W^k x_i, v_i = W^v x_i</code>，其中 query 与 key 用于计算自注意力权重 α（衡量相关程度），value 是对输入的编码，最终 <code>Attention(x_t) = Σ_i α_&#123;t,i&#125; v_i</code>，其中 <code>α_&#123;t,i&#125; = softmax(sim(q_t,k_i)) = exp(sim(q_t,k_i)) / Σ_j exp(sim(q_t,k_j))</code>。以三个元素的输入 {x₁,x₂,x₃} 为例，每个位置都用自己的 q 去和所有位置的 k 算相关性，再对 v 加权求和，因此每个位置的表示都能”看到”整个序列。</p><p>多头注意力把 Q&#x2F;K&#x2F;V 切成多个头分别计算再拼接：每个头在不同的表示子空间里关注不同方面的信息，最后合并。相对单头，<strong>多头参数量与计算量都更大</strong>，因为多出了最后的线性变换部分——这是面试中常问的结论。</p><p>位置编码方面，正弦余弦编码有若干缺点：它是预定义的、非训练所得，<strong>缺乏适应性</strong>，可能不如可学习位置编码灵活；虽然能较好捕获相对位置关系，但<strong>绝对位置信息不足</strong>，某些任务中绝对位置同样重要；其<strong>周期性</strong>在序列很长时可能引入干扰，使不同位置编码过于相似、影响区分能力。改进方向是把位置嵌入作为模型参数<strong>可学习</strong>，或补充绝对位置信息。Transformer 原始结构用正弦余弦编码，很多后续模型（如可学习位置嵌入）则改用可学习方案。</p><p>注意力模块与全连接前馈模块各自还包含残差连接与层正则化。层正则化对每个隐藏向量按维度做归一化 <code>LN(v_i) = α(v_i−μ)/δ + β</code>（α、β 可学习，μ、δ 为均值与方差）；残差连接把子层输入旁路加到输出上，有效缓解梯度消失。全连接前馈层占据 Transformer 近三分之二的参数，可看作 Key-Value 模式的记忆存储：第一层可视为神经记忆中的 key，第二层为 value。</p><p><strong>Pre-Norm 与 Post-Norm</strong> 的区别在于层归一化的位置：</p><table><thead><tr><th>结构</th><th>公式</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>Post-Norm</td><td><code>Output = LayerNorm(x + SubLayer(x))</code></td><td>应对表征坍塌更强，浅层效果好</td><td>深层易梯度消失&#x2F;爆炸</td></tr><tr><td>Pre-Norm</td><td><code>Output = x + LayerNorm(SubLayer(x))</code></td><td>梯度传播更稳定，深层表现好</td><td>早期收敛可能较慢</td></tr></tbody></table><p>Pre-Norm 把归一化放在残差连接之前（子层输入侧），让残差通路始终保持”干净”的梯度传播，因此在深层网络中更稳定，能缓解梯度消失与爆炸；代价是早期训练收敛可能偏慢，因为输入归一化可能影响模型捕捉复杂模式。Post-Norm 是最早被 Transformer 采用的方案，浅层表现好，但深层容易梯度不稳。这也是 LLaMA 等现代大模型普遍采用 Pre-Norm 的原因。</p><h2 id="attention-py：单头与多头自注意力"><a href="#attention-py：单头与多头自注意力" class="headerlink" title="attention.py：单头与多头自注意力"></a>attention.py：单头与多头自注意力</h2><p><code>SelfAttention(dim_in, dim_k, dim_v)</code> 用三个无偏置线性层生成 Q&#x2F;K&#x2F;V，缩放因子 <code>1/sqrt(dim_k)</code> 在初始化时算好。前向的形状变化：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># x: (batch, n, dim_in)</span><br>q = <span class="hljs-variable language_">self</span>.linear_q(x)                        <span class="hljs-comment"># (batch, n, dim_k)</span><br>k = <span class="hljs-variable language_">self</span>.linear_k(x)                        <span class="hljs-comment"># (batch, n, dim_k)</span><br>v = <span class="hljs-variable language_">self</span>.linear_v(x)                        <span class="hljs-comment"># (batch, n, dim_v)</span><br>dist = torch.bmm(q, k.transpose(<span class="hljs-number">1</span>,<span class="hljs-number">2</span>)) * norm_fact   <span class="hljs-comment"># (batch, n, n)</span><br>dist = torch.softmax(dist, dim=-<span class="hljs-number">1</span>)          <span class="hljs-comment"># (batch, n, n)</span><br>att  = torch.bmm(dist, v)                   <span class="hljs-comment"># (batch, n, dim_v)</span><br></code></pre></td></tr></table></figure><p><code>MultiHeadSelfAttention(dim_in, dim_k, dim_v, num_heads=8)</code> 要求 dim_k、dim_v 都能被头数整除，缩放因子改为 <code>1/sqrt(dim_k // num_heads)</code>。关键是把输入 reshape 成 <code>(batch, n, nh, dk)</code> 后 <code>transpose(1,2)</code> 得到 <code>(batch, nh, n, dk)</code>，让”头”成为独立维度；算出 <code>(batch, nh, n, n)</code> 的注意力后，再 <code>transpose(1,2).reshape(batch, n, dim_v)</code> 合并各头。<strong>注意这份多头实现最后没有拼接输出线性层</strong>，直接返回合并结果——与八股笔记中带 <code>self.fc</code> 的版本不同。</p><table><thead><tr><th>步骤</th><th>SelfAttention 形状</th><th>MultiHeadSelfAttention 形状</th></tr></thead><tbody><tr><td>输入 x</td><td>(batch, n, dim_in)</td><td>(batch, n, dim_in)</td></tr><tr><td>q &#x2F; k &#x2F; v</td><td>(batch, n, dim_k&#x2F;dim_v)</td><td>(batch, nh, n, dk&#x2F;dv)</td></tr><tr><td>注意力分数</td><td>(batch, n, n)</td><td>(batch, nh, n, n)</td></tr><tr><td>输出 att</td><td>(batch, n, dim_v)</td><td>(batch, n, dim_v)</td></tr></tbody></table><p>实现要点还有：单头用 <code>torch.bmm</code> 是因为 q、k、v 都是三维，多头用 <code>matmul</code> 配合 <code>k.transpose(2,3)</code>；softmax 一定要在最后一个维度 <code>dim=-1</code> 上做，才能对每个 query 归一化所有 key；<code>assert dim_in == self.dim_in</code> 用来校验输入维度一致。</p><h2 id="transformer-py：完整-Encoder-Decoder"><a href="#transformer-py：完整-Encoder-Decoder" class="headerlink" title="transformer.py：完整 Encoder-Decoder"></a>transformer.py：完整 Encoder-Decoder</h2><p>该文件实现了位置编码、多头注意力、前馈层、掩码、Encoder&#x2F;Decoder 与整体 Transformer。</p><p><strong>位置编码</strong>同时提供可学习与正弦余弦两种：<code>LearnablePositionalEncoding</code> 用 <code>nn.Parameter(torch.zeros(len, emb_dim))</code> 容纳可训练参数；<code>PositionalEncoding</code> 用 <code>div = freq^(arange(0,emb_dim,2)/emb_dim)</code>，偶数维填 sin、奇数维填 cos，前向时 <code>x + self.pe[:len, :]</code>。文件里还留有几段”我自己写的”变体（部分写法有误，如用 <code>self.pe[::2]</code> 按行索引），阅读时要留意区分。</p><p><strong>掩码</strong>是两个工具函数：</p><ul><li><code>attn_mask(len)</code>：<code>torch.triu(torch.ones(len,len,dtype=torch.bool), 1)</code>，得到上三角为 True 的因果掩码，防止解码时”看见”未来。</li><li><code>padding_mask(pad_q, pad_k)</code>：用 <code>pad_q.bool().unsqueeze(2) * pad_k.bool().unsqueeze(1)</code> 再取反，得到 <code>(B, len_q, len_k)</code> 的填充掩码。</li></ul><p><strong>MultiHeadAttention</strong> 前向支持 mask：<code>attn = matmul(q, k.transpose(-2,-1)) / sqrt(dim_qk)</code>，若传入 mask 则 <code>masked_fill(mask, -1e20)</code>，再 softmax、dropout，最后 <code>matmul(attn, v)</code> 并把 <code>(B, nh, len_q, d_v)</code> 还原成 <code>(B, len_q, dim_v)</code>。</p><p><strong>前馈层</strong>提供两种写法：<code>Feedforward(dim, hidden_dim=2048, dropout=0., activate=nn.ReLU())</code> 用 fc1→激活→dropout→fc2；另有一个 <code>FeedForward_CJX</code> 变体，结构相同只是命名不同（Linear1&#x2F;Linear2&#x2F;Drop&#x2F;act）。注意 ReLU 激活在源码里作为默认参数对象传入。</p><p><strong>EncoderLayer &#x2F; DecoderLayer</strong> 都有 <code>pre_norm</code> 开关：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># EncoderLayer.pre_norm=True</span><br>res1 = norm1(x); x = x + attn(res1, res1, res1, mask)<br>res2 = norm2(x); x = x + ffn(res2)<br><span class="hljs-comment"># pre_norm=False 则是先 attn+残差再 norm1，先 ffn+残差再 norm2</span><br><br><span class="hljs-comment"># DecoderLayer 三个子层：带 mask 的自注意力 attn1、</span><br><span class="hljs-comment"># 与编码器交互的交叉注意力 attn2(q=x, k=v=enc)、ffn</span><br></code></pre></td></tr></table></figure><p><strong>整体 Transformer</strong> 的参数与输出形状：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python">model = Transformer(dim=<span class="hljs-number">512</span>, vocabulary=<span class="hljs-number">10000</span>, num_heads=<span class="hljs-number">8</span>,<br>                    num_layers=<span class="hljs-number">6</span>, dropout=<span class="hljs-number">0.1</span>, learnable_pos=<span class="hljs-literal">True</span>, pre_norm=<span class="hljs-literal">True</span>)<br>src, tgt = randint(<span class="hljs-number">0</span>,<span class="hljs-number">10000</span>,(<span class="hljs-number">2</span>,<span class="hljs-number">10</span>)), randint(<span class="hljs-number">0</span>,<span class="hljs-number">10000</span>,(<span class="hljs-number">2</span>,<span class="hljs-number">8</span>))<br>src_mask, tgt_mask, pad_mask = model.get_mask(tgt, src_pad)<br>output = model(src, tgt, src_mask, tgt_mask, pad_mask)<br><span class="hljs-comment"># output.size() == torch.Size([2, 8, 10000])</span><br></code></pre></td></tr></table></figure><p>前向顺序是：src 经 embedding→pos_enc→encoder 得到上下文；tgt 经 embedding→pos_enc→decoder（带自注意力掩码与交叉注意力）→linear 映射到词表，输出 <code>(B, len_tgt, vocabulary)</code>。</p><p><code>get_mask(tgt, src_pad)</code> 一次性生成三种掩码：<code>src_mask = padding_mask(src_pad, src_pad)</code>（形状 <code>[B, len_src, len_src]</code>）、<code>tgt_mask = attn_mask(tgt.size(1))</code>（形状 <code>[len_tgt, len_tgt]</code>）、<code>pad_mask = padding_mask(torch.zeros_like(tgt), src_pad)</code>（形状 <code>[B, len_tgt, len_src]</code>）。Encoder 的注意力用 src_mask 屏蔽填充位，Decoder 自注意力用 tgt_mask 防止未来信息泄露，交叉注意力用 pad_mask 屏蔽编码端的填充。注意源码注释提到：tgt 的 padding 通常在计算损失时处理，不一定在 decoder 内部做掩码。</p><h2 id="两份源码的写法差异"><a href="#两份源码的写法差异" class="headerlink" title="两份源码的写法差异"></a>两份源码的写法差异</h2><ul><li><strong>矩阵乘法 API</strong>：<code>attention.py</code> 单头用 <code>torch.bmm</code>（三维批量矩阵乘），多头用 <code>torch.matmul</code>；<code>transformer.py</code> 统一用 <code>torch.matmul</code>。</li><li><strong>缩放因子位置</strong>：<code>attention.py</code> 在 <code>__init__</code> 中预存 <code>_norm_fact</code>；<code>transformer.py</code> 在 forward 里直接除以 <code>self.dim_qk ** 0.5</code>。</li><li><strong>掩码与 dropout</strong>：<code>attention.py</code> 两套注意力都不支持 mask、没有 dropout；<code>transformer.py</code> 的注意力支持 <code>masked_fill</code> 与 dropout。</li><li><strong>输出投影</strong>：<code>attention.py</code> 的 NLP 八股版本多头实现末尾带 <code>self.fc</code> 线性层，而文件内实际版本没有；<code>transformer.py</code> 则通过 reshape 回 <code>dim_v</code> 完成合并，也没有额外输出线性层。</li><li><strong>功能完整度</strong>：<code>attention.py</code> 只实现注意力模块；<code>transformer.py</code> 是含位置编码、前馈层、掩码、Encoder&#x2F;Decoder 与 pre_norm 开关的完整可运行模型，并附带 <code>get_mask</code> 工具。</li></ul><p>手写注意力时的易错点还有：<code>assert</code> 校验不可省（维度不匹配时尽早暴露）；reshape 后用 <code>contiguous()</code> 再 view，避免张量不连续报错；mask 要用 <code>-1e20</code> 这种足够小的负数填充，且维度要能广播到 <code>(B, nh, len_q, len_kv)</code>；多头拆分时 <code>dk = dim_k // num_heads</code>，缩放必须用每头维度而不是总维度。理解这些形状变化，比死记代码更重要——因为无论库实现如何变化，QKV 点积、缩放、softmax 加权求和这条主线始终不变。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>Transformer</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>Transformer</tag>
+      
+      <tag>注意力</tag>
+      
+      <tag>手写代码</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>扩展法则、涌现能力与解码评测</title>
+    <link href="/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/"/>
+    <url>/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/</url>
+    
+    <content type="html"><![CDATA[<p>当模型参数量与训练数据量同步增长，大语言模型不仅性能稳步提升，还”解锁”了一系列新能力。本文梳理大模型的发展阶段、扩展法则、涌现能力，以及解码与评测的核心方法。</p><h2 id="三个阶段的发展"><a href="#三个阶段的发展" class="headerlink" title="三个阶段的发展"></a>三个阶段的发展</h2><p>大模型的发展可大致划分为三个阶段：</p><table><thead><tr><th>阶段</th><th>时间</th><th>代表模型</th><th>特征</th></tr></thead><tbody><tr><td>萌芽期</td><td>2017—2018</td><td>Transformer、BERT、GPT-1</td><td>预训练语言模型开端</td></tr><tr><td>发展期</td><td>2019—2022</td><td>GPT-2、T5、GPT-3</td><td>参数规模与能力大幅提升</td></tr><tr><td>突破期</td><td>2022 起</td><td>ChatGPT、GPT-4</td><td>技术显著进步，各机构百花齐放</td></tr></tbody></table><h2 id="涌现能力与突变性"><a href="#涌现能力与突变性" class="headerlink" title="涌现能力与突变性"></a>涌现能力与突变性</h2><p>数据规模与参数量的提升，不仅带来学习能力增强，还让模型<strong>无需针对特定下游任务训练</strong>就自然获得新能力，如上下文学习、常识推理、数学运算、代码生成等，这被称为<strong>涌现能力（Emergent Abilities）</strong>。</p><p>涌现能力往往具有<strong>突变性与不可预见性</strong>：类似非线性系统中的”相变”，能力并非平滑积累，而是在模型达到一定规模后突然显现。以 GPT 系列为例：</p><ul><li><strong>上下文学习（ICL）</strong>：GPT-1&#x2F;2 能力非常有限，无法直接利用上下文准确推理；GPT-3 的 130 亿参数版本明显进步，能在提示下完成常见任务；1750 亿参数版本与 GPT-4 则能基于少量示例完成高度复杂任务。</li><li><strong>常识推理</strong>：GPT-1&#x2F;2 常出现错误推断；GPT-3 较大版本多数情况下能生成合理连贯的常识回答；1750 亿参数版本与 GPT-4 在处理复杂常识推理时展现逻辑性、一致性与细节丰富性。</li><li><strong>代码生成</strong>：GPT-1&#x2F;2 只能生成简单片段，难以理解具体需求；130 亿参数的 GPT-3 已能处理常见编程任务、生成结构化代码；1750 亿参数时能处理复杂任务、多语言生成、代码优化与错误修复。</li><li><strong>逻辑推理</strong>：GPT-1&#x2F;2 能力非常有限；130 亿参数的 GPT-3 能处理部分任务但复杂度与精确性有限；直到 1750 亿参数版本才能处理复杂逻辑推理、生成详细连贯的推理过程。</li></ul><p>这些能力不是在特定下游任务上训练出来的，而是随模型复杂度提升自然”解锁”。涌现能力让模型无需专项训练即可完成各类任务，但也带来可解释性、信息安全与隐私、伦理公平，以及对计算资源的巨大需求等挑战，需要技术、法律与社会层面综合应对。</p><h2 id="扩展法则（Scaling-Laws）"><a href="#扩展法则（Scaling-Laws）" class="headerlink" title="扩展法则（Scaling Laws）"></a>扩展法则（Scaling Laws）</h2><p>扩展法则揭示模型能力随规模变化的规律，指导算力分配。</p><p><strong>Kaplan-McCandlish 扩展法则（OpenAI，2020）</strong> 在不同数据规模（2200 万<del>230 亿 Token）与模型规模（768</del>15 亿参数）上实验拟合出：</p><figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">L</span>(D) = (D / D_c)^&#123;α_D&#125;,  α_D ≈ −<span class="hljs-number">0</span>.<span class="hljs-number">095</span>, D_c ≈ <span class="hljs-number">5</span>.<span class="hljs-number">4</span>×<span class="hljs-number">10</span>¹³<br><span class="hljs-attribute">L</span>(N) = (N / N_c)^&#123;α_N&#125;,  α_N ≈ −<span class="hljs-number">0</span>.<span class="hljs-number">076</span>, N_c ≈ <span class="hljs-number">8</span>.<span class="hljs-number">8</span>×<span class="hljs-number">10</span>¹³<br></code></pre></td></tr></table></figure><p>L 为交叉熵损失，值越小说明拟合越精确。结论是性能与模型规模、数据规模都高度正相关，而架构影响相对较小。进一步研究给出计算量 C ≈ 6ND，最优分配为 <strong>N_opt ∝ C^0.73，D_opt ∝ C^0.27</strong>——即算力增加时模型规模增长应略快于数据：预算增加 10 倍，模型约扩大 5.37 倍，数据约扩大 1.86 倍。</p><p><strong>Chinchilla 扩展法则（DeepMind，2022）</strong> 在更大范围（7000 万<del>1600 亿参数、50 亿</del>5000 亿 Token）上提出：</p><figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">L</span>(N, D) = E + A / N^α + B / D^β<br><span class="hljs-attribute">E</span>=<span class="hljs-number">1</span>.<span class="hljs-number">69</span>, A=<span class="hljs-number">406</span>.<span class="hljs-number">4</span>, B=<span class="hljs-number">410</span>.<span class="hljs-number">7</span>, α=<span class="hljs-number">0</span>.<span class="hljs-number">34</span>, β=<span class="hljs-number">0</span>.<span class="hljs-number">28</span><br></code></pre></td></tr></table></figure><p>其最优分配为 <strong>N_opt ∝ C^0.46，D_opt ∝ C^0.54</strong>——数据与模型几乎同等重要，预算增加 10 倍时二者都扩大约 3.16 倍。Chinchilla 还提出理想数据量约为模型规模的 20 倍（如 7B 模型对应 140B Token）。据此，DeepMind 训练了 700 亿参数、1.4 万亿 Token 的 Chinchilla，性能显著突破。两者的核心差异在于：<strong>Kaplan 偏重”大模型”，Chinchilla 强调数据规模不可被低估</strong>。</p><h2 id="解码方法"><a href="#解码方法" class="headerlink" title="解码方法"></a>解码方法</h2><p>语言模型输出是词表上的概率向量，将其解码为文本的过程显著影响生成质量。</p><p><strong>概率最大化方法：</strong></p><ul><li><strong>贪心搜索（Greedy Search）</strong>：每轮选概率最大的词，w_{i+1} &#x3D; argmax_{w∈D} o_i[w]。只顾眼前利益，易陷入局部最优——书中例子里，首词选概率最高的”是”最终得到概率仅 0.03 的”是草食”，而选次高概率的”脖子”再选”长”能得到 0.1 的”脖子长”。</li><li><strong>波束搜索（Beam Search）</strong>：每轮保留 b 个可能性最高的候选，最后从候选组合中挑联合概率最大的。上例 b&#x3D;2 时能得到”是草食””是反刍””脖子长””脖子优雅”四个候选，选出最优的”脖子长”。</li></ul><p>但概率最大的文本往往平庸重复，缺乏多样性，易产生”废话文学”。为此引入<strong>随机采样方法</strong>：</p><ul><li><strong>Top-K 采样</strong>：只从概率最高的 K 个词中按归一化分布采样，增加新颖度。但固定 K 有缺陷：分布方差大时可能采样出”长颈鹿有四条裤子”这类胡言乱语；方差小时候选不够丰富，又局限于”觅食&#x2F;眺望”而枯燥无味。</li><li><strong>Top-P（Nucleus）采样</strong>：设阈值 p，取累积概率≥p 的候选集再采样，避免选到概率极小的词，又能容纳更多相近概率的词（如”打架、睡觉”等鲜为人知的用途）。</li><li><strong>Temperature 机制</strong>：对 Softmax 自变量做 1&#x2F;T 尺度变换。T&gt;1 时分布更平坦、随机性增强；0&lt;T&lt;1 时概率差距加大、随机性减弱。开放创作可用较大 T，代码生成等保守场景用较小 T。</li></ul><h2 id="评测指标"><a href="#评测指标" class="headerlink" title="评测指标"></a>评测指标</h2><p><strong>内在评测</strong>不依赖具体任务，最常用的是<strong>困惑度（PPL）</strong>：</p><figure class="highlight excel"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs excel">PPL(s_test) = P(w₁<span class="hljs-symbol">:N</span>)^&#123;−<span class="hljs-number">1</span>/<span class="hljs-built_in">N</span>&#125; = <span class="hljs-built_in">exp</span>(−(<span class="hljs-number">1</span>/<span class="hljs-built_in">N</span>) Σ_&#123;i=<span class="hljs-number">1</span>&#125;^&#123;<span class="hljs-built_in">N</span>&#125; <span class="hljs-built_in">log</span> P(w_i | w_&#123;&lt;i&#125;))<br></code></pre></td></tr></table></figure><p>模型对测试文本越”肯定”（概率越高），PPL 越小。PPL 的指数项可看作生成分布与真实分布的交叉熵，交叉熵减小意味着熵减、”胡言乱语”的可能性降低。</p><p><strong>外在评测</strong>依赖具体任务，分统计指标与语言模型评测两类。两种经典统计指标：</p><ul><li><strong>BLEU</strong>（BiLingual Evaluation Understudy，机器翻译，精度导向）：在词级别计算生成翻译与参考翻译的重合度，取多层次 n-gram 精度的几何平均。n-gram 精度 Pr(g^n) 的分子是生成与参考重合的 n-gram 个数，分母是生成文本中 n-gram 总数。例：将”大语言模型”译为英文，生成”big language models”、参考”large language models”，n&#x3D;1 时 Pr(g¹)&#x3D;2&#x2F;3，n&#x3D;2 时 Pr(g²)&#x3D;1&#x2F;2；若取 N&#x3D;3，BLEU 就是 uni&#x2F;bi&#x2F;trigram 精度的几何平均。还可对不同 n 加权或加入文本长度惩罚，使其更贴近人类评测。</li><li><strong>ROUGE</strong>（Recall-Oriented Understudy for Gisting Evaluation，摘要生成，召回导向）：常用 ROUGE-N、ROUGE-L、ROUGE-W、ROUGE-S 四种。ROUGE-N 是基于 n-gram 的召回指标；ROUGE-L 基于最长公共子序列（LCS）的召回；ROUGE-W 在 ROUGE-L 基础上对 LCS 加权；ROUGE-S 基于 Skip-bigram。ROUGE-L 采用类似 F 值的形式：ROUGE-L &#x3D; (1+β²)·R_rg·R_gr &#x2F; (R_rg + β²·R_gr)。</li></ul><p>BLEU 精度导向、ROUGE 召回导向，二者分别从”生成的内容有多少命中参考”和”参考的内容有多少被生成”两个角度衡量契合程度，是外在评测中最广泛使用的统计指标。除统计指标外，还有基于语言模型的评测方法，用模型打分替代人工或统计指标。</p><table><thead><tr><th>解码&#x2F;评测方法</th><th>核心思想</th><th>主要特点</th></tr></thead><tbody><tr><td>贪心搜索</td><td>每轮取概率最大词</td><td>快，但易局部最优</td></tr><tr><td>波束搜索</td><td>每轮保留 b 个最优候选</td><td>更全局，文本可能平庸</td></tr><tr><td>Top-K &#x2F; Top-P</td><td>限定候选集后随机采样</td><td>增加多样性</td></tr><tr><td>Temperature</td><td>缩放 logits 调节随机性</td><td>T 大更发散，T 小更保守</td></tr><tr><td>PPL</td><td>测试集概率的几何平均倒数</td><td>不依赖任务，越小越好</td></tr><tr><td>BLEU &#x2F; ROUGE</td><td>n-gram 精度 &#x2F; 召回</td><td>依赖参考答案</td></tr></tbody></table><p>这些方法共同构成了大语言模型从”训练完成”到”可用、可控、可评”的关键环节。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>基础概念</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>Scaling Law</tag>
+      
+      <tag>解码</tag>
+      
+      <tag>评测</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>语言模型基础：从 n-grams 到 Transformer</title>
+    <link href="/PresonalWeb/2026/11/22/llm-language-model-basics/"/>
+    <url>/PresonalWeb/2026/11/22/llm-language-model-basics/</url>
+    
+    <content type="html"><![CDATA[<p>语言模型的核心任务，是给语言符号序列赋予概率。为什么语言是”概率的”？因为语言符号（词、Token）之间存在依赖关系，我们无法用确定性规则穷尽所有表达，只能估计”在给定上下文后，下一个符号出现的可能性”。一个语言模型通过对语料库（Corpus）中的语料进行统计或学习，获得预测语言符号概率的能力，其形式化目标就是建模 P(w₁:N)。</p><h2 id="为什么语言是概率的"><a href="#为什么语言是概率的" class="headerlink" title="为什么语言是概率的"></a>为什么语言是概率的</h2><p>维特根斯坦说”我的语言的界限意味着我的世界的界限”。对人类而言，语言承载意义；对机器而言，要让模型”理解”并生成语言，首先要把语言转化为可计算的对象——概率。现实中的语言符号并非随意堆砌：词与词之间存在搭配、语义与语法约束，”长颈鹿脖子长”远比”长颈鹿脖子短”在某些语境中自然。我们无法用有限规则穷尽所有合法句子，却可以统计大量语料，估计”给定上文后下一个符号出现的可能性”。因此，语言模型的目标被形式化为建模 P(w₁:N)：把对语言的掌握，转化为对语言符号概率的估计。统计方法直接数频率，神经网络方法则用样本训练模型隐式地学会这种概率分布。</p><h2 id="统计语言模型：n-grams"><a href="#统计语言模型：n-grams" class="headerlink" title="统计语言模型：n-grams"></a>统计语言模型：n-grams</h2><p>n-grams 是最具代表性的统计语言模型。设长度为 N 的词序列为 w₁:N，n-gram 指长度为 n 的词序列。它通过统计 n-gram 及其对应的 (n−1)-gram 在语料库中出现的相对频率来计算整句概率：</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">P_n-grams</span><span class="hljs-params">(w₁:N)</span></span> = ∏_&#123;i=n&#125;^&#123;N&#125; <span class="hljs-built_in">C</span>(w_&#123;i-n+<span class="hljs-number">1</span>:i&#125;) / <span class="hljs-built_in">C</span>(w_&#123;i-n+<span class="hljs-number">1</span>:i-<span class="hljs-number">1</span>&#125;)<br></code></pre></td></tr></table></figure><p>其中 C(·) 表示词序列在语料库中出现的次数。当 n&#x3D;1（unigram）不考虑上下文；n&#x3D;2（bigram）只看前一个词；n&#x3D;3（trigram）看前两个词，依此类推。书中给出示例语料库，用 bigram 计算”长颈鹿脖子长”的概率为 2&#x2F;5 × 2&#x2F;6 &#x3D; 2&#x2F;15。可见该短语并未直接出现在语料中，模型仍能给出非零概率，这体现了对未知文本的<strong>泛化能力</strong>——这也是它相对规则方法的优势。</p><p>但泛化能力随 n 增大而减弱：用 trigram 计算同一短语时，因找不到完全匹配的词序列而出现”零概率”。因此 <strong>n 是拟合能力与泛化能力之间的权衡</strong>：n 过大易出现大量零概率，n 过小又承载不足语言信息。零概率问题可通过**平滑（Smoothing）**技术缓解。</p><h2 id="n-阶马尔可夫假设与极大似然估计"><a href="#n-阶马尔可夫假设与极大似然估计" class="headerlink" title="n 阶马尔可夫假设与极大似然估计"></a>n 阶马尔可夫假设与极大似然估计</h2><p>n-grams 背后的统计学原理是：在 n 阶马尔可夫假设下，对语料中长度为 n 的词序列概率做极大似然估计。</p><ul><li><strong>n 阶马尔可夫假设</strong>：当前状态 w_N 的出现概率只与前 n 个状态有关，即 P(w_N | w₁,…,w_{N−1}) ≈ P(w_N | w_{N−n},…,w_{N−1})。</li><li><strong>离散变量极大似然估计</strong>：给定样本，构造似然函数 L(θ|x) &#x3D; ∏ p(x_i;θ)，寻找使 L 最大的参数 θ。</li></ul><p>对文本概率用条件概率链式法则展开：P(w₁:N) &#x3D; ∏<em>{i&#x3D;1}^{N} P(w_i | w₁:i−1)。n-grams 用 P(w_i | w</em>{i−n:i−1}) 近似 P(w_i | w₁:i−1)，再用频率比 C(w_{i−n:i})&#x2F;C(w_{i−n:i−1}) 近似该条件概率。以 bigram 为例，构造对数似然并加入 Σ_j P(w_j|w_i)&#x3D;1 的约束，用拉格朗日乘子法求偏导，当导数为 0 时可解得 P(w_j|w_i) &#x3D; C(w_i,w_j)&#x2F;Σ_j C(w_i,w_j) &#x3D; C(w_i,w_j)&#x2F;C(w_i)。这正说明 bigram 中的频率比是对语料中 P(w_j|w_i) 的极大似然估计，该结论可推广到任意 n。</p><h2 id="基于-RNN-的语言模型"><a href="#基于-RNN-的语言模型" class="headerlink" title="基于 RNN 的语言模型"></a>基于 RNN 的语言模型</h2><p>循环神经网络（RNN）是一类网络连接中包含环路的神经网络。环路把历史状态叠加到当前状态：h_t &#x3D; g(W_H h_{t−1} + W_I x_t)，o_t &#x3D; f(W_O h_t)。相比前馈网络只考虑当前输入，RNN 能以隐变量形式编码历史信息——给定”脖子”预测下一词时，RNN 同时考虑”长颈鹿”与”脖子”，更易预测出”长”。</p><p>基于 RNN 的语言模型每次根据当前词 w_i 和隐状态 h_{i−1} 预测 w_{i+1}：P(w_{i+1}|w₁:i) &#x3D; P(w_{i+1}|w_i, h_{i−1})，输出是词典 |D| 维的概率向量，训练用交叉熵损失 l_CE(o_i) &#x3D; −log o_i[w_{i+1}]。</p><p>但 RNN 训练涉及大量矩阵联乘，容易引发<strong>梯度衰减或梯度爆炸</strong>。在自回归生成中，模型把自身上一轮输出拼接到输入继续预测，这会带来两个问题：一是<strong>错误级联放大</strong>——用自己生成的（可能错误的）词循环输入会不断放大误差；二是<strong>串行计算效率低</strong>——每步依赖上一步，难以并行。</p><p><strong>Teacher Forcing</strong> 被广泛用于在预训练阶段缓解上述问题：每轮仅把输出结果与”标准答案”（Ground Truth）拼接作为下一轮输入，而不是用模型自己的预测。但 Teacher Forcing 又导致<strong>曝光偏差（Exposure Bias）</strong>：训练时依赖标准答案，推理时却没有标准答案可参考，只能自回归生成，训练与推理存在差异，可能使推理效果变差。Bengio 等人提出 <strong>Scheduled Sampling</strong>：在训练中循序渐进地用一小部分模型自己生成的词替代标准答案，提前”预演”推理时无标准答案的情形。</p><h2 id="基于-Transformer-的语言模型"><a href="#基于-Transformer-的语言模型" class="headerlink" title="基于 Transformer 的语言模型"></a>基于 Transformer 的语言模型</h2><p>Transformer 由注意力模块与全连接前馈模块组合构建。注意力层把输入编码为 query、key、value，用加权平均把前文信息叠加到当前状态：</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">Attention</span><span class="hljs-params">(x_t)</span></span> = Σ_&#123;i=<span class="hljs-number">1</span>&#125;^&#123;t&#125; α_&#123;t,i&#125; v_i<br>α_&#123;t,i&#125; = <span class="hljs-built_in">softmax</span>(<span class="hljs-built_in">sim</span>(q_t, k_i)) = <span class="hljs-built_in">exp</span>(<span class="hljs-built_in">sim</span>(q_t,k_i)) / Σ_j <span class="hljs-built_in">exp</span>(<span class="hljs-built_in">sim</span>(q_t,k_j))<br>q_i = W^<span class="hljs-selector-tag">q</span> x_i,  k_i = W^k x_i,  v_i = W^v x_i<br></code></pre></td></tr></table></figure><p>全连接前馈层占据 Transformer 近三分之二参数，可视为 Key-Value 模式的记忆存储：FFN(v) &#x3D; max(0, W₁v+b₁)W₂+b₂。此外还有层正则化（α(v_i−μ)&#x2F;δ+β）与残差连接（缓解梯度消失）。</p><p>基于 Transformer 的语言模型根据 {w₁,…,w_i} 预测 w_{i+1}，整句概率 P(w₁:N) &#x3D; ∏<em>{i&#x3D;1}^{N−1} o_i[w</em>{i+1}]，同样用交叉熵损失训练。其预训练同样采用 Teacher Forcing 范式。训练完成后，可以把 Encoder 输出作为特征解决下游任务，也可以在自回归范式下完成生成：第一轮把首词输入模型解码出一个词，再把它与输入拼接作为第二轮输入，如此循环迭代生成文本。</p><p>Transformer 与 RNN 的对比很有代表性：RNN 每个时间步串行计算，难以并行，序列越长训练越慢，且容易梯度消失&#x2F;爆炸；Transformer 的自注意力让每个位置能与序列中任意位置并行计算相关性，能捕捉长期依赖与全局信息，并行效率更高。代价是网络规模随序列长度平方增长，且自注意力本身不区分顺序，因此需要位置编码。概括起来：n-grams 靠显式频率统计，泛化弱、受零概率困扰；RNN 用循环隐状态编码历史，能建模变长上下文但串行、难并行；Transformer 用注意力通盘考虑全局、易并行，成为当下大语言模型的主流底座，而 Teacher Forcing 与自回归解码则是贯穿其中的训练与生成范式。</p><table><thead><tr><th>模型</th><th>上下文建模方式</th><th>主要问题</th></tr></thead><tbody><tr><td>n-grams</td><td>前 n−1 个词的频率统计</td><td>n 大零概率、n 小信息不足</td></tr><tr><td>RNN LM</td><td>循环隐状态 h_t 累积历史</td><td>串行慢、梯度消失&#x2F;爆炸</td></tr><tr><td>Transformer LM</td><td>自注意力加权汇总全局</td><td>序列长度平方复杂度、需位置编码</td></tr></tbody></table><p>从 n-grams 到 Transformer，语言模型始终围绕同一个目标：更准确地估计 P(w_i | 上下文)，并在拟合能力与泛化能力、计算效率与建模能力之间取得平衡。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>大模型</category>
+      
+      <category>基础概念</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>大模型</tag>
+      
+      <tag>语言模型</tag>
+      
+      <tag>n-gram</tag>
+      
+      <tag>RNN</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>搜广推项目选题参考：一份 DeepSeek 问答记录</title>
+    <link href="/PresonalWeb/2026/11/22/deepseek-project-ideas/"/>
+    <url>/PresonalWeb/2026/11/22/deepseek-project-ideas/</url>
+    
+    <content type="html"><![CDATA[<p>先说明来源：这一篇不是介绍 DeepSeek 模型原理，而是一份与 DeepSeek 的问答记录——用户问”有没有搜广推的项目”，模型给出的一串项目方向建议。原文前半段是模型的思考过程，后半段是正式回答。这里只把可用的选型信息整理出来。</p><p>思考过程本身也透露了选型逻辑：模型先假设用户可能在学习机器学习或数据科学、准备求职，想借项目提升技能、积累经验;也可能已有一定基础，需要结合深度学习的复杂项目。接着它把模糊的需求拆成几类——项目创意、数据集推荐、技术栈建议、完整项目结构指导，并判断用户更偏向”方向性建议”而非完整代码。随后又补充了四点考量：项目要可实施，数据集是否容易获取、有没有现成资源（MovieLens、Criteo 等）;要给出具体工具框架（TensorFlow、PySpark、Faiss）与评估指标（准确率、AUC）;要平衡算法优化与系统架构，覆盖从数据处理到模型部署的全流程;最后提醒数据稀疏性、冷启动、实时性等常见挑战。基于这些判断，它决定分门别类覆盖搜索、广告、推荐三个领域，每个项目写清目标、技术点、数据集与评估指标，并给出工具和挑战应对方法。</p><h2 id="一、九个项目方向"><a href="#一、九个项目方向" class="headerlink" title="一、九个项目方向"></a>一、九个项目方向</h2><p><strong>推荐系统方向</strong></p><ol><li><strong>基于协同过滤的电影推荐系统</strong>：目标是个性化电影推荐。数据用 MovieLens 用户评分;算法用 Item-CF、User-CF，可扩展隐语义模型（矩阵分解、ALS）。评估用 RMSE（评分预测）与 Top-N 推荐的准确率&#x2F;召回率。</li><li><strong>深度学习推荐模型（CTR 预估）</strong>：预测用户点击广告概率。数据用 Criteo 公开广告点击率数据集;实现 LR、FM、DeepFM、DCN、Wide&amp;Deep 等经典模型;特征工程处理稀疏特征（One-Hot、Embedding）。评估用 AUC、LogLoss。</li><li><strong>多任务学习推荐系统</strong>：同时优化 CTR 与 CVR。模型用 ESMM（原文写作 ESSM）或 MMoE，模拟点击与购买的多任务数据;挑战是解决样本选择偏差。</li></ol><p><strong>广告系统方向</strong></p><ol start="4"><li><strong>广告竞价策略模拟</strong>：模拟 GSP、VCG 等拍卖机制，实现广告主出价、平台排序与计费逻辑，并加入预算约束和 CTR 预估。评估看平台收入与广告主 ROI。</li><li><strong>广告定向投放优化</strong>：根据用户画像精准投放，用 K-Means、DBSCAN 等做用户分群，按 DMP（数据管理平台）逻辑结合时间、地点、设备等上下文特征。</li></ol><p><strong>搜索系统方向</strong></p><ol start="6"><li><strong>搜索引擎基础实现</strong>：构建简易搜索引擎。倒排索引可用 Elasticsearch 或手写实现;做查询理解（分词、同义词扩展）;排序用 BM25、TF-IDF。</li><li><strong>语义搜索与向量召回</strong>：用语义相似度替代关键词匹配。文本向量化用 BERT、Sentence-BERT;向量检索用 Faiss、Annoy;数据集可用 Quora Question Pairs 判断问题相似性。</li></ol><p><strong>综合项目</strong></p><ol start="8"><li><strong>端到端推荐系统全流程</strong>：覆盖数据收集 → 特征工程 → 模型训练 → 在线服务。技术栈：Spark&#x2F;Pandas 做数据处理，TensorFlow&#x2F;PyTorch 训练，Flask&#x2F;Django + Redis 做在线服务与用户特征存储，部署可选 Docker + Kubernetes。</li><li><strong>冷启动解决方案</strong>：解决新用户&#x2F;新物品推荐。技术点包括基于内容的推荐（文本&#x2F;图像特征提取）、元学习（Meta Learning）或迁移学习。</li></ol><p>九个方向可以压缩成一张速览表，便于按自己的基础挑选：</p><table><thead><tr><th>方向</th><th>核心目标</th><th>关键技术</th><th>评估&#x2F;关注点</th></tr></thead><tbody><tr><td>协同过滤电影推荐</td><td>个性化推荐</td><td>Item-CF、User-CF、矩阵分解</td><td>RMSE、Top-N 准确率&#x2F;召回率</td></tr><tr><td>CTR 预估</td><td>预测广告点击概率</td><td>LR、FM、DeepFM、DCN、Wide&amp;Deep</td><td>AUC、LogLoss</td></tr><tr><td>多任务推荐</td><td>同时优化 CTR&#x2F;CVR</td><td>ESMM、MMoE</td><td>样本选择偏差</td></tr><tr><td>广告竞价模拟</td><td>模拟拍卖</td><td>GSP、VCG、预算约束</td><td>平台收入、广告主 ROI</td></tr><tr><td>定向投放</td><td>按画像投放</td><td>K-Means、DBSCAN、DMP</td><td>分群与上下文特征</td></tr><tr><td>搜索引擎</td><td>搭建简易搜索</td><td>倒排索引、BM25、TF-IDF</td><td>分词、查询理解</td></tr><tr><td>语义搜索</td><td>语义召回</td><td>BERT、Sentence-BERT、Faiss</td><td>问题相似性</td></tr><tr><td>端到端系统</td><td>全流程贯通</td><td>Spark、PyTorch、Flask、Redis</td><td>工程闭环</td></tr><tr><td>冷启动方案</td><td>新用户&#x2F;新物品</td><td>内容推荐、元学习、迁移学习</td><td>稀疏场景适配</td></tr></tbody></table><h2 id="二、常用工具与数据集"><a href="#二、常用工具与数据集" class="headerlink" title="二、常用工具与数据集"></a>二、常用工具与数据集</h2><p>记录里给出的清单如下：</p><table><thead><tr><th>类别</th><th>工具&#x2F;数据集</th></tr></thead><tbody><tr><td>数据处理</td><td>Spark、Pandas</td></tr><tr><td>模型训练</td><td>TensorFlow、PyTorch、XGBoost</td></tr><tr><td>向量检索</td><td>Faiss、Annoy</td></tr><tr><td>搜索引擎</td><td>Elasticsearch、Solr</td></tr><tr><td>推荐数据</td><td>MovieLens、Amazon Reviews</td></tr><tr><td>广告数据</td><td>Criteo、Avazu</td></tr><tr><td>搜索数据</td><td>MS MARCO、WikiQA</td></tr></tbody></table><h2 id="三、如何提升项目竞争力"><a href="#三、如何提升项目竞争力" class="headerlink" title="三、如何提升项目竞争力"></a>三、如何提升项目竞争力</h2><p>原文的四条建议是：</p><ol><li><strong>业务结合</strong>：模拟真实场景，如电商、短视频，而不是只跑通一个孤立模型。</li><li><strong>优化细节</strong>：把特征工程、模型调参、AB 测试做扎实。</li><li><strong>开源复现</strong>：复现经典论文或工业方案，如 YouTube 推荐、阿里 DIEN。</li><li><strong>部署上线</strong>：用 Flask&#x2F;Django 提供 API，展示工程能力。</li></ol><h2 id="四、选题时该一并考虑的问题"><a href="#四、选题时该一并考虑的问题" class="headerlink" title="四、选题时该一并考虑的问题"></a>四、选题时该一并考虑的问题</h2><p>模型的思考过程里还提到了几个值得提前想清楚的点：项目要平衡理论与实践，覆盖从数据处理到模型部署的全流程;数据集是否容易获取、有没有现成资源;项目深度与广度如何取舍——有的侧重算法优化，有的侧重系统架构;以及常见挑战，比如数据稀疏性、冷启动问题、实时性要求。</p><p>选型时还要匹配自身阶段。原文明确区分了两类情况：初学者更适合从基础项目入手，比如协同过滤电影推荐、CTR 预估或简易搜索引擎，先把数据、模型、评估这条主线跑通;有一定经验的人则可以考虑结合深度学习的多任务、语义向量召回，乃至端到端系统与冷启动方案，这类项目同时考验算法与工程能力。把项目按”目标—技术点—数据集—评估指标”四项写清楚，再补上工具与挑战应对，基本就形成了一份可执行的选题说明。</p><p>作为问答记录，这份建议的价值在于给出了一张”搜广推项目地图”:推荐方向从协同过滤到 CTR 再到多任务，广告方向从竞价机制到定向投放，搜索方向从倒排索引到向量召回，最后由端到端系统和冷启动收口。它只提供方向，具体代码和实施方案原文表示可以按需进一步展开。</p><p>原文最后还交代了这套建议的输出组织方式：分门别类列出不同领域的项目想法，每个项目写明目标、技术点、数据集与评估指标，并额外补充常用工具和应对挑战的方法，方便读者按自身情况选择、形成清晰的实施路径。若需要某个方向的详细方案或具体代码，可以再进一步提出。这也提示我们，使用这类问答记录时要把它当”选题清单”而非”实施方案”:真正决定项目质量的，仍是自己把特征工程、调参、AB 测试和部署这些细节做扎实。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>项目选题</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>项目</tag>
+      
+      <tag>DeepSeek</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>FM 模型：稀疏场景下的特征交叉</title>
+    <link href="/PresonalWeb/2026/11/22/fm-model/"/>
+    <url>/PresonalWeb/2026/11/22/fm-model/</url>
+    
+    <content type="html"><![CDATA[<p>FM（Factorization Machine，因子分解机）主要解决数据稀疏情况下特征两两组合的问题。笔记来自一份面试总结，参考了 Factorization Machines 原论文;原 PDF 中的公式以图片形式给出，本文只写可确认的文字结论与结构，不臆造公式细节。</p><h2 id="一、二阶交叉与多项式核-SVM-的泛化困境"><a href="#一、二阶交叉与多项式核-SVM-的泛化困境" class="headerlink" title="一、二阶交叉与多项式核 SVM 的泛化困境"></a>一、二阶交叉与多项式核 SVM 的泛化困境</h2><p>如果只考虑二阶交叉特征，这种组合的使用方式其实和多项式核 SVM 是等价的。但多项式核 SVM 有一个潜在问题：它对组合特征建模的泛化能力比较弱，因为每一个二阶交叉特征都配备了一个超参数。在 CTR 预估和推荐排序这类场景里，最大特点就是特征的大规模稀疏，这个毛病尤其突出——大量交叉组合在训练集里几乎没出现过，对应的参数根本学不到。</p><p>具体地说，用户 ID、物品 ID、品类、上下文等字段经过 One-Hot 后维度极高，两两组合是 n² 级别，而绝大多数组合在训练样本中从未共现。给每个组合配一个独立参数，等于让绝大多数参数永远得不到更新;即便加正则化，也很难从极少的共现样本里学出可靠权重。这就是”大规模稀疏”与”全参数化交叉”之间的根本矛盾。</p><h2 id="二、FM-的核心改造：用隐向量内积做组合权重"><a href="#二、FM-的核心改造：用隐向量内积做组合权重" class="headerlink" title="二、FM 的核心改造：用隐向量内积做组合权重"></a>二、FM 的核心改造：用隐向量内积做组合权重</h2><p>FM 同样直接引入任意两个特征的二阶组合，但与 SVM 最大的不同在于组合权重的计算方法：FM 对每个特征学习一个大小为 k 的一维向量（隐向量），于是两个特征 x_i 与 x_j 的组合权重用它们对应向量 v_i 与 v_j 的内积 <code>&lt;v_i, v_j&gt;</code> 来表示。这本质上是在对特征做 embedding 化表征。</p><p>关键在于：这里的 embedding 并不依赖某个特定特征组合是否出现过。只要特征 x_i 和其它任意特征组合出现过，它就能学到自己对应的 embedding 向量。这正是 FM 泛化能力强的根本原因——相比 LR 中”训练集没出现 x_i 与 x_j 的交叉，w_ij 就只能是 0”，FM 用 v_i·v_j 替代 w_ij，即便该组合从未共现也能给出合理的权重估计。</p><p>举个直观的例子：某用户看过科幻题材，训练集里”科幻”与”太空”的直接组合很少，但”科幻”与”未来”、”太空”与”探索”各自都出现过。FM 能分别学到这几个特征的 embedding，于是即使”科幻×太空”从未共现，也能用两个隐向量的内积给出一个非零且合理的权重;而全参数化的交叉模型里，这个权重只能停在零或先验值上。泛化正是这样”借”来的。</p><h2 id="三、模型公式结构"><a href="#三、模型公式结构" class="headerlink" title="三、模型公式结构"></a>三、模型公式结构</h2><p>按笔记可以确认的结构是：模型前两项可看作一个线性回归，最后一项是特征交叉项;要学习的参数主要包括 w0、w_i、v_i 三大类。由此，FM 不仅能处理离散稀疏特征，也能处理连续特征。</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">y</span><span class="hljs-params">(x)</span></span> = w0 + Σ_i w_i·x_i + Σ_&#123;i&lt;j&#125; &lt;v_i, v_j&gt;·x_i·x_j<br></code></pre></td></tr></table></figure><p>其中交叉项可改写为便于计算的形式，笔记中的手撕实现正是这么写的：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs python">interaction = <span class="hljs-number">0.5</span> * np.<span class="hljs-built_in">sum</span>(<br>    (np.dot(xi, V) ** <span class="hljs-number">2</span>) - np.dot(xi ** <span class="hljs-number">2</span>, V ** <span class="hljs-number">2</span>)<br>)<br></code></pre></td></tr></table></figure><p>即 <code>0.5 × [ (Σ_i x_i·v_i)² − Σ_i x_i²·v_i² ]</code>，其中每个 v_i 是 k 维隐向量。这一步变换不依赖特征是否共现，是后续复杂度优化的基础。</p><h2 id="四、复杂度：从-O-kn²-降到-O-kn"><a href="#四、复杂度：从-O-kn²-降到-O-kn" class="headerlink" title="四、复杂度：从 O(kn²) 降到 O(kn)"></a>四、复杂度：从 O(kn²) 降到 O(kn)</h2><p>朴素计算所有两两组合的复杂度是 O(kn²)（n 个特征、k 维隐向量）。经过上述化简后，交叉项只需对 n 个特征各算一次 k 维向量的平方与和，复杂度降为 O(kn)。这一步是 FM 能在大规模稀疏特征上实用的关键——笔记也把它称为”计算复杂度如何从 O(kn²) 到 O(kn) 的关键”。</p><p>相比 LR，FM 的优势可总结为三点：自动交叉二阶特征;用隐向量替代二阶交叉权重，解决交叉特征太稀疏、受训机会少的问题，把 n² 参数量降到 nk、减小过拟合;更具扩展性，未共现的组合也能被表示。代价是扩展到三阶时参数量容易爆炸。</p><h2 id="五、损失函数"><a href="#五、损失函数" class="headerlink" title="五、损失函数"></a>五、损失函数</h2><p>论文中的损失函数用的是损失平方和加上 L2 正则化。笔记里的手撕实现也采用均方误差作为误差信号，并对 w 与 V 施加 reg_lambda 正则：参数更新时 <code>w += lr·(error·x_i − reg_lambda·w)</code>，隐向量按同样的梯度形式带正则更新。也就是说，FM 本身是一个可对接不同损失的函数形式，在回归或平方损失下训练最直接;笔记中没有记录分类场景下的其他损失细节，这里不做延伸。</p><h2 id="六、为什么它适合排序场景"><a href="#六、为什么它适合排序场景" class="headerlink" title="六、为什么它适合排序场景"></a>六、为什么它适合排序场景</h2><p>FM 的另一特点是能对连续特征做处理，并不局限于 One-Hot 之后的稀疏离散特征。从工程角度看，参数量从 n² 降到 nk，复杂度从 O(kn²) 降到 O(kn)，使它在高维稀疏输入上既能训练得动、也能在线实时推理。结构上它保留了线性回归的一阶项与二阶交叉项，含义清晰，因此常被用作 Wide&amp;Deep 中 Wide 侧的补充思路，或作为 DeepFM 的 FM 分支与 DNN 共享 embedding。</p><p>当然它也有边界：扩展到三阶时参数量容易爆炸;二阶交叉仍是隐向量内积这种相对简单的形式，表达能力不如 DNN 的高阶非线性交叉。另外标准 FM 的交叉项对所有特征对一视同仁，并不区分 field，这正是它与 FFM 在设计取向上的根本差别。这些都是后续 FFM、DeepFM、DCN 等模型继续演进的起点。</p><h2 id="七、与-FFM-的对比"><a href="#七、与-FFM-的对比" class="headerlink" title="七、与 FFM 的对比"></a>七、与 FFM 的对比</h2><p>FFM（Field-aware FM）的改进思路是：同一个 feature 面对不同 feature 做交叉时，使用不同的隐向量，防止互相干扰。这也是它名字里 “Field-aware” 的由来——把特征按 field 划分，每个特征在每个 field 下各有一套隐向量。</p><p>代价同样明显：参数量增多，容易过拟合，训练难度增加。因为每个特征要在若干个 field 下各存一套隐向量，参数量大约是特征数 × field 数 × k，比 FM 的 n×k 成倍增长;数据稀疏时这些分 field 的隐向量反而更容易训练不充分。因此 FFM 更适合样本充足、field 划分明确的场景，稀疏严重时未必比 FM 好。从 Embedding 的共享&#x2F;独占角度看，FM 是共享（一套隐向量复用，缓解稀疏、节省存储，但会有干扰），FFM 是独占（不干扰，但参数爆炸、容易训练不充分）。这个取舍也是理解后续”哪些模块该共享、哪些该独占”的起点。</p><p>放到 CTR 模型谱系里：LR 只有线性特征，低阶和高阶交叉都要手工构造;DNN 能捕捉高阶特征但缺少低阶交叉与线性部分;FM 覆盖线性与低阶交叉但缺高阶;Wide&amp;Deep 覆盖线性与高阶、低阶交叉仍需手动;DeepFM 则同时具备线性、低阶与高阶交叉，不需要人工做低阶交叉，且 FM 模块与 DNN 模块共享 Feature Embedding，训练更快也更精确。FM 在其中的位置，正是”用最小成本补上 LR 缺失的二阶交叉”。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>经典模型</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>CTR</tag>
+      
+      <tag>FM</tag>
+      
+      <tag>特征交叉</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>58AI 与 OTTO 推荐竞赛总结</title>
+    <link href="/PresonalWeb/2026/11/22/58-otto-rec/"/>
+    <url>/PresonalWeb/2026/11/22/58-otto-rec/</url>
+    
+    <content type="html"><![CDATA[<p>两场性质不同的竞赛：58AI 是招聘场景的点击&#x2F;投递预估，重点在多目标模型迭代;OTTO 是电商会话推荐，重点在 Co-visitation 召回。把两者放一起看，恰好覆盖了”排序建模”与”召回策略”两条路线。</p><h2 id="一、58AI：数据集与构造"><a href="#一、58AI：数据集与构造" class="headerlink" title="一、58AI：数据集与构造"></a>一、58AI：数据集与构造</h2><p>训练集 140w+、测试集 6w+;点击样本占比 11.4%，点击且投递占比 0.9%;包含用户性别、简历完善程度等画像，以及 60w 用户 ID。每条样本最后两列比较特殊：第一列是推荐给用户的职位 ID（用逗号隔开），第二列是对应职位特征（相同职位的特征用分号隔开，不同职位用逗号隔开）。训练集比测试集多出前两列——用户是否点击、是否投递。</p><p>数据按多值序列划分，采用 point-wise 构造，最终得到 1823w 条数据：点击 1587w、点击未投递 216w、投递 18w，对应点击占比 12.83%、点击且投递 0.98%。训练集中岗位数 90w、职业标题类型 6k;测试集岗位数 32w、标题类型 5k，其中 350 个标题类型在训练集没出现过。二级类别训练 294、测试 276（6 个未见），三级类别训练 1254、测试 1132（38 个未见）。</p><h2 id="二、基线与特征工程"><a href="#二、基线与特征工程" class="headerlink" title="二、基线与特征工程"></a>二、基线与特征工程</h2><p>基线丢弃用户画像序列，只用当前工作福利与简历信息，把各种单值特征拼接后送入两个全连接层构成的专家网络，再通过 MMoE 扩展出特征处理层（含特征工程与特征提取器），对其他特征做 min-max 归一化，最终效果 0.72。</p><p>特征工程走过弯路：起初用 XGBoost 喂全部特征训练，时间长、效果不好、各特征重要性不显著。后改为人工调整，分三组构造：</p><ul><li><strong>用户个人特征</strong>：点击率、投递率、性别、年龄、工作地、工作次数、工作年数、学历。</li><li><strong>职位特征</strong>：所在地、工作年限要求、企业类型、规模、行业、二级类别。</li><li><strong>用户—职位交互特征</strong>：用户受教育水平与职业要求水平、各薪资福利加和、推荐职位总薪资福利与当前薪资福利的差值、推荐薪资与期望薪资的差值（mean&#x2F;min&#x2F;max）。</li></ul><p>再次用 XGBoost 训练后提取了 10 个较重要的特征;简历完善度等信息不再使用;用户画像序列因为长度不定且意义不明，没有使用。</p><h2 id="三、序列特征工程：Word2Vec"><a href="#三、序列特征工程：Word2Vec" class="headerlink" title="三、序列特征工程：Word2Vec"></a>三、序列特征工程：Word2Vec</h2><p>把用户点击过的 job_id 看成一个序列，用 Word2Vec 学习 ID 的隐藏信息 embedding。笔记里的新做法是：认为推荐给用户的序列本身是相关的，所以训练集与测试集中推荐给用户的职位序列都作为 Word2Vec 训练语料;采用 skip-gram，以用户工作 ID 为中心词、用户点击和投递的职位为预测词;分别训练点击率、投递率两个模型。</p><p>点击率的正样本构造：已点击样本对推荐岗位做滑窗;未点击样本把用户 ID 与所推荐工作 ID 构造样本。投递率的正样本是已投递与其他样本，处理同上。构造样本用滑动窗口，优化目标采取极大似然——以跳字模型为例，最大化已知中心词时上下文词的概率。</p><h2 id="四、模型迭代：从-DeepFM-到-ESMM"><a href="#四、模型迭代：从-DeepFM-到-ESMM" class="headerlink" title="四、模型迭代：从 DeepFM 到 ESMM"></a>四、模型迭代：从 DeepFM 到 ESMM</h2><p>按时间 9:1 划分训练集与验证集（129w+ &#x2F; 13w+）。输入侧：教育条件要求、薪资福利、性别等作为稀疏特征，用户当前工作的 embedding、工作连续序列作为连续特征，取最后一次点击作为目标连续特征、前几次点击作为用户点击序列。稀疏特征经 Embedding 层得到低维向量，与职位 embedding 拼接后（(11+20)×8）送入 DNN;FM 层输入稀疏特征（后面拼接用户行为序列的职位 ID 与待估计职位 ID）;DNN 层是稀疏特征 embedding 与 Word2Vec 职位 embedding 的拼接。采用 point-wise，二元交叉熵，总损失为点击损失与投递损失之和。</p><p>迭代路线与 AUC 提升：</p><ol><li>两个 DeepFM 分别估计 CTR 与 CVR——效果很差，投递率网络训练不好。</li><li>一个 DeepFM，FM 与 DNN 输出拼接后分别接两个全连接层 + Sigmoid 出结果——AUC 0.74。</li><li>DeepFM + Share Bottom，在 DNN 层加入 share-bottom module——AUC 0.75。</li><li>DeepFM + MMoE：DNN 层改为 share bottom + 2 个专家网络（两层全连接）+ 2 个 Gate——AUC 0.78。</li><li>引入 ESMM 损失函数思想——AUC 0.798。</li></ol><p>创新点是把 DeepFM 的 DNN 层替换为 MMoE，两边输出再用 ESMM 建模两个目标的关系。动因是：MMoE 只有全连接层和专家层，没有考虑特征之间的相关性;而只用两个塔输出又无法体现目标间关系，尤其投递率必定小于点击率。</p><h2 id="五、为什么不用-DIN"><a href="#五、为什么不用-DIN" class="headerlink" title="五、为什么不用 DIN"></a>五、为什么不用 DIN</h2><p>DIN 很重要的输入是用户点击序列。这份数据里已点击&#x2F;投递的职位确实适用 DIN——可以按时间把已点击职位划分，取最后一两个作目标 ID、前面的作点击序列。但问题是未点击样本占大多数，用 DIN 时这些样本的点击序列如何构造不好处理;而且数据集中没有用户 ID，意味着只能完全基于其他特征与行为建模、无法利用用户长期历史行为，这进一步限制了 DIN 的应用。</p><h2 id="六、OTTO：会话推荐与-Co-visitation-召回"><a href="#六、OTTO：会话推荐与-Co-visitation-召回" class="headerlink" title="六、OTTO：会话推荐与 Co-visitation 召回"></a>六、OTTO：会话推荐与 Co-visitation 召回</h2><p>OTTO 是电商推荐任务：为每个 user session 推荐 top20 的点击、加入购物车、购买商品 aids。数据规模 1kw+ user sessions、100w+ 商品;user 与 session 是一对多关系，session 是一次会话开启后的全部行为活动。</p><p>召回从简单业务逻辑出发——历史交互商品在未来可以反复点击购买——再做协同过滤。核心方案是 <strong>Co-visitation 矩阵</strong>，LB 得分 0.54282，改进后达到 0.575。思路是：在每个 user session 内找到时间间隔短的商品 event pairs，对 pairs 累计权重得到 co-visitation 矩阵;针对每个 aid 找到累计权重最高的 TopN aids;再遍历目标 session 历史近期交互商品，从矩阵里取各自的 TopN 相似商品，统计所有相似商品出现次数，取 TopK 作为召回列表。</p><p>与 ItemCF 的区别：ItemCF 是计算商品向量之间的相似度来找相似商品，Co-visitation 是自定义权重、加权累计商品 pairs 的 event occurrence 来找相似商品。前者需要先把商品表示成向量再算相似度，后者直接在会话共现层面统计加权频次，实现更轻量，也很依赖”时间间隔短”这一权重设计——把同一会话里相隔很远的两个商品也当成强相关，会明显稀释矩阵质量。召回得到候选后，还要按出现次数取 TopK，K 的大小直接决定召回覆盖率与后续排序压力。</p><h2 id="七、RF、GBDT、XGBoost-的特征重要性方法"><a href="#七、RF、GBDT、XGBoost-的特征重要性方法" class="headerlink" title="七、RF、GBDT、XGBoost 的特征重要性方法"></a>七、RF、GBDT、XGBoost 的特征重要性方法</h2><ul><li><strong>RF</strong>：利用袋外数据（每棵树都有部分样本未被选中）。对每棵树先用 OOB 数据算误差 e1，随机给某特征的所有 OOB 样本加噪声后再算误差 e2，若树数为 N，特征 i 的重要性为 <code>sum(e2 - e1) / N</code>。</li><li><strong>GBDT</strong>：计算特征 i 在单棵树中重要度的平均值，<code>J_j² = (1/M) Σ_m J_j²(T_m)</code>，M 为树数;单棵树的重要度来自按该特征分裂后的损失减少值，L 为叶子节点数、L−1 为非叶子节点数。</li><li><strong>XGBoost</strong>：按该特征在每棵树中的分裂次数求和，比如第一棵树分裂 1 次、第二棵 2 次，得分就是 1+2+……。</li></ul>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>实战竞赛</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>竞赛</tag>
+      
+      <tag>58AI</tag>
+      
+      <tag>OTTO</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>天池新闻推荐竞赛实战总结</title>
+    <link href="/PresonalWeb/2026/11/22/tianchi-news-rec/"/>
+    <url>/PresonalWeb/2026/11/22/tianchi-news-rec/</url>
+    
+    <content type="html"><![CDATA[<p>这是一场新闻推荐竞赛的复盘：从 ItemCF 基线出发，依次引入关联机制、新颖度、顺序与位置衰减，再对比 Word2Vec 与 SASRec 两路向量&#x2F;序列召回，用 RRF 做多路融合，最后用 LGBM、DIEN 做排序。记录其中真正有效的改进和失败的尝试。</p><h2 id="一、数据集与指标"><a href="#一、数据集与指标" class="headerlink" title="一、数据集与指标"></a>一、数据集与指标</h2><p>训练集 20 万用户、111 万次点击、36 万篇不同文章;测试集 5 万用户、51 万次点击。评价指标选用 HitRate 和 MRR，其中 MRR 是倒数排序分数。文章主题共 461 个，99.2% 的用户未重复阅读过文章;训练集每个用户至少点击 2 篇，测试集至少 1 篇。数据集提供的文章 embedding 维度为 250。</p><p>训练数据包含用户 id、点击的新闻 id、点击时间、点击环境、设备、地域、文章来源，以及文章类型、字数、创建时间;测试集字段类似但用户 id 不重复，训练时需用全量数据。</p><h2 id="二、数据分析结论"><a href="#二、数据分析结论" class="headerlink" title="二、数据分析结论"></a>二、数据分析结论</h2><p><strong>用户侧</strong>：约 160 万（99.2%）用户未重复阅读文章，只有极少数重复点击;大部分用户点击环境相对固定;点击次数多在 50 次以下，可据此划分活跃&#x2F;不活跃用户;阅读类型大多在 20 个以下，少数用户极其广泛;多数用户偏好 200～400 字的文章，且集中在 250 字以下。</p><p><strong>文章侧</strong>：大部分新闻被点击总次数在 1000 次以下，可据此划分热门&#x2F;不热门;不同类型出现次数与文章字数分布也做了统计。</p><h2 id="三、ItemCF-基线与五点改进"><a href="#三、ItemCF-基线与五点改进" class="headerlink" title="三、ItemCF 基线与五点改进"></a>三、ItemCF 基线与五点改进</h2><p>基线采用基于物品的协同过滤召回，得分 0.1026。改进有五处：</p><ol><li><strong>引入文章关联机制</strong>：两个物品共同被许多用户喜欢就说明相似，但不可能对所有文章两两计算相似度。</li><li><strong>引入新颖度</strong>：考虑两个物品点击的先后顺序，计算平均流行度时对每个物品的流行度取对数。</li><li><strong>考虑点击顺序</strong>：根据用户点击历史，点击顺序也会影响相似度。笔记还把它看成有向图——连续点击赋予更高权重，并融合全局共现频率;A→B 与 B→A 权重不同，看过 A 时给 B 更高权重，看过 B 时给 A 的权重适当降低。</li><li><strong>考虑用户活跃度</strong>：用户越活跃（点击新闻越多），权重应越低。</li><li><strong>位置距离衰减</strong>：新闻点击强热点相关，历史点击对下一次预测的影响不会传播太远。用全部历史点击做召回，hitrate_5 只有 0.31701;限定只用最近点击的两篇，可提升到 0.32958。</li></ol><p>最终效果 <strong>HR_5 &#x3D; 0.34058，MRR_5 &#x3D; 0.20303</strong>。</p><h2 id="四、Word2Vec-与-SASRec-两路召回"><a href="#四、Word2Vec-与-SASRec-两路召回" class="headerlink" title="四、Word2Vec 与 SASRec 两路召回"></a>四、Word2Vec 与 SASRec 两路召回</h2><p><strong>Word2Vec 召回</strong>：用序列学习模型学习文章向量再推荐相似文章。步骤是把文章列表经 Word2Vec 转成 256 维向量，计算文章相似度，按相似度取 Top100 推荐给用户。</p><p><strong>SASRec 召回</strong>：基于用户历史行为建模，把用户一连串行为（购买&#x2F;点击的商品）送入带因果掩码的 self-attention Block（会盖掉后面的信息，位置 embedding 采用自适应学习而非固定），经两层 DNN 输出;第一个 Block 之后学习 item 迁移可堆叠更多 Block。取最后一个 Block 的输出 z_L 作为用户兴趣表示 u，与候选物品 embedding 做内积得到 <code>Score(v_j) = u · e_j</code>，softmax 归一化后输出预测概率。训练用负采样 BCE 损失：</p><figure class="highlight sqf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sqf">L = -Σ<span class="hljs-variable">_i</span> [ <span class="hljs-built_in">log</span> σ(<span class="hljs-built_in">Score</span>(v_i+)) + Σ<span class="hljs-variable">_j</span> <span class="hljs-built_in">log</span>(<span class="hljs-number">1</span> - σ(<span class="hljs-built_in">Score</span>(v_i-))) ]<br></code></pre></td></tr></table></figure><p>其中 B 是批次大小，K 是负样本数，v+ 是真实下一物品，v- 是未被点击的物品。</p><p>SASRec 效果没有更好，尤其不考虑 content 特征时更差——大部分用户的历史序列比较短，序列模型很难从中学到有用信息。数据集中提供的 Embedding 也尝试过用于召回，效果不好，笔记判断原因是它基于文章内容学习而来。</p><h2 id="五、多路召回与-RRF-融合"><a href="#五、多路召回与-RRF-融合" class="headerlink" title="五、多路召回与 RRF 融合"></a>五、多路召回与 RRF 融合</h2><p>多路召回结果之间会有重复，所以召回策略讲究差异性以减少重复;核心是把同一篇文章在不同策略中的得分合并。采用 RRF（Reciprocal Rank Fusion）：</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">RRF</span><span class="hljs-params">(d)</span></span> = Σ_&#123;d∈R&#125; <span class="hljs-number">1</span> / (k + <span class="hljs-attribute">r</span>(d))<br></code></pre></td></tr></table></figure><p>d 是文档，R 是检索器集合，k 通常取 60，r(d) 是文档在某检索器中的排名。排名越高贡献越大，且增速随排名减缓——排名 1 与 2 的差异比排名 100 与 101 更显著;k 起平滑作用，防止单个检索器过于主导，效果越好的那一路 k 设得越小。</p><h2 id="六、排序特征与模型效果"><a href="#六、排序特征与模型效果" class="headerlink" title="六、排序特征与模型效果"></a>六、排序特征与模型效果</h2><p>排序阶段先做数据处理与特征工程：新闻侧有字数、创建时间、被阅读数量;用户侧有点击新闻的创建时间差、点击时间差、点击-创建时间差的均值与标准差，以及点击时长、字数、阅读数量、某类新闻阅读数量等;交互侧有”待预测新闻与用户所有历史点击新闻相似度按次序加权求和”和”与最近一次点击新闻的相似度”。共 29 个特征加一个 0&#x2F;1 标签，把排序转成点击&#x2F;未点击的二分类。</p><p>LGBMClassifier 得分 0.2914，最终 AUC 0.82，特征重要性显示未来点击文章与最后一次点击文章高度相关;DIEN 的 AUC 达到 0.85。</p><h2 id="七、模型融合为什么失败"><a href="#七、模型融合为什么失败" class="headerlink" title="七、模型融合为什么失败"></a>七、模型融合为什么失败</h2><p>排序阶段的意义是在召回结果中针对每位用户把文章排序，选出最终推荐;多路召回合并后要重新计算与历史点击的相似度特征。试了两套融合方案，都没能超过单一模型。方案一把三种模型各自最高得分结果整合，共同推荐的放最前、其余按最高分模型剩余文章填充，平均召回重复 3.3 篇（即每个模型固定挑 3.3 篇），得分 0.2764。方案二把各模型得分最高的三份结果整合，但由于 LGBM 得分远高于另外两种模型，实际上三者都是 LGBM，得分 0.2909。两者均不如单模型的 0.2914。值得记下的教训是：当某一路模型明显强于其他路时，强行按固定名额拼接其他模型的结果只会拉低整体，融合的前提是各路结果质量相当、信息互补。</p><h2 id="八、三类召回的区别与适用边界"><a href="#八、三类召回的区别与适用边界" class="headerlink" title="八、三类召回的区别与适用边界"></a>八、三类召回的区别与适用边界</h2><ul><li><strong>ItemCF</strong>：传统召回，找与目标物品相似的物品推荐给用户。</li><li><strong>Word2Vec 召回</strong>：向量化&#x2F;embedding 召回，基于局部共现关系，把用户点击序列和物品映射到低维空间算相似度;只建模物品间的近似性，与用户兴趣没有强绑定，更”热”。</li><li><strong>SASRec 召回</strong>：序列召回，用注意力建模用户行为序列的动态兴趣演变来预测下一交互，深度依赖用户轨迹，更”准”。</li></ul><p>两者虽都用 embedding，但信息来源不同：Word2Vec 是 item 邻居感知的浅关系，能发现 SASRec 不易注意的局部热门;SASRec 是序列理解的深关系，能精准对齐用户动态偏好。当兴趣分散、短期突变大，物品冷启动严重、需要快速曝光，或希望提升覆盖率与多样性、后面有强 ranker 筛优时，两路都很有价值;反过来若用户行为很稳定、系统小且算力受限、ranker 能力弱，召回来太多反而混淆，就未必需要叠加。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>实战竞赛</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>竞赛</tag>
+      
+      <tag>召回</tag>
+      
+      <tag>天池</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>多任务学习：MMoE、CGC、ESMM 与 AITM</title>
+    <link href="/PresonalWeb/2026/11/22/multi-task-learning/"/>
+    <url>/PresonalWeb/2026/11/22/multi-task-learning/</url>
+    
+    <content type="html"><![CDATA[<p>推荐系统里常常要同时预估点击率、转化率、观看时长等多个目标。把它们塞进一个模型能共享表示、节省资源，但也会带来负迁移、Expert 极化、目标间分布差异等一系列问题。这篇按笔记梳理结构演进与融合方式。</p><h2 id="一、为什么不为每个目标单独建模"><a href="#一、为什么不为每个目标单独建模" class="headerlink" title="一、为什么不为每个目标单独建模"></a>一、为什么不为每个目标单独建模</h2><p>首先是资源：大厂推荐模型本就对内存、算力消耗巨大，同时建模 10 个目标并不罕见，单独建模要把消耗乘上 10，预算很难批下来。其次是转化链条：用户先点击、再加购物车、最后购买，越靠后的环节价值越大，可用于训练的正样本却越少，单独训练连稀疏 Embedding 都训不好，误差一定很大。</p><h2 id="二、为什么不直接建模最终目标"><a href="#二、为什么不直接建模最终目标" class="headerlink" title="二、为什么不直接建模最终目标"></a>二、为什么不直接建模最终目标</h2><p>以电商为例，要同时建模 CTR、CVR、CTCVR。用户最终没有购买并不代表不喜欢，可能只是价格太高；若只以提高 CTCVR 为唯一目标，APP 推给用户的就都是其消费能力内的中低端商品。短期或许提高销售额，但一是容易造成审美疲劳、不利于长期留存，二是失去”种草”机会——万一哪天用户想剁手，APP 却推不出高端商品。另外无论是否转化，每次点击都有价值：广告定价会针对 CTR、CVR、CTCVR 设计不同计费模式，三个概率都要建模且尽量准确。只建模 CTCVR，可用数据少、训练不充分、误差大。</p><h2 id="三、损失融合与打分融合"><a href="#三、损失融合与打分融合" class="headerlink" title="三、损失融合与打分融合"></a>三、损失融合与打分融合</h2><p><strong>损失融合</strong>常用加权。设置权重主要考虑两点：不同目标的轻重缓急，重要目标权重大些;不同损失的数值范围——CTR 用交叉熵，观看时长用均方误差，而时长往往几十到几百秒，损失能比 CTR 大一两个数量级。可先对时长除以常数、开方或取对数压缩数值，再用合理权重把两类损失拉到同一量级。</p><p><strong>打分融合</strong>有乘法融合与加法融合。难点在于 F 函数：各目标的天然分布不同，样本中点击比例远高于转化比例，预估 CVR 普遍比 CTCVR 高，权重没调好就会让融合分不当地偏向 CTR。一种思路是把 F 设成各目标打分转化为排名后再融合。</p><h2 id="四、Expert-极化怎么处理"><a href="#四、Expert-极化怎么处理" class="headerlink" title="四、Expert 极化怎么处理"></a>四、Expert 极化怎么处理</h2><p>Gate 可能只偏爱少数专家，造成极化。处理办法：gate 中加 dropout 缓解过拟合，加 BN、L2 正则化防止出现极值;对进入 softmax 前的 logit 做缩放，比如除以维度中最大的 logit 归一化;复杂化 gate 网络，增加层数。</p><p>但极化不一定坏：若某些专家确实更适合某任务，模型倾向它是合理的;也可能说明存在冗余专家，正好减少专家数、简化模型。</p><h2 id="五、结构演进：从-Share-bottom-到-CGC"><a href="#五、结构演进：从-Share-bottom-到-CGC" class="headerlink" title="五、结构演进：从 Share-bottom 到 CGC"></a>五、结构演进：从 Share-bottom 到 CGC</h2><p><strong>Share-bottom（Hard-parameter sharing）</strong>：<code>y^k = h^k(f(x))</code>，f 是共享 bottom，h 是各任务独立 tower。任务相关性高时效果好，任务越多单个任务越不容易过拟合;但相关性差时 bottom 难学到共同表征，还会出现”跷跷板效应”——一些子任务好、一些差，甚至都差，原因是把共享层直接作为不同任务输入会造成互斥任务间的排斥。优点是简单直接、符合多任务共享表示的直观思想，应用场景广泛：能快速帮助冷启模型收敛，为稀疏数据场景下的子任务扩充数据源，从更多角度提升模型泛化性;且易于实现，特别适合快速迭代和简易推荐系统的搭建。</p><p><strong>MMoE</strong>：把 bottom 切成多个 expert，用 gate 控制各 expert 的权重（类似注意力）。MoE 只有一个 gate，MMoE 为每个 tower 都配一个 gate，因此不同任务能更多样地使用 experts，动态捕捉共享信息与任务特定信息：</p><figure class="highlight isbl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs isbl"><span class="hljs-variable">y_k</span> = <span class="hljs-variable">h</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">f</span>^<span class="hljs-title">k</span>(<span class="hljs-variable">x</span>))</span><br><span class="hljs-variable">f</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">x</span>) = Σ<span class="hljs-variable">_i</span> <span class="hljs-variable">g</span>^<span class="hljs-title">k</span>(<span class="hljs-variable">x</span>)<span class="hljs-variable">_i</span> <span class="hljs-title">f_i</span>(<span class="hljs-variable">x</span>)</span><br><span class="hljs-variable">g</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">x</span>) = <span class="hljs-title">softmax</span>(<span class="hljs-variable">W_gk</span> · <span class="hljs-variable">x</span>)</span><br></code></pre></td></tr></table></figure><p><strong>CGC</strong>：MMoE 中所有 experts 被所有任务共享，无法捕捉更复杂的任务关系、experts 之间缺乏交互。CGC 增加一组共享 experts 学公共信息，A、B 两组任务特有 experts 学各自信息，gate 也相应调整：</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus">g^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = w^<span class="hljs-built_in">k</span>(x) · S^<span class="hljs-built_in">k</span>(x)<br>w^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = <span class="hljs-built_in">Softmax</span>(W_g^k · x)<br>S^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = [任务特有 experts 输出; 共享 experts 输出]<br></code></pre></td></tr></table></figure><h2 id="六、ESMM：用全空间数据破解样本偏差"><a href="#六、ESMM：用全空间数据破解样本偏差" class="headerlink" title="六、ESMM：用全空间数据破解样本偏差"></a>六、ESMM：用全空间数据破解样本偏差</h2><p>前面的框架里各 tower 之间没有交互，损失就是各 tower 损失求和。ESMM 则显式建模任务关系：CTR 在曝光数据上训练（点击为正、未点击为负），CVR 在点击数据上训练（转化为正、点击未转化为负）。这带来两个问题：预测都在有偏数据上做，影响泛化;点击量远小于曝光量，数据稀疏使 CVR 拟合困难。</p><p>ESMM 挖掘 cvr、ctr、ctcvr 三者的关系，让 ctcvr 与 ctr 都在全量（曝光）样本上训练，从而消除样本选择偏差，再间接算出 cvr。损失函数由两部分组成：ctr-task 的损失与 ctcvr 的损失。需要注意，item 点击率低不代表转化率低——可能展示太丑没人点，点进去却很符合要求。</p><h2 id="七、AITM：建模序列动作依赖"><a href="#七、AITM：建模序列动作依赖" class="headerlink" title="七、AITM：建模序列动作依赖"></a>七、AITM：建模序列动作依赖</h2><p>AITM 考虑”看到 → 点击 → 购买”这类序列动作：前面的动作能给后面带来有用信息，用户点击了 item 就更可能购买它。模型增加 Info 模块从前一任务向后一任务传递信息，再用 AIT 模块融合：</p><figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">q_t</span> = f_t(v)<br><span class="hljs-attribute">z_t</span> = AIT(p_&#123;t-<span class="hljs-number">1</span>&#125;, q_t)<br><span class="hljs-attribute">p_</span>&#123;t-<span class="hljs-number">1</span>&#125; = g_&#123;t-<span class="hljs-number">1</span>&#125;(z_&#123;t-<span class="hljs-number">1</span>&#125;)<br></code></pre></td></tr></table></figure><p>其中 v 是输入特征 embedding，q_t 是 tower t 的输出，p_{t-1} 是从上一 tower 传来的 info，g 是前馈网络（代码中为单层）。AIT 计算类似 self-attention：<code>z_t = Σ_u w_u h_1(u)</code>，<code>w_u = exp(ŵ_u)/Σ exp(ŵ_u)</code>，<code>ŵ_u = &lt;h_2(u), h_3(u)&gt;/√k</code>，最后 <code>ŷ_t = sigmoid(MLP(z_t))</code>。由于顺序依赖，同一受众前一任务的端到端转化概率应高于后一任务，因此还加了 Behavioral Expectation Calibrator 这一正则项维持该约束，与交叉熵一起构成总损失。</p><h2 id="八、其他多目标方案对比"><a href="#八、其他多目标方案对比" class="headerlink" title="八、其他多目标方案对比"></a>八、其他多目标方案对比</h2><p>项目笔记还列了几类方案。<strong>分层模型</strong>先粗排（CTR）再精排（CVR）级联优化，典型如 YouTube 推荐系统、美团多目标模型：粗排快速筛候选、精排精细优化，降低计算成本、适合实时场景，但粗排只优化 CTR、精排要重新建模，目标间容易割裂，难以利用联合信息。<strong>动态权重调整</strong>如 Uncertainty-based Loss（按任务不确定性调整）、Gradient Balancing（平衡各任务梯度），数据驱动地自适应目标重要性、无需人工调参，但对噪声敏感、可能放大异常样本，且有额外计算开销。<strong>混合模型</strong>如 MTL + 双塔、专家网络 + 强化学习，能灵活适配复杂业务、融合文本&#x2F;图像&#x2F;行为等多模态数据，但复杂度高、维护成本大，还要权衡各子模型的训练节奏。</p><p>落地时还要考虑冷启动：共享底层与双塔在冷启动时表现较好（可利用用户&#x2F;物品画像），MMoE 则需足够数据训练专家网络，可引入元学习或迁移学习加速新任务适应;可解释性方面，共享底层更强（Wide 侧有显式特征交互），MMoE 专家网络较难直观解释，趋势是结合因果推断（如 IPS）量化目标间因果;资源效率方面，分层与动态权重模型在线推理更轻量，适合移动端或边缘设备，也可用模型蒸馏压缩多目标模型降低部署成本。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>推荐系统</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>多任务</tag>
+      
+      <tag>MMoE</tag>
+      
+      <tag>ESMM</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC</title>
+    <link href="/PresonalWeb/2026/11/22/recommendation-metrics/"/>
+    <url>/PresonalWeb/2026/11/22/recommendation-metrics/</url>
+    
+    <content type="html"><![CDATA[<p>在模型迭代中，”排序能力”与”预测值精准度”是两条不同的信息维度：我们通常更在意排序能力，对应 AUC&#x2F;GAUC;但做点击率校准时又必须关心预估值本身的大小是否准确，对应 PCOC。这篇把笔记里散落的评价指标整理到一处。</p><h2 id="一、分类指标与-ROC-AUC"><a href="#一、分类指标与-ROC-AUC" class="headerlink" title="一、分类指标与 ROC&#x2F;AUC"></a>一、分类指标与 ROC&#x2F;AUC</h2><ul><li><strong>准确率</strong>：(TP + TN) &#x2F; ALL</li><li><strong>精确率</strong>：TP &#x2F; (TP + FP)</li><li><strong>召回率</strong>：TP &#x2F; (TP + FN)</li><li><strong>F1-score</strong>：2 × Precision × Recall &#x2F; (Precision + Recall)</li></ul><p>P-R 曲线以召回率为横轴、精确率为纵轴;ROC 曲线以假阳率 FP&#x2F;(FP+TN) 为横轴、真阳率 TP&#x2F;(TP+FN)（等同于 recall）为纵轴。AUC 就是 ROC 下的面积，越大越好。它还有个等价的物理意义：随机从正负样本集中各抽一个，正样本预测值大于负样本的概率。AUC 对正负样本比例不敏感，这是它比 P-R 曲线好用的地方。</p><h2 id="二、AUC-的两种计算"><a href="#二、AUC-的两种计算" class="headerlink" title="二、AUC 的两种计算"></a>二、AUC 的两种计算</h2><p>第一种是枚举所有正负样本对，正例得分大于负例记 1，相等记 0.5，再除以总对数：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">calculate_auc_func1</span>(<span class="hljs-params">y_labels, y_scores</span>):<br>    pos = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(y_labels)) <span class="hljs-keyword">if</span> y_labels[i] == <span class="hljs-number">1</span>]<br>    neg = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(y_labels)) <span class="hljs-keyword">if</span> y_labels[i] == <span class="hljs-number">0</span>]<br>    s = <span class="hljs-number">0</span><br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> pos:<br>        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> neg:<br>            <span class="hljs-keyword">if</span> y_scores[i] &gt; y_scores[j]: s += <span class="hljs-number">1</span><br>            <span class="hljs-keyword">elif</span> y_scores[i] == y_scores[j]: s += <span class="hljs-number">0.5</span><br>    <span class="hljs-keyword">return</span> s / (<span class="hljs-built_in">len</span>(pos) * <span class="hljs-built_in">len</span>(neg))<br></code></pre></td></tr></table></figure><p>第二种是按得分排序后利用正样本秩次求和，复杂度更低：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">calculate_auc_func2</span>(<span class="hljs-params">y_labels, y_scores</span>):<br>    rank = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">zip</span>(y_scores, y_labels), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>])<br>    pos_rank = [i + <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(rank)) <span class="hljs-keyword">if</span> rank[i][<span class="hljs-number">1</span>] == <span class="hljs-number">1</span>]<br>    pos_cnt, neg_cnt = <span class="hljs-built_in">sum</span>(y_labels), <span class="hljs-built_in">len</span>(y_labels) - <span class="hljs-built_in">sum</span>(y_labels)<br>    <span class="hljs-keyword">return</span> (<span class="hljs-built_in">sum</span>(pos_rank) - pos_cnt * (pos_cnt + <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>) / (pos_cnt * neg_cnt)<br></code></pre></td></tr></table></figure><p>上述实现没有处理同分取平均秩的情况，数据量较大时可以忽略。至于多分类 AUC，笔记只记录了二分类实现；通用做法是按 one-vs-rest 拆成多个二分类 AUC 再取宏平均，或按样本量做微平均，这里作为补充而非笔记原文。</p><h2 id="三、GAUC"><a href="#三、GAUC" class="headerlink" title="三、GAUC"></a>三、GAUC</h2><p>AUC 有全局性缺陷：离线 AUC 基于所有用户构成的全量样本计算，而线上推理只面对当前一个用户。全局 AUC 高并不代表对特定用户准确，于是有了 GAUC——在 AUC 基础上按用户分组计算再乘权重平均，颗粒度更细。</p><p>理论上离线与在线仍无法完全对齐：线上呈现的是当前这一次请求的结果，离线评估用的是用户某段时间的全部样本。若按 session 粒度对齐，低活用户在 session 内可能没有任何正样本，AUC 无法计算，评估有效性打折。因此需要在对齐与有效性之间平衡，目前采用 GAUC 基本能较好解决。</p><h2 id="四、位置相关的排序指标"><a href="#四、位置相关的排序指标" class="headerlink" title="四、位置相关的排序指标"></a>四、位置相关的排序指标</h2><p>AUC 不能反映位置信息，因此引入 DCG 一族。DCG 中 K 代表排序结果长度，第 k 个位置的贡献在用户未点击时为 0，点击时是观看时长、销售金额等指标的函数（线性、开方、对数均可），且越靠后的位置折扣越大。IDCG 是假设完美排序模型按真实贡献排序时得到的 DCG，即 DCG 的最大值。NDCG &#x3D; DCG &#x2F; IDCG，把不同长度的列表归一到同一尺度。</p><p>MAP 的思路是：每次只取前 i 个作为召回结果，把不同 i 下的 Precision、Recall 连成 P-R 曲线，其下面积是 Average Precision;多次召回结果的 AP 取平均得到 MAP，用于衡量模型整体召回性能。竞赛笔记中还用到 HitRate 与 MRR：HitRate 看召回列表中是否命中用户后续交互物品，MRR 是命中排名倒数的平均（倒数排序分数），越靠前得分越高。</p><h2 id="五、PCOC-与点击率校准"><a href="#五、PCOC-与点击率校准" class="headerlink" title="五、PCOC 与点击率校准"></a>五、PCOC 与点击率校准</h2><p>真实点击概率无法被准确观测：理论上若有平行空间把同一广告对同一用户重复曝光无数次，可按大数定律估算;现实世界中我们只能观察到单次事件是否点击。因此 CTR 模型不能直接对点击率做回归，而是假设特征与点击事件服从某种函数形式，再以数据驱动方式训练;预估偏差取决于分布假设与实际情况的差异，也受限于模型的学习效率。</p><p>AUC 只能度量预测序关系对真实序关系的逼近程度，无法表征预估值”大小准确性”——若广告点击率是 1%，曝光 10000 次就该有约 100 次真实点击，低于则是高估，反之低估。校准技术就是在现有模型基础上优化大小准确性。PCOC 是校准后点击率与后验点击率（近似真实概率）的比值：越接近 1 越准，大于 1 为高估，小于 1 为低估。</p><p>但 PCOC 也有局限：2 万个样本中，1 万个预估 0.2、后验 0.4，PCOC&#x3D;0.5 明显低估;另 1 万个预估 0.8、后验 0.6，PCOC≈1.3 明显高估。合起来看校准后均值 (0.2+0.8)&#x2F;2&#x3D;0.5、后验均值 (0.4+0.6)&#x2F;2&#x3D;0.5，整体 PCOC&#x3D;1.0 完全正常。所以单一 PCOC 不能表征各维度下的校准水平。</p><h2 id="六、AUC-的局限与离在线落差"><a href="#六、AUC-的局限与离在线落差" class="headerlink" title="六、AUC 的局限与离在线落差"></a>六、AUC 的局限与离在线落差</h2><p>离线 AUC 涨了线上没涨，除了先排查代码 bug、A&#x2F;B 配置冲突、数据集太小或含节日促销等特殊事件，还有几类机制性原因。</p><p><strong>冰山现象</strong>：精排训练与评估都以点击为正、曝光未点击为负，所谓”效果好”只是新模型在老系统筛出的那部分优质物料（海面冰山尖）上更好。对老模型未曝光、新模型从未见过的物料，表现完全靠猜;而新模型刚上线只占小流量，在线学习喂给它的主要还是老模型产生的样本，缓解办法是给新模型自产样本更大权重。</p><p><strong>位置信息</strong>：CTR 与位置强相关，位置越靠前点击率越高，离线 AUC 评估的其实是含位置信息的 CTR，线上推理并未考虑位置。可显式建模位置消偏，训练时考虑位置、线上对所有 item 取同一个位置值。</p><p><strong>链路一致性</strong>：新增一路”封面召回”后，若粗排、精排没用上封面信息，会把这些物料当成与兴趣不搭边而筛掉，A&#x2F;B 自然看不出效果——模型不仅要拟合用户兴趣，还要迎合下游口味。另外离线评估简单快捷、不需等待用户反馈，但只是理想简化环境下的指标，不能直观反映业务影响;在线评估环境真实、反馈客观，但回溯历史与等待反馈的时间成本都很高。也要排除小流量波动，扩大流量再看。</p><p><strong>老汤模型</strong>是另一类落差来源：用大量数据追老模型效率低;热训练则非常麻烦，新老模型参数映射没有规律，每次提取、剪裁、补齐、重填都要重写脚本与配置，费时易错，还束缚算法工程师不敢对模型做大改，且尺寸不匹配时截断或补齐发生在头部还是尾部缺乏理论保证。模型更新越实时，离在线分布差异越小，由分布差异导致的 AUC 不一致也会缓解。</p><h2 id="七、特征相关性与样本不均衡"><a href="#七、特征相关性与样本不均衡" class="headerlink" title="七、特征相关性与样本不均衡"></a>七、特征相关性与样本不均衡</h2><p>衡量特征相关性有三种方法：<strong>Pearson</strong> 衡量连续变量的线性关系，只能检测线性;<strong>Spearman</strong> 把数据转成排名后算 Pearson，衡量单调关系，对异常值不敏感;<strong>Kendall</strong> 基于成对观测的一致性，适用于有序分类变量，对小样本更稳健。</p><p>处理样本不均衡的常用手段包括：上采样少数类&#x2F;下采样多数类、在损失函数中给少数类更高权重、改用 F1&#x2F;AUC 等更合适的指标、采用对不平衡更鲁棒的树模型集成算法，以及用数据增强或 GAN 人工合成少数类样本、使用 Focal loss。</p><p>顺带记录评估特征重要性的三种方法：<strong>Ablation Test</strong> 每次从 N 个特征中去掉一个看效果，缺点是太费时间;<strong>Permutation Test</strong> 在测试集上逐列打乱特征看指标变化，但”物料分类”与”物料标签”这类强关联特征被打乱后会造出分类是音乐、标签却是美食的不合理样本，结论失真;<strong>Top-Bottom Analysis</strong> 把预测结果按打分排序，取前 N 与后 N 看特征差距。还可以用 SENet 这类可解释模型。评估模块重要性则可把每层输出的向量用 t-SNE 降到二维画散点图，或拿各层输出分别拟合一个 Logistic Regression 比较性能——特意用简单模型，是为了让差异体现在输入向量质量上。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>特征与评估</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>评价指标</tag>
+      
+      <tag>AUC</tag>
+      
+      <tag>NDCG</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>推荐系统特征工程与 Embedding</title>
+    <link href="/PresonalWeb/2026/11/22/feature-engineering-embedding/"/>
+    <url>/PresonalWeb/2026/11/22/feature-engineering-embedding/</url>
+    
+    <content type="html"><![CDATA[<p>特征工程决定了模型能看到什么，Embedding 决定了稀疏 ID 如何被表达。这一篇按笔记整理推荐系统里最容易踩坑的后验数据、Bias、样本问题，以及一套通用的特征处理方法。</p><h2 id="一、后验数据：幸存者偏差与马太效应"><a href="#一、后验数据：幸存者偏差与马太效应" class="headerlink" title="一、后验数据：幸存者偏差与马太效应"></a>一、后验数据：幸存者偏差与马太效应</h2><p>一个物料的后验指标好，只能说明推荐系统把它推荐给了对的人，并不意味着把它推给任何人都能取得这么好的效果——这就是用后验消费数据做召回的”幸存者偏差”。这些后验指标仍可参与精排，因为交给精排的物料都已经过召回、粗排两道筛选，多多少少与当前用户相关，幸存者偏差的影响还不至于那么严重。</p><p>但后验数据做召回会放大”马太效应”，对新物料不友好：后验指标好的物料排得更靠前，获得更多曝光与点击，后验指标更好，形成正循环;新物料没有后验指标或指标差，排名靠后、少有曝光机会，指标迟迟得不到改善，形成负循环。常规缓解是用全体样本在该特征上的均值或中位数代替新物料的缺失值;更合理的做法是训练一个模型，利用物料的静态画像（分类、标签、品牌、价位）去预测它的动态画像（CTR、平均观看时长、平均销售额等）。笔记还顺带记了冷启动的流量调控手段：强插、提权、保量（如 24 小时内保证若干次曝光，本质仍是提权）与差异化保量;其中提权容易实现，但曝光量对提权系数敏感，很难精确控制，容易过曝或曝光不足。</p><h2 id="二、Bias-特征：用户的选择未必出于兴趣"><a href="#二、Bias-特征：用户的选择未必出于兴趣" class="headerlink" title="二、Bias 特征：用户的选择未必出于兴趣"></a>二、Bias 特征：用户的选择未必出于兴趣</h2><p>实践中无法让所有候选物料在绝对公平的环境中供用户挑选，用户的选择并非完全出于兴趣：点击的未必喜欢，没点击的也未必不喜欢，这种不可避免的不公平因素就是”偏差”（Bias）。典型有<strong>位置偏差</strong>——位置会引发用户兴趣与反馈之间的脱节;<strong>物料年龄偏差</strong>——上传早的视频有更长时间积累人气，后验指标更好，模型排名更高。把这些偏差显式建成 bias 特征，是 Wide&amp;Deep 中 Wide 侧的重要输入。</p><h2 id="三、长尾标准化与比率平滑"><a href="#三、长尾标准化与比率平滑" class="headerlink" title="三、长尾标准化与比率平滑"></a>三、长尾标准化与比率平滑</h2><p>对观看次数、观看时长这类长尾分布特征，直接算出的 μ 和 σ 会被长尾数据带偏，z-score 区分度下降。处理方法是先做开方、取对数等非线性变换，把长尾分布压缩成接近正态分布，再在变换后的数据上做 z-score 标准化。</p><p>推荐系统常要计算点击率、点赞率、购买率、复购率等比率，小样本会让结果不可信——一件商品只被曝光一次就被购买，就说它购买率 100%、是爆款，显然站不住脚。为克服小样本的负面影响、提高置信水平，可采用<strong>威尔逊区间平滑</strong>。</p><h2 id="四、样本不均衡"><a href="#四、样本不均衡" class="headerlink" title="四、样本不均衡"></a>四、样本不均衡</h2><p>正负样本不均衡时，可对负样本降采样或对正样本重复采样：以一定概率从全量负样本中选取一部分，其余丢弃。优点是简单易行，减少存储与训练压力、缓解不均衡;缺点是负样本中也有有用信息，直接丢弃可惜，尤其在小场景样本不足时，且欠采样在一定程度上破坏了训练与预测两阶段数据分布的一致性。此外还可以用 Focal loss。</p><p>不同活跃度用户不均衡时，可对高活用户降采样，但会损失数据信息;也可以在损失中增加低活用户样本权重，或用 Focal Loss 自动调权;还可以把高活与中低活用户单独建模，为加快收敛共享 Embedding 层与部分底层。</p><h2 id="五、样本不置信"><a href="#五、样本不置信" class="headerlink" title="五、样本不置信"></a>五、样本不置信</h2><ul><li><strong>爬虫</strong>：爬虫会快速形成大量点击行为，加入精排正样本会造成严重不置信，需在网络请求入口拦截。</li><li><strong>服务端伪曝光</strong>：一次请求下发多条数据，用户未滚动浏览完的部分并未真正曝光;把伪曝光当负样本会带来噪声，一般改用客户端上报日志构建样本。</li><li><strong>未完全曝光</strong>：最后一次点击下面的数据不要。</li><li><strong>快速曝光</strong>：瀑布流&#x2F;沉浸式产品中用户快速滑动，短时间产生大量曝光未点击，用户可能并未给予足够关注;可设定曝光时间阈值，把低于阈值的曝光未点击从负样本中去除。</li><li><strong>完全没有正样本的用户</strong>：若用户只是签到、被推送唤醒或随手点开 App，可将其负样本直接过滤。</li></ul><h2 id="六、离在线不一致"><a href="#六、离在线不一致" class="headerlink" title="六、离在线不一致"></a>六、离在线不一致</h2><p>包括数据穿越、特征穿越、离在线特征不一致与数据分布不一致。典型的特征切换延时：特征按天产出、早上 4 点切换，则 0 点到 4 点线上仍是前一天的老特征，而离线构建样本时整天都用新特征。其他常见情形还有：时间戳使用错误，离线拼接的不是线上推理时刻的特征;在特征更新时段拼接，历史时刻特征被覆盖;在线推理对行为序列做了截断而离线不截断或截断长度不一致。优化办法是把线上预测时使用的所有特征直接落盘，离线只拼 label，但会增加工程资源开销。更隐蔽的是<strong>特征穿越</strong>：训练特征包含了样本发生时刻之后的信息，与 label 强相关，而推理时刻拿不到未来信息，相关性消失、效果下降——行为序列特征最容易出这个问题。样本标签也需注意时间窗口：窗口太窄会丢失靠后的正向行为，使正样本变负样本，可设较长时间窗口并做正样本补发。模型更新越实时，离在线分布差异越小。</p><h2 id="七、Embedding-共享-vs-独占"><a href="#七、Embedding-共享-vs-独占" class="headerlink" title="七、Embedding 共享 vs 独占"></a>七、Embedding 共享 vs 独占</h2><p><strong>共享</strong>的好处是缓解特征稀疏、数据不足导致的训练不充分，且 Embedding 矩阵很大、复用能节省存储;坏处是互相干扰。<strong>独占</strong>的好处是不干扰;坏处是参数爆炸、容易训练不充分。一句话对应：FM 是共享，FFM 是独占。</p><h2 id="八、特征工程方法全集"><a href="#八、特征工程方法全集" class="headerlink" title="八、特征工程方法全集"></a>八、特征工程方法全集</h2><p><strong>特征筛选</strong>：过滤法（相关系数、卡方检验、方差阈值）、包裹法（RFE、遗传算法）、嵌入法（L1 正则、树模型 feature_importances_）、降维（PCA、LDA、t-SNE、Autoencoder）。</p><p><strong>特征变换</strong>：标准化 z-score 与 Min-Max 归一化;离散化分箱（等距、等频、目标导向）;多项式与特征交叉;类别编码（Label Encoding、One-Hot、Target Encoding）。</p><p><strong>缺失值</strong>：删除样本或特征、统计量填充、模型预测填充、插值、新增缺失指示特征或用特殊值填充。</p><p><strong>异常值</strong>：3σ 原则、IQR、孤立森林、LOF;还可做基于树模型或互信息的特征交互挖掘，以及 Featuretools、TPOT 等自动化工具。选择方法时要看数据量（小数据优先过滤法）、模型类型（树模型对缩放不敏感，线性模型需标准化）和业务场景。</p><h2 id="九、倒排索引简述"><a href="#九、倒排索引简述" class="headerlink" title="九、倒排索引简述"></a>九、倒排索引简述</h2><p>搜索方向的项目笔记里还提到倒排索引：可以用 Elasticsearch 或手写实现，配合查询理解（分词、同义词扩展）与 BM25、TF-IDF 排序算法。它与推荐里的向量召回是两种不同的检索范式——关键词匹配与语义相似度匹配，后者可用 BERT、Sentence-BERT 向量化后交给 Faiss、Annoy 检索。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>特征与评估</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>特征工程</tag>
+      
+      <tag>Embedding</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>粗排与精排：从双塔到 CTR 经典模型</title>
+    <link href="/PresonalWeb/2026/11/22/coarse-fine-ranking/"/>
+    <url>/PresonalWeb/2026/11/22/coarse-fine-ranking/</url>
+    
+    <content type="html"><![CDATA[<p>召回把候选缩小到百万、千万量级，粗排再压到万级，精排负责最终排序。粗排承上启下，既要用轻量结构快速筛选，又要尽量不破坏精排的”品味”;精排则要充分建模特征交叉与用户行为序列。本文按笔记梳理这条链路上的关键设计。</p><h2 id="一、粗排双塔与召回双塔：相同点与四点差异"><a href="#一、粗排双塔与召回双塔：相同点与四点差异" class="headerlink" title="一、粗排双塔与召回双塔：相同点与四点差异"></a>一、粗排双塔与召回双塔：相同点与四点差异</h2><p><strong>相同点</strong>有两处：训练时用户塔与物料塔隔离、解耦建模，不允许 Target Attention 这类交叉结构，也不允许”用户与当前物料在标签上的重合度”这样的交叉特征；部署时一次请求只需生成一遍用户向量，物料向量离线生成后缓存，被不同用户请求复用。</p><p><strong>差异</strong>有四点：</p><ol><li><strong>物料向量存储方式</strong>：召回候选是百万、千万量级，离线生成向量后还要喂入 FAISS 之类向量数据库建索引；粗排候选至多万量级，直接存内存缓存即可，Item ID 作键、物料向量作值。</li><li><strong>样本选择</strong>：召回负样本的主力必须是随机负采样；粗排可以和精排一样，拿”曝光未点击”当负样本。</li><li><strong>损失函数</strong>：召回主要用 Batch Sampled Softmax，目标是最大化第 i 个样本被选中的概率；粗排的正负样本都受用户真实反馈 y_i 约束，用二元交叉熵 BCE，且只做点积，不涉及 batch 内其他物料。</li><li><strong>向量交互方式</strong>：召回线上要调用 ANN 近邻搜索，受算法限制，用户向量与物料向量只能点积；粗排得到两塔向量后既可以点积，也可以用 DNN 或其他方式交叉。</li></ol><p>改进粗排的思路，归根到底也就是模型结构、目标函数、样本空间这三方面。</p><h2 id="二、精排蒸馏粗排与样本选择偏差"><a href="#二、精排蒸馏粗排与样本选择偏差" class="headerlink" title="二、精排蒸馏粗排与样本选择偏差"></a>二、精排蒸馏粗排与样本选择偏差</h2><p>蒸馏有两条路线。<strong>共同训练</strong>把粗排、精排放进一个模型联合优化，缺点是模型异常庞大，且无法保证两个目标更新参数时不互相干扰；粗精排耦合后维护”牵一发而动全身”，不能灵活应对业务目标。<strong>两阶段</strong>方案则把蒸馏拆开，避开上述耦合。</p><p>样本选择偏差来自”粗排只见过曝光样本”:精排排在后面、没曝光机会的物料，粗排从未学过。缓解方法是在这批未曝光物料里选一部分当粗排负样本——精排结果取头部集合与尾部集合，两两配对再搭配当前用户组成三元组，用 pairwise 建模。也可以把精排结果划分成更多档位，任意前后两档都可组对，用 pairwise LTR 学习偏序关系；优点是刻画更细致，缺点是未曝光物料集庞大、两两组合爆炸，只能每档抽样一部分参与组对。</p><h2 id="三、FTRL：在线学习的三个特性"><a href="#三、FTRL：在线学习的三个特性" class="headerlink" title="三、FTRL：在线学习的三个特性"></a>三、FTRL：在线学习的三个特性</h2><p>FTRL 回答了三个问题。<strong>稳定性</strong>：第 t 步的最优参数不是只最小化第 t 步损失，而是让此前所有步骤的损失之和最小。<strong>稀疏性</strong>：当 z 小于 lambda 时，w 直接变成 0。<strong>高维稀疏特征受训机会不均</strong>：不使用统一步长，而是为每个特征独立设置步长。</p><h2 id="四、CTR-经典模型脉络"><a href="#四、CTR-经典模型脉络" class="headerlink" title="四、CTR 经典模型脉络"></a>四、CTR 经典模型脉络</h2><p><strong>FM</strong>：相对 LR 的优势是自动交叉二阶特征;用隐向量替代二阶交叉权重 w_ij，解决交叉特征稀疏、受训机会少的问题，把 n² 参数降到 nk，减小过拟合;扩展性也更好——训练集没出现过 x_i 与 x_j 的交叉时，w_ij 仍可由 v_i·v_j 给出，而不只能为 0。复杂度从 kn² 优化到 kn。缺点是扩展到三阶参数量容易爆炸。</p><p><strong>FFM</strong>:同一个 feature 面对不同 feature 做交叉时使用不同的隐向量，防止互相干扰;代价是参数量增多、容易过拟合、训练难度增加。</p><p><strong>Wide &amp; Deep</strong>:Wide 加强”记忆”，把训练数据中高频、大众的模式牢牢记住，同时防止 Deep 过度扩展、起类似正则化的作用;Deep 加强”泛化”。Wide 侧放历史信息、人工设计的交叉与共现特征以及 bias 特征，Deep 侧放全量特征做深层交叉。训练上 Wide 常用 FTRL 保证稀疏，Deep 用 Adagrad、Adam 等。与 DeepFM 的联系是 DNN 部分结构相同、都是线性与深度结合;区别是 Wide&amp;Deep 的二阶交叉靠特征工程、Wide 侧稀疏输入而 Deep 侧稠密输入，DeepFM 不需要特征工程，FM 与 DNN 共享 embedding。</p><p><strong>DCN</strong>:动机是只靠 DNN 隐式交叉不够，还应加显式、指定阶数的交叉。v1 的权重是向量 w，v2 把 d 维向量扩成 d×d 矩阵 W 再分解成两个小矩阵相乘，减轻运算与存储压力。缺陷：原始输入维度 d 一般很大，每层 Cross Layer 参数量仍不小，所以只挑潜在重要特征喂入;每层输入输出都是 d 维，只交叉、不压缩提炼。</p><p><strong>Transformer 做特征交叉的缺点</strong>:为了用 Self-Attention，要求各 Field Embedding 长度必须相等，太死板;每层对信息只交叉不压缩，复杂度随序列长度平方增长，太慢。</p><p>把这条线上的模型放在一起看：LR 只用线性特征，低阶与高阶交叉都要手工构造;DNN 能考虑高阶特征，却缺少对低阶交叉与线性特征的照顾;CNN 偏重近邻关系、适合图片;RNN 偏重时序;FM 覆盖线性与低阶交叉但缺高阶;Wide&amp;Deep 覆盖线性与高阶、低阶交叉仍需手动;DeepFM 则同时具备线性、低阶与高阶交叉，且不需要人工做低阶交叉，FM 模块与 Deep 模块共享 Feature Embedding，训练更快也更精确。</p><h2 id="五、特征交叉与序列建模：DIN-的短板与-SIM"><a href="#五、特征交叉与序列建模：DIN-的短板与-SIM" class="headerlink" title="五、特征交叉与序列建模：DIN 的短板与 SIM"></a>五、特征交叉与序列建模：DIN 的短板与 SIM</h2><p>序列建模时，行为序列中的每个元素通常包含 item ID embedding、时间差信息以及视频特征;Embedding 手段有 pooling、按时间差或完成度加权 pooling、Attention。</p><p>DIN 有两个明显缺点：无法建模序列内部关系;无法处理超长序列。改进分两派。<strong>在线派</strong>以 SIM 为代表，用 hard search 或 soft search（ANN 近似搜索）先检索出与 target 相关的子序列，缺点是工程团队要求高。<strong>离线派</strong>一是人工统计长期兴趣指标描述用户兴趣，二是训练辅助模型把长序列映射成兴趣特征——用同一用户的长期行为序列预测其短期行为序列，采用双塔 pairwise 训练，样本是三元组 <code>&lt;LSA, SSA, SSB&gt;</code>，其中 LSA、SSA 分别是 A 用户的长、短序列，SSB 是 B 的短序列。</p><p>DIN 内部用 Attention 把 target 与用户行为序列对齐，笔记里整理了 target 与 behavior 三种交互方式的区别：</p><table><thead><tr><th>操作</th><th>核心目的</th><th>适用场景</th><th>优缺点</th></tr></thead><tbody><tr><td>点积</td><td>全局相似性度量</td><td>召回、快速匹配</td><td>高效，但缺乏非线性表达，无法捕捉局部差异</td></tr><tr><td>相加</td><td>特征互补与非线性组合</td><td>多模态融合、位置编码</td><td>增强信息交互，但可能引入冗余</td></tr><tr><td>相减</td><td>差异捕捉与对比学习</td><td>异常检测、负样本挖掘</td><td>突出差异，但可能丢失方向信息</td></tr></tbody></table><p>DIN 的 Attention 与 Transformer 的 Self-Attention 也不同：前者关注范围是与目标相关的局部行为，Query 是目标物品、Key&#x2F;Value 来自用户历史序列，用 Dice 等激活函数做动态权重，位置信息靠序列顺序隐式学习;后者是所有位置平等参与的全局依赖，Q&#x2F;K&#x2F;V 均来自同一序列，用缩放点积注意力并显式加位置编码。Transformer 并行高效但复杂度随序列长度平方增长、缺乏针对性;DIN 能动态聚焦但推理时要为每个目标单独算权重、延迟高，且行为序列稀疏或噪声大时动态激活会失效。</p><p>对照来看，FM&#x2F;FFM&#x2F;DCN 这条线解决的是”特征之间怎么交叉”，DIN&#x2F;SIM 这条线解决的是”用户行为序列怎么被目标 item 激活并压缩成兴趣表示”:前者是静态特征组合，后者是随 target 变化的动态表示。这也是 Wide&amp;Deep 之后，精排模型普遍同时保留交叉模块与序列模块的原因。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>推荐系统</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>粗排</tag>
+      
+      <tag>精排</tag>
+      
+      <tag>CTR</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>召回阶段：协同过滤、双塔、负样本与图召回</title>
+    <link href="/PresonalWeb/2026/11/22/recall-strategies/"/>
+    <url>/PresonalWeb/2026/11/22/recall-strategies/</url>
+    
+    <content type="html"><![CDATA[<p>召回阶段要从百万、千万级候选物料中快速筛出一小部分可能符合用户兴趣的物料。它决定了后续粗排、精排能看到什么，因此”召回什么”和”怎么召回”同样重要。本文按笔记整理协同过滤、双塔训练、负样本设计以及图召回几条主线。</p><h2 id="一、ItemCF-与-UserCF：为什么-ItemCF-更常用"><a href="#一、ItemCF-与-UserCF：为什么-ItemCF-更常用" class="headerlink" title="一、ItemCF 与 UserCF：为什么 ItemCF 更常用"></a>一、ItemCF 与 UserCF：为什么 ItemCF 更常用</h2><p>笔记中的结论很明确：ItemCF 更常用。判断依据有两条。</p><p>一是算法复杂度。当用户数大于物品数时，基于物品的协同过滤优于基于用户的协同过滤。二是相似度计算的准确度。以电影评分为例，单个用户评分过的电影往往不超过几十部，而单部电影的评分数据常超过一千条；数据稀疏会影响相似度计算的可信度，计算物品相似度时的有效评分数据量级更大，因此更可靠。综合来看，当物品数量远小于用户数量时，无论复杂度还是可信度，ItemCF 都更好。反过来，当用户数与物品数相差不大、人均积累的评分行为较多、兴趣又比较稳定时，UserCF 也能有不错的效果。</p><h2 id="二、ItemCF-的次序关系：把相似度看成有向图"><a href="#二、ItemCF-的次序关系：把相似度看成有向图" class="headerlink" title="二、ItemCF 的次序关系：把相似度看成有向图"></a>二、ItemCF 的次序关系：把相似度看成有向图</h2><p>基础 ItemCF 用”两个物品共同被许多用户喜欢”来度量相似度，但不可能对所有文章两两计算。笔记提出把新闻之间的关系看成一个有向图：A→B 与 B→A 并不相等。买电脑的人往往还会买鼠标、键盘，反过来看了键盘的人未必会去买电脑；新闻同理，读到某地发生自然灾害的人可能想看基础科普或深度分析，也可能追热点更新，但反向关系并不成立。量化做法是：若 A 与 B 在点击序列中连续出现，赋予更高权重，同时统计全局共现频率，加权融合两种指标。既然 A→B 成立，用户看过 A 时召回可以给 B 更高权重；用户看过 B 时，推荐 A 的权重则应适当降低。</p><h2 id="三、Word2Vec-与-Item2Vec：把行为序列当作句子"><a href="#三、Word2Vec-与-Item2Vec：把行为序列当作句子" class="headerlink" title="三、Word2Vec 与 Item2Vec：把行为序列当作句子"></a>三、Word2Vec 与 Item2Vec：把行为序列当作句子</h2><p>Word2Vec 分 CBOW 与 Skip-gram：前者用周围词预测中心词，后者用中心词预测周围词。经验上 Skip-gram 准确率更高、对生僻词效果更好，但训练时间更长，原因是训练样本更多；负样本从词汇表中随机选取，但并非均匀采样。</p><p>Item2Vec 是把这一思路搬到推荐里最直接的做法：把用户在某个 session 内点击过的物料序列当作一个”句子”，每个 item id 当作一个”词”，直接套用 Word2Vec 训练得到每个 item 的 embedding，用于 I2I 召回。正样本沿用滑窗，只把某个物料前后出现的其他物料视为相似；负样本仿照 Word2Vec 在物料库中随机采样。使用时把用户历史行为对应的物品向量做平均，得到用户兴趣向量，再与候选物品向量算余弦相似度取 topN。它的优点是能捕捉语义相似性、训练推理快、可解释性强；缺点是基于局部共现、忽略物品属性、对新物品有冷启动问题。</p><h2 id="四、双塔的三种训练方式"><a href="#四、双塔的三种训练方式" class="headerlink" title="四、双塔的三种训练方式"></a>四、双塔的三种训练方式</h2><p>双塔把用户与物料分别编码成向量，再计算余弦相似度，训练方式分三类。</p><p><strong>pointwise</strong>：样本是二元组 (user, item+) 或 (user, item-)，把召回当作二元分类——正样本鼓励 cos(a, b+) 接近 +1，负样本鼓励 cos(a, b-) 接近 -1，正负比例控制在 1:2 或 1:3。</p><p><strong>pairwise</strong>：样本是三元组 (user, item+, item-)，鼓励 cos(a, b+) 大于 cos(a, b-)。常见损失有 hinge loss（正例匹配程度要远高于负例）和 BPR loss（把正确排序的概率 sigmoid(ui+ − ui-) 最大化）。</p><p><strong>listwise</strong>：样本是 n 元组，鼓励正例相似度尽量大、负例尽量小，典型是 softmax。其中温度系数起”放大器”作用：温度很小时，任何没训练好的负例都会被放大成很大的损失，模型被迫重点关照它，召回精度高但覆盖不足，容易让用户陷入信息茧房；温度大时放大作用弱，能覆盖部分隐藏兴趣、提升多样性，但召回把关变松，有损体验。为简化超大规模多分类的分母，NCE 把它转化为一系列”样本是否来自噪声”的二分类；NEG 进一步忽略修正项，计算更简便但理论保证弱于 NCE。不过召回的目标不是把概率分布学准，而是学到高质量的用户向量与物料向量，所以 NEG 依然被广泛使用。</p><h2 id="五、负样本：简单、困难与-batch-内纠偏"><a href="#五、负样本：简单、困难与-batch-内纠偏" class="headerlink" title="五、负样本：简单、困难与 batch 内纠偏"></a>五、负样本：简单、困难与 batch 内纠偏</h2><p>负样本大致分两类。简单负样本走全局采样，抽样概率与热门程度正相关，笔记给出的经验是正比于点击次数的 0.75 次方；batch 内负样本的抽样概率正比于点击次数的一次方，”太狠了”，因此需要纠偏。困难负样本则来自粗排、精排淘汰的物料，以及曝光未点击的物料。</p><p>batch 内负采样的好处是：某个负例的向量已经作为另一条样本的正例被算过，可以复用、避免重复计算。坏处是召回正样本来自点击数据，而点击的多是热门物料，于是采集到的负样本几乎都是困难负样本，缺少简单负样本。混合负采样的做法是额外建一个”向量缓存”，存放物料塔在训练中得到的最新向量：每个 batch 先做 batch 内负采样得到硬负例，再从缓存里采样之前算好的物料向量作为简单负例。至于纠偏的具体公式，笔记中是以图片形式记录的，这里只记结论，不臆造公式。</p><h2 id="六、Airbnb-与-EGES：业务约束下的采样改进"><a href="#六、Airbnb-与-EGES：业务约束下的采样改进" class="headerlink" title="六、Airbnb 与 EGES：业务约束下的采样改进"></a>六、Airbnb 与 EGES：业务约束下的采样改进</h2><p>Airbnb 的 I2I 正样本除了 session 窗口内的两两组合，还特别保留”最终成功预订”这一强业务信号。它的难点在于业务特色：一个点击序列中的房屋基本同城，而随机负采样的多是异地房屋；若只用随机负采样，模型可能只学”是否同城”这种粗粒度差异，把房屋向量按城市聚类，忽视同城内部的差异。为此 Airbnb 为每个房屋在同城其他房屋中采样一部分困难负样本，迫使模型关注城市之外的细节。U2I 则面临样本稀疏：解法是按属性和人工规则把用户与房屋分类，把”单个用户—单个房屋”的稀疏记录聚合成”某类用户—某类房屋”的丰富记录。</p><p>EGES 针对 Word2Vec 的两个局限：一是正样本只覆盖同 session 共现，无法跨 session（A 与 B 同 session、B 与 C 同 session，A 与 C 可能相似却被忽略）；二是只用了 ID 特征。EGES 先根据用户行为建物料关系图，在图上按边权随机游走生成新序列（边权是先点击 i 再点击 j 的次数），再在新序列上套滑窗 Word2Vec；同时生成 1+n 个 embedding 矩阵，训练时把 n+1 个 embedding 做 pooling 或加权平均，预测时若拿不到新 item 的 ID embedding，就只用其他 n 个特征 embedding。</p><h2 id="七、GraphSAGE-与超大规模图训练"><a href="#七、GraphSAGE-与超大规模图训练" class="headerlink" title="七、GraphSAGE 与超大规模图训练"></a>七、GraphSAGE 与超大规模图训练</h2><p>GCN 过去是直推式（Transductive）的：预测与训练只能用同一张图，没在训练图里出现过的节点无法得到表示。GraphSAGE 改为归纳式（Inductive）——不直接学每个节点的向量，而是学一个转换函数，输入节点特征与连接关系就能返回向量，因此能泛化到新节点。</p><p>在超大规模图上训练 GCN 召回模型，笔记给了三招：Mini-Batch 训练，GPU 每轮只加载当前 batch 所需的子图；邻居采样，不用全部邻居而抽样子集，PinSage 用随机游走按访问次数取前 T 个邻居。推理则与训练不同：训练时因邻居采样引入随机性，预测时必须聚合节点的全部邻居；不同 batch 生成的子图常包含相同的邻居节点，卷积结果被反复计算浪费算力；图上有上亿节点，单机来不及，必须分布式并发计算。</p><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>召回的核心矛盾是”候选空间极大”与”用户兴趣信号稀疏”。ItemCF 靠共现、Word2Vec 靠序列共现、双塔靠向量化、图方法靠高阶连接，而负样本设计决定了模型到底在学什么——这也是 Airbnb、EGES、混合负采样真正下功夫的地方。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>推荐系统</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>推荐系统</tag>
+      
+      <tag>召回</tag>
+      
+      <tag>双塔</tag>
+      
+      <tag>负采样</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>优化、正则化与损失函数：训练技巧八股总结</title>
+    <link href="/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/"/>
+    <url>/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/</url>
+    
+    <content type="html"><![CDATA[<p>模型训练的本质是”选好优化器 + 控住过拟合 + 选对损失函数”。本文把笔记中这几类高频问题按优化器、批次、正则化、梯度与损失的顺序串起来。</p><h2 id="一、梯度下降家族"><a href="#一、梯度下降家族" class="headerlink" title="一、梯度下降家族"></a>一、梯度下降家族</h2><h3 id="三种基本形式"><a href="#三种基本形式" class="headerlink" title="三种基本形式"></a>三种基本形式</h3><table><thead><tr><th>方法</th><th>每次使用样本</th><th>特点</th></tr></thead><tbody><tr><td>BGD</td><td>整个训练集</td><td>训练速度慢、内存占用高、稳定性好</td></tr><tr><td>SGD</td><td>一个样本</td><td>训练速度快、内存占用低、稳定性差</td></tr><tr><td>MiniBGD</td><td>部分样本</td><td>介于 BGD 与 SGD 之间</td></tr></tbody></table><p>梯度下降向当前点梯度的反方向按规定步长迭代搜索，是常用的一阶最优化方法。</p><h3 id="Momentum（一阶动量）"><a href="#Momentum（一阶动量）" class="headerlink" title="Momentum（一阶动量）"></a>Momentum（一阶动量）</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">m_t</span> = β·m_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β)·<span class="hljs-type">g_t</span><br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η·<span class="hljs-type">m_t</span><br></code></pre></td></tr></table></figure><p>引入历史梯度信息，加速收敛、减小震荡。</p><h3 id="Adagrad（二阶矩）"><a href="#Adagrad（二阶矩）" class="headerlink" title="Adagrad（二阶矩）"></a>Adagrad（二阶矩）</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">v_t</span> = √(∑_&#123;τ=<span class="hljs-number">1</span>&#125;^&#123;t&#125; g_τ² + ε)<br>η<span class="hljs-type">_t</span> = η_global / <span class="hljs-type">v_t</span><br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η<span class="hljs-type">_t</span>·<span class="hljs-type">g_t</span><br></code></pre></td></tr></table></figure><p>对学习率动态调整，但需人为设置 global 参数；后期 v_t 过大导致学习率趋近 0，训练提前停止。</p><h3 id="RMSProp"><a href="#RMSProp" class="headerlink" title="RMSProp"></a>RMSProp</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">v_t</span> = ρ·v_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−ρ)·<span class="hljs-type">g_t</span>²<br>η<span class="hljs-type">_t</span> = η_global / √(<span class="hljs-type">v_t</span> + ε)<br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η<span class="hljs-type">_t</span>·<span class="hljs-type">g_t</span><br></code></pre></td></tr></table></figure><p>改进 Adagrad：v_t 不再累计全局梯度，只保留过去一部分梯度，缓解了学习率变 0 的问题，但仍需人为设置 global 参数。</p><h3 id="Adam"><a href="#Adam" class="headerlink" title="Adam"></a>Adam</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">m_t</span> = β₁·m_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β₁)·<span class="hljs-type">g_t</span><br><span class="hljs-type">v_t</span> = β₂·v_&#123;t−<span class="hljs-number">1</span>&#125; + (<span class="hljs-number">1</span>−β₂)·<span class="hljs-type">g_t</span>²<br>m*<span class="hljs-type">_t</span> = <span class="hljs-type">m_t</span> / (<span class="hljs-number">1</span> − β₁^t)<br>v*<span class="hljs-type">_t</span> = <span class="hljs-type">v_t</span> / (<span class="hljs-number">1</span> − β₂^t)<br>w_&#123;t<span class="hljs-number">+1</span>&#125; = <span class="hljs-type">w_t</span> − η·m*<span class="hljs-type">_t</span> / (√v*<span class="hljs-type">_t</span> + ε)<br></code></pre></td></tr></table></figure><p>同时引入一阶矩与二阶矩并做偏差校正，实现自适应学习率。</p><h3 id="SGD-vs-Adam"><a href="#SGD-vs-Adam" class="headerlink" title="SGD vs Adam"></a>SGD vs Adam</h3><ul><li>SGD 没有动量概念，下降速度慢、对学习率要求严格；</li><li>Adam 引入一阶和二阶动量，下降更快、可自适应学习率，初始学习率可以设得较大；</li><li>SGD 相比 Adam 更容易达到全局最优——后期 Adam 学习率太低，影响有效收敛；</li><li>实践中可<strong>前期用 Adam、后期用 SGD</strong> 进一步调优。</li></ul><h2 id="二、batch-size-的影响"><a href="#二、batch-size-的影响" class="headerlink" title="二、batch size 的影响"></a>二、batch size 的影响</h2><table><thead><tr><th></th><th>大 batch size</th><th>小 batch size</th></tr></thead><tbody><tr><td>优点</td><td>内存利用率高、训练快；减小震荡、过程稳定</td><td>内存需求低；随机性大，可摆脱局部最优</td></tr><tr><td>缺点</td><td>内存可能放不下；一个 epoch 迭代次数减少，达到相同精度需更多 epoch；易陷入局部最优</td><td>训练速度慢；容易震荡</td></tr></tbody></table><p>实际选择 batch size 时需要在内存占用、训练速度与收敛稳定性之间权衡：大 batch 虽稳定但可能需要更多 epoch，小 batch 虽能带来随机性却容易震荡。</p><h2 id="三、网络收敛慢与初始化"><a href="#三、网络收敛慢与初始化" class="headerlink" title="三、网络收敛慢与初始化"></a>三、网络收敛慢与初始化</h2><p>网络收敛慢时，可从以下方向着手：调整学习率；使用 BN（规范化每层输入，加速收敛并减少对初始权重的依赖）；正则化（L1&#x2F;L2、Dropout 防过拟合，间接影响收敛）；采用 He 或 Xavier 初始化；更换激活函数；使用预训练模型；数据增强；减少模型复杂度；适当增大 batch（但过大会有内存问题且收益递减）。</p><p><strong>为什么要初始化</strong>：① 防止梯度消失或爆炸——不当初始化会让梯度在反向传播中迅速衰减或增大，造成数值不稳定；② 加速收敛——好的初始化让模型更快逼近最优；③ 避免对称性破坏——若所有权重初始化为相同值，神经元会对输入做出相同响应，无法学习复杂特征；随机初始化打破这种对称，使各神经元学到不同特征。</p><h2 id="四、正则化与训练技巧"><a href="#四、正则化与训练技巧" class="headerlink" title="四、正则化与训练技巧"></a>四、正则化与训练技巧</h2><h3 id="L1-与-L2"><a href="#L1-与-L2" class="headerlink" title="L1 与 L2"></a>L1 与 L2</h3><p>降低模型复杂度可抑制过拟合：L1 让参数变稀疏（解空间菱形，更易相交于坐标轴，假设参数服从 Laplace 分布）；L2 让参数趋近 0（解空间球型，假设参数服从正态分布）。</p><h3 id="Dropout-的两种缩放"><a href="#Dropout-的两种缩放" class="headerlink" title="Dropout 的两种缩放"></a>Dropout 的两种缩放</h3><p>训练时随机失活、推理时不失活，导致两阶段期望不同，需要缩放：</p><ul><li><strong>缩放权重法（Scale Weights）</strong>：训练阶段不缩放，测试阶段把每个神经元的权重乘以保留概率 p，使输出变为训练时期望的缩放版本；</li><li><strong>缩放激活法（Scale Activations）</strong>：训练阶段把被保留神经元的输出乘以 1&#x2F;p，保证训练与测试输出期望一致；测试阶段直接用全部神经元，不再随机丢弃。</li></ul><p>等价说法是：可把训练阶段输出除以 (1−p)，或在推理阶段输出乘以 p。</p><h3 id="BN-与-Dropout-的顺序"><a href="#BN-与-Dropout-的顺序" class="headerlink" title="BN 与 Dropout 的顺序"></a>BN 与 Dropout 的顺序</h3><p><strong>BN 应放在 Dropout 之前</strong>。BN 是在 mini-batch 内对每个特征做标准化；若 Dropout 放在 BN 之前，随机丢弃神经元会改变 mini-batch 的分布，从而影响 BN 的标准化效果。</p><h3 id="BN-的缺点与推理行为"><a href="#BN-的缺点与推理行为" class="headerlink" title="BN 的缺点与推理行为"></a>BN 的缺点与推理行为</h3><ul><li><strong>依赖 batch size</strong>：小 batch 下均值方差估计不稳定；也不适合动态变化的 batch（如序列数据、动态计算图）。</li><li><strong>增加复杂度与开销</strong>：每个 BN 层需额外的缩放&#x2F;偏移参数及额外计算。</li><li><strong>推理行为不同</strong>：训练用 batch 统计量，推理用整个训练集累积的均值和方差。推理时即使用的是 batch 也不能用——为保证一致性、确定性（相同输入输出相同）和效率（无需重复计算统计量），应使用训练阶段累积的统计量。</li><li><strong>CNN 上</strong>：针对每个通道独立归一化，形状为 (N,C,H,W) 的输入按通道计算均值方差。</li></ul><h2 id="五、梯度消失与梯度爆炸"><a href="#五、梯度消失与梯度爆炸" class="headerlink" title="五、梯度消失与梯度爆炸"></a>五、梯度消失与梯度爆炸</h2><h3 id="梯度消失"><a href="#梯度消失" class="headerlink" title="梯度消失"></a>梯度消失</h3><p><strong>原因</strong>：Sigmoid、Tanh 在输入绝对值较大或较小时梯度接近 0，深网中微小梯度连乘后到达输入层几乎消失；权重初始化太小也会让信号逐层缩小；网络越深风险越高。<br><strong>解决</strong>：使用 ReLU；He &#x2F; Glorot(Xavier) 初始化；BN 调整每层输入分布；ResNet 残差连接；梯度裁剪；用 LSTM 或 GRU 替代传统 RNN。</p><h3 id="梯度爆炸"><a href="#梯度爆炸" class="headerlink" title="梯度爆炸"></a>梯度爆炸</h3><p><strong>原因</strong>：深网中多个较大权重连乘使梯度迅速增大；权重初始化太大使前几次迭代梯度激增。<br><strong>解决</strong>：梯度裁剪；正则化；合理初始化；BN 规范层输入分布；使用较小学习率。</p><h2 id="六、损失函数与数值稳定"><a href="#六、损失函数与数值稳定" class="headerlink" title="六、损失函数与数值稳定"></a>六、损失函数与数值稳定</h2><h3 id="sigmoid-为什么配交叉熵而不是-MSE"><a href="#sigmoid-为什么配交叉熵而不是-MSE" class="headerlink" title="sigmoid 为什么配交叉熵而不是 MSE"></a>sigmoid 为什么配交叉熵而不是 MSE</h3><ol><li><strong>避免梯度消失</strong>：Sigmoid 梯度在 0~0.25 之间，若用 MSE，反向传播包含 Sigmoid 梯度，容易梯度消失；交叉熵的梯度中不含 Sigmoid 梯度，没有这个担忧。</li><li><strong>凸优化</strong>：交叉熵配合 Sigmoid 是凸优化问题，有全局最优解；MSE 不是，容易产生局部最优。</li><li><strong>收敛更快</strong>：交叉熵配合 Sigmoid 时梯度与误差成正比，误差大时更新快、误差小时更新慢。</li></ol><p>二元交叉熵形式为 <code>−[y·log h_θ(x) + (1−y)·log(1−h_θ(x))]</code>，与逻辑回归的对数损失一致。从建模角度看，逻辑回归用 MLE 推导，最大似然等价于交叉熵最小；而平方损失偏向对距离建模、对离群点敏感，因此不适合概率预测。</p><h3 id="Softmax-的数值稳定"><a href="#Softmax-的数值稳定" class="headerlink" title="Softmax 的数值稳定"></a>Softmax 的数值稳定</h3><p><code>Softmax(x_i) = e^&#123;x_i&#125; / ∑_j e^&#123;x_j&#125;</code></p><p>直接计算可能数值溢出，做法是<strong>计算前先减去最大值</strong>：<code>e^&#123;x_i−max(x)&#125;</code>，再做归一化，结果不变但数值稳定。</p><h3 id="交叉熵的代码实现要点"><a href="#交叉熵的代码实现要点" class="headerlink" title="交叉熵的代码实现要点"></a>交叉熵的代码实现要点</h3><p>笔记中的实现先设一个很小的 <code>epsilon = 1e-15</code> 防止 <code>log(0)</code>，把预测概率裁剪到安全区间后再计算损失：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">categorical_cross_entropy_loss</span>(<span class="hljs-params">y_true, y_pred</span>):<br>    epsilon = <span class="hljs-number">1e-15</span>  <span class="hljs-comment"># 防止 log(0)</span><br>    y_pred = np.clip(y_pred, epsilon, <span class="hljs-number">1</span> - epsilon)<br>    loss = -np.mean(np.<span class="hljs-built_in">sum</span>(y_true * np.log(y_pred), axis=<span class="hljs-number">1</span>))<br>    <span class="hljs-keyword">return</span> loss<br></code></pre></td></tr></table></figure><p>Softmax 的实现则是 <code>X_exp = torch.exp(X)</code> 后按行求和再相除。裁剪与减去最大值这两个技巧，分别对应 <code>log(0)</code> 和指数溢出两个数值陷阱，是损失层实现时最容易忽略的细节。</p><h3 id="常用激活函数"><a href="#常用激活函数" class="headerlink" title="常用激活函数"></a>常用激活函数</h3><ul><li><strong>Sigmoid</strong>：<code>1/(1+e^&#123;−x&#125;)</code>，把实值映射到 (0,1)，可解释为概率；但梯度最大仅 0.25，深网中易梯度消失。</li><li><strong>Tanh</strong>：与 Sigmoid 同属饱和型激活，输入绝对值大时梯度接近 0，是梯度消失的常见来源之一。</li><li><strong>ReLU</strong>：缓解梯度消失的常用选择。</li><li><strong>LSTM &#x2F; GRU</strong>：用门控结构替代传统 RNN，缓解循环网络中的梯度消失问题。</li></ul>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>机器学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>机器学习</tag>
+      
+      <tag>优化器</tag>
+      
+      <tag>正则化</tag>
+      
+      <tag>损失函数</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM</title>
+    <link href="/PresonalWeb/2026/11/22/ml-ensemble-models/"/>
+    <url>/PresonalWeb/2026/11/22/ml-ensemble-models/</url>
+    
+    <content type="html"><![CDATA[<p>集成学习通过组合多个学习器来提升性能。按组合方式可分为两大流派：<strong>Bagging 降低方差，Boosting 降低偏差</strong>。前者以随机森林为代表，后者包括 AdaBoost、GBDT、XGBoost 与 LightGBM。</p><h2 id="一、AdaBoost"><a href="#一、AdaBoost" class="headerlink" title="一、AdaBoost"></a>一、AdaBoost</h2><p>AdaBoost 每轮训练后都会调整样本权重：随着轮数增加，被错误分类的样本的权重逐渐增大；后续分类器为减少带权分类误差，会更重视这些高权重样本并努力把它们分对。这正是它每轮都有错分样本、却能快速收敛的原因，也体现了”自适应调整”的思路。</p><p><strong>优点</strong>：高精度（组合多个弱分类器构建强分类器）；自适应关注困难样本；加权组合降低过拟合风险；原理简单、易实现。<br><strong>缺点</strong>：对异常值敏感，异常值可能显著影响模型；需迭代多次训练弱分类器并更新权重，训练时间较长；数据不平衡时可能过分关注少数类；弱分类器选择不当会影响最终性能。</p><h2 id="二、随机森林"><a href="#二、随机森林" class="headerlink" title="二、随机森林"></a>二、随机森林</h2><p>随机森林的随机性体现在两方面：</p><ul><li><strong>样本随机</strong>：有放回地从训练集抽取 N 个样本（原训练集大小也是 N）作为每棵树的训练集，各棵树训练集不同且包含重复样本；</li><li><strong>特征随机</strong>：每棵树训练时从所有特征中选部分特征，降低树与树之间的相关性。</li></ul><p>若用全样本训练 m 棵决策树，就失去引入随机性带来的效果，无法提高泛化能力、降低过拟合风险。</p><p><strong>优点</strong>：多棵树投票或平均，预测准确性高、降低单树过拟合风险；对噪声和异常值鲁棒；能处理高维数据、提供特征重要性评估。<br><strong>缺点</strong>：训练与预测时间长（需遍历所有树）；占用内存大。</p><h2 id="三、GBDT"><a href="#三、GBDT" class="headerlink" title="三、GBDT"></a>三、GBDT</h2><h3 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h3><ol><li><strong>初始化</strong>：用简单模型（如单棵决策树）训练初始模型；</li><li><strong>迭代训练</strong>：每轮根据上一轮预测与真实标签的差异（残差）训练新决策树来拟合，<strong>一般用负梯度拟合</strong>；</li><li><strong>更新模型</strong>：把新树加入模型，更新整体预测；</li><li><strong>终止</strong>：达到预定迭代次数或满足终止条件。</li></ol><h3 id="为什么拟合负梯度而不是残差"><a href="#为什么拟合负梯度而不是残差" class="headerlink" title="为什么拟合负梯度而不是残差"></a>为什么拟合负梯度而不是残差</h3><ul><li><strong>灵活性</strong>：适用于任何可微损失函数，不局限于 MSE；</li><li><strong>准确性</strong>：负梯度更准确地反映损失函数的变化，能更有效地最小化损失；</li><li><strong>通用性</strong>：只需相应定义损失函数，就能处理回归、分类、排序等任务。</li></ul><p>梯度向量 G 的长度与训练样本数相同：有 N 个样本，G 的长度就是 N。</p><h3 id="正则化与特征重要性"><a href="#正则化与特征重要性" class="headerlink" title="正则化与特征重要性"></a>正则化与特征重要性</h3><p>正则化手段包括：定义每轮学习步长 v、定义样本子采样比例 r、控制树的数量或深度、对每轮决策树剪枝。</p><p>特征重要性衡量方式：① 基于分裂指标或分裂次数——统计所有树中各特征带来的不纯度减少（或信息增益）累积值；② 置换重要性（Permutation Importance）——随机打乱某特征值后看验证集准确率下降多少，下降越多越重要。</p><h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：预测准确率高；自动捕捉复杂特征交互，无需人工特征工程；对噪声和异常值较鲁棒；能提供特征重要性排序。<br><strong>缺点</strong>：顺序迭代、难以并行，训练时间长；树数量、深度、学习率等参数调节难度高；需存储多棵树，内存占用大。</p><h2 id="四、XGBoost"><a href="#四、XGBoost" class="headerlink" title="四、XGBoost"></a>四、XGBoost</h2><h3 id="相对-GBDT-的改进"><a href="#相对-GBDT-的改进" class="headerlink" title="相对 GBDT 的改进"></a>相对 GBDT 的改进</h3><ul><li><strong>正则化</strong>：引入 L1（叶节点个数）和 L2（叶节点权重平方和）正则项控制模型复杂度；</li><li><strong>二阶泰勒展开</strong>：用损失函数的二阶导数近似，提高训练速度和精度，更准确估计叶子节点分裂增益，帮助更快收敛；</li><li><strong>并行计算</strong>：树本身难并行，但对特征分割点寻找做了优化——预排序与近似算法（如直方图）可在特征维度并行；</li><li><strong>缺失值处理</strong>：自动处理，分裂时把缺失值分配到增益更大的左子树或右子树，预测时按训练时方向选择；</li><li><strong>列采样</strong>：类似随机森林，支持数据采样与列抽样，既降过拟合又减少计算。</li></ul><h3 id="最佳分裂点选择"><a href="#最佳分裂点选择" class="headerlink" title="最佳分裂点选择"></a>最佳分裂点选择</h3><ul><li><strong>暴力</strong>：枚举所有可能，不现实；</li><li><strong>贪心</strong>：二重循环遍历每个特征，按特征值从小到大排序后逐一划分左右；</li><li><strong>近似</strong>：压缩特征数（按树随机、按层随机）与压缩切分点个数（以二阶导数值为权重分桶），并分全局策略与局部策略。</li></ul><h3 id="并行方式"><a href="#并行方式" class="headerlink" title="并行方式"></a>并行方式</h3><ul><li><strong>Block 结构</strong>：训练前按特征对数据进行排序并存入块结构，避免每次找分裂点都重新排序；</li><li><strong>特征并行</strong>：构建每层时并行考虑所有特征找最优分割点，再选全局最优；</li><li><strong>数据并行</strong>：把数据分给多个处理器各自计算梯度统计，再汇总求全局最优分割点；</li><li><strong>近似算法</strong>：基于分位数把连续特征划成桶，在桶上并行计算梯度信息。</li></ul><p>防过拟合手段：正则、列抽样与行抽样、shrink（收缩步长）。缺点是计算资源要求高、参数调优复杂。</p><h2 id="五、LightGBM"><a href="#五、LightGBM" class="headerlink" title="五、LightGBM"></a>五、LightGBM</h2><p>LightGBM 相对 XGBoost 的改进：</p><ul><li><strong>leaf-wise 分裂</strong>：XGBoost 用 level-wise，LightGBM 用 leaf-wise（需限制深度）；</li><li><strong>基于直方图的决策树算法</strong>：把连续特征值离散成直方图，减少计算量并可并行；</li><li><strong>直方图做差加速</strong>：子节点直方图 &#x3D; 父节点直方图 − 兄弟节点直方图；</li><li><strong>支持类别特征</strong>：无需预先独热编码，自动处理缺失值；</li><li><strong>GOSS（单边梯度采样）</strong>；</li><li><strong>EFB（互斥特征捆绑）</strong>：捆绑完全互斥或冲突率在限制内的特征，减少特征维度。</li></ul><p>GOSS 从减少样本角度入手：按梯度绝对值降序排序，保留绝对值最大的 a 个样本，从剩余小梯度样本中随机选 b 个，并把这 b 个样本乘以 <code>(1−a)/b</code>，使算法更关注训练不足的样本而不过多改变原分布，最后用这 a+b 个样本计算信息增益。</p><p><strong>优点</strong>：高效快速、内存占用低、可处理大规模数据、支持类别特征、自动处理缺失值。<br><strong>缺点</strong>：快速学习与复杂模型能力也带来过拟合风险（尤其数据量小时）；参数调优较复杂。</p><h2 id="六、随机森林-vs-GBDT，以及高维稀疏数据"><a href="#六、随机森林-vs-GBDT，以及高维稀疏数据" class="headerlink" title="六、随机森林 vs GBDT，以及高维稀疏数据"></a>六、随机森林 vs GBDT，以及高维稀疏数据</h2><table><thead><tr><th>维度</th><th>随机森林</th><th>GBDT</th></tr></thead><tbody><tr><td>集成思路</td><td>Bagging，降低方差</td><td>Boosting，降低偏差</td></tr><tr><td>基学习器关系</td><td>样本与特征随机，树间低相关、可并行</td><td>顺序迭代，每轮拟合负梯度，难并行</td></tr><tr><td>主要优势</td><td>抗噪、鲁棒、高维可用</td><td>高准确率、捕捉复杂特征交互、可解释特征重要性</td></tr></tbody></table><p><strong>为什么高维稀疏数据下 LR 优于 GBDT</strong>：树模型对稀疏特征的切分收益非常小，只能从少量非 0 信息上学习；线性模型的正则项惩罚权重，而树模型惩罚的是深度与叶子个数——在高维稀疏数据中，少量样本会对结果产生非常大的影响、非常容易过拟合，而线性模型的权重惩罚能很好地处理这一点。综上，带正则化的线性模型更不容易对稀疏特征过拟合。同样的原因也解释了为什么 one-hot 特征不太适合树模型。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>机器学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>机器学习</tag>
+      
+      <tag>集成学习</tag>
+      
+      <tag>GBDT</tag>
+      
+      <tag>XGBoost</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>经典模型（二）：KNN 与 SVM</title>
+    <link href="/PresonalWeb/2026/11/22/ml-knn-svm/"/>
+    <url>/PresonalWeb/2026/11/22/ml-knn-svm/</url>
+    
+    <content type="html"><![CDATA[<p>KNN 与 SVM 是两种思路迥异的经典分类器：前者基于实例、靠邻居投票；后者基于间隔最大化、靠少数支持向量定边界。本文整理笔记中关于二者的高频考点。</p><h2 id="一、KNN（K-近邻）"><a href="#一、KNN（K-近邻）" class="headerlink" title="一、KNN（K 近邻）"></a>一、KNN（K 近邻）</h2><h3 id="核心思想与步骤"><a href="#核心思想与步骤" class="headerlink" title="核心思想与步骤"></a>核心思想与步骤</h3><p>KNN 是一种用于分类和回归的非参数统计方法，采用向量空间模型：”相同类别的案例彼此相似度高”，因此可通过计算与已知类别案例的相似度来评估未知案例的类别。在 KNN 分类中，<strong>一个对象的分类由其邻居的”多数表决”确定</strong>——K 个最近邻居中最常见的分类决定了它的类别。</p><p>最近邻算法对噪声数据过于敏感（个别点就能决定结果），KNN 通过把周边多个最近样本纳入决策来解决这个问题，是最近邻算法的延伸。它也是<strong>基于实例的惰性学习</strong>：训练阶段只是把数据保存下来，训练时间开销为 0，把计算推迟到分类时。</p><p>对未知类别点依次执行：</p><ol><li>计算已知类别数据集中的点与当前点的距离；</li><li>按距离递增排序；</li><li>选取距离最小的 K 个点；</li><li>确定前 K 个点所在类别的出现频率；</li><li>返回出现频率最高的类别作为预测分类。</li></ol><p>完整流程还包括收集数据、准备数据（距离计算所需的数值型结构化数据）、分析数据、测试算法计算错误率、使用算法。K 一般不大于 20，二元分类时取奇数有助于避免平票。</p><h3 id="K-值的影响"><a href="#K-值的影响" class="headerlink" title="K 值的影响"></a>K 值的影响</h3><table><thead><tr><th>K 取值</th><th>模型状态</th><th>误差表现</th><th>风险</th></tr></thead><tbody><tr><td>过小</td><td>模型复杂，易过拟合</td><td>近似误差减小、估计误差增大</td><td>受噪声和异常点影响大</td></tr><tr><td>过大</td><td>模型简单，易欠拟合</td><td>估计误差减小、近似误差增大</td><td>类别界限模糊，对数据不平衡敏感</td></tr></tbody></table><p>实际应用中一般采用较小的 K 值，并通过交叉选取最优 K（如自助法）。较大的 K 能减小噪声影响，但会让类别间界限变模糊。</p><h3 id="距离度量与归一化"><a href="#距离度量与归一化" class="headerlink" title="距离度量与归一化"></a>距离度量与归一化</h3><p>KNN 依赖空间中相近的点做类别判断，<strong>距离度量标准非常重要</strong>，对很多算法（如聚类）也是核心要素。若特征量纲差异大，某些特征会在距离计算中占主导，严重影响准确性；欧氏距离在数据范围很大时还可能数值溢出。因此 <strong>KNN 通常需要做特征归一化</strong>：既避免单特征主导，也防止溢出。</p><p>原始 KNN 只统计近邻各类别数量而忽略距离，改进方法是引入<strong>距离权重</strong>（如距离倒数），让更近的样本贡献更大。</p><h3 id="如何加速"><a href="#如何加速" class="headerlink" title="如何加速"></a>如何加速</h3><ul><li><strong>KD 树</strong>：组织 k 维空间点的二叉树，适合低维（通常 20 维以下）。构建复杂度 O(n log n)，查找平均 O(log n)，高维效果较差。</li><li><strong>球树</strong>：用超球体组织数据的分层树结构，节点表示空间中的超球体，在高维数据中构建与查询效率优于 KD 树。</li><li><strong>LSH（局部敏感哈希）</strong>：近似最近邻搜索，把数据点投影到低维，用哈希函数把相似点映射到同一桶中。</li><li><strong>其他</strong>：先做 K-means 聚类再在所属簇内搜索；用 PCA &#x2F; t-SNE 降维后再检索。</li></ul><h3 id="优缺点与不平衡处理"><a href="#优缺点与不平衡处理" class="headerlink" title="优缺点与不平衡处理"></a>优缺点与不平衡处理</h3><p><strong>优点</strong>：简单直观、易实现；无需显式训练；对异常值不敏感（基于邻居投票）；精度高、无数据输入假定。<br><strong>缺点</strong>：计算复杂度和内存消耗高（需存储全部样本）；K 值必须事先指定；对样本库容量依赖强；高维下遭遇<strong>维度灾难</strong>（空间指数增长、数据稀疏、距离不可靠），特征相关与冗余还会增加负担。</p><p><strong>不平衡数据处理</strong>：① 重采样——欠采样多数类或过采样（复制&#x2F;合成）少数类；② 距离权重——让近邻贡献更大；③ 阈值调整——让决策偏向少数类。缺失值可删除样本、用均值&#x2F;中位数&#x2F;众数填充，或在计算距离时对缺失特征赋予较低权重。</p><h2 id="二、SVM（支持向量机）"><a href="#二、SVM（支持向量机）" class="headerlink" title="二、SVM（支持向量机）"></a>二、SVM（支持向量机）</h2><h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：</p><ul><li>可处理高维数据：最终决策函数只由少数支持向量确定，计算复杂性取决于支持向量数目而非样本空间维数，某种程度上避免了”维数灾难”；</li><li>泛化能力强：最大化分类间隔，对新样本错误率低，对异常值不敏感；</li><li>可灵活选择线性核、多项式核、高斯核等，适配不同数据；</li><li>少数支持向量决定结果，节省存储空间；</li><li>是凸优化问题，解一定全局最优而非局部最优，理论基础完善，不像神经网络更像黑盒。</li></ul><p><strong>缺点</strong>：大规模数据训练时间很长；参数调节复杂；传统 SVM 只适用于二分类，多分类需 One-vs-All 或 One-vs-One 扩展；对缺失数据敏感；样本不均衡会影响效果。</p><h3 id="原始问题与对偶问题"><a href="#原始问题与对偶问题" class="headerlink" title="原始问题与对偶问题"></a>原始问题与对偶问题</h3><p>把求解 SVM 的原始问题转为对偶问题，原因有二：</p><ol><li><strong>更易求解</strong>——把目标函数和约束全部融入拉格朗日函数，通过它寻找最优点；</li><li><strong>自然引入核函数</strong>——从而推广到非线性分类问题。</li></ol><h3 id="支持向量"><a href="#支持向量" class="headerlink" title="支持向量"></a>支持向量</h3><p>支持向量是训练过程中<strong>位于最大间隔边界上的样本点</strong>。它们是离决策边界最近的样本，决定了边界的位置与形状，起到”支持”和”决策”作用。正因为只由这些点定边界，SVM 对非支持向量上的噪声不敏感。</p><h3 id="松弛变量与惩罚因子-C"><a href="#松弛变量与惩罚因子-C" class="headerlink" title="松弛变量与惩罚因子 C"></a>松弛变量与惩罚因子 C</h3><p>处理过拟合&#x2F;异常点的手段有：引入松弛变量、加入正则化项、合理使用核函数。SVM 是<strong>自带 L2 正则项</strong>的分类器，防过拟合的关键在于调整软间隔松弛变量的惩罚因子 C：<strong>C 越大越不能容忍错分，C 趋于无穷大时退化为硬间隔分类器</strong>。</p><h3 id="核函数"><a href="#核函数" class="headerlink" title="核函数"></a>核函数</h3><p>SVM 可根据数据特点选择不同核函数（线性核、多项式核、高斯核等）。高维下若核函数过于复杂仍会带来问题——核矩阵（所有数据点对的核函数值）计算非常昂贵。对策包括特征选择&#x2F;降维、选择合适核函数避免过度复杂化、增加训练样本减少过拟合风险。</p><h3 id="为什么用-Hinge-Loss"><a href="#为什么用-Hinge-Loss" class="headerlink" title="为什么用 Hinge Loss"></a>为什么用 Hinge Loss</h3><ul><li><strong>间隔最大化</strong>：当 <code>y_i f(x_i) ≥ 1</code>（正确分类且离边界足够远）时损失为 0，鼓励模型不仅分对还要尽量远离边界，从而最大化间隔；</li><li><strong>惩罚错分</strong>：当 <code>y_i f(x_i) &lt; 1</code> 时对样本施加惩罚；</li><li><strong>凸优化</strong>：Hinge Loss 是凸函数，使 SVM 优化问题成为凸优化问题，有唯一全局最优解，训练稳定且可收敛。</li></ul><h3 id="缺失值与样本不均衡"><a href="#缺失值与样本不均衡" class="headerlink" title="缺失值与样本不均衡"></a>缺失值与样本不均衡</h3><ul><li><strong>缺失值敏感</strong>：分类效果与支持向量点有关。若缺失值不是支持向量影响不大；若恰好是支持向量，则会极大影响模型效果。</li><li><strong>样本不均衡</strong>：会有影响——样本少的类别分布不够广，分类超平面会靠近样本少的类别。解决：对多数类与少数类采用不同惩罚因子；或进行采样预处理（上采样增加少数类、下采样减少多数类）。</li></ul><h3 id="LR-与-SVM-的联系与区别"><a href="#LR-与-SVM-的联系与区别" class="headerlink" title="LR 与 SVM 的联系与区别"></a>LR 与 SVM 的联系与区别</h3><p><strong>联系</strong>：都是监督学习的分类算法；二分类下逻辑回归与线性核 SVM 都是线性分类器，学习线性决策边界；都提供对分类结果的解释（特征权重或支持向量重要性）；都是判别式模型。</p><table><thead><tr><th>维度</th><th>逻辑回归</th><th>SVM</th></tr></thead><tbody><tr><td>决策边界</td><td>Sigmoid 把线性输出转成概率；可借助特征映射&#x2F;核技巧得到非线性边界</td><td>最大化间隔选择边界，通常线性，可通过核函数处理非线性</td></tr><tr><td>目标函数</td><td>对数似然损失，最大化似然拟合模型</td><td>最小化结构风险（经验误差 + 正则化项）</td></tr><tr><td>噪声与异常值</td><td>似然用到所有样本，较敏感</td><td>由支持向量定义边界，对噪声不敏感</td></tr><tr><td>多分类</td><td>可直接用 One-vs-All</td><td>原始为二分类，需 One-vs-All &#x2F; One-vs-One 扩展</td></tr><tr><td>关注样本</td><td>考虑所有点</td><td>只考虑分界面附近的少数点</td></tr></tbody></table><p>二者在损失函数和样本利用方式上的差异，决定了各自适用的场景。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>机器学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>机器学习</tag>
+      
+      <tag>KNN</tag>
+      
+      <tag>SVM</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯</title>
+    <link href="/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/"/>
+    <url>/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/</url>
+    
+    <content type="html"><![CDATA[<p>分类问题的输出是离散值（如垃圾邮件&#x2F;正常邮件），回归问题的输出是连续值（如房价），二者都是通过对数据集的学习来预测未知结果。本文围绕几个最经典的模型，整理笔记中对它们的常见追问。</p><h2 id="一、线性回归基础"><a href="#一、线性回归基础" class="headerlink" title="一、线性回归基础"></a>一、线性回归基础</h2><p>线性回归用一条拟合曲线刻画输入与输出的关系，其参数可通过梯度下降逐步迭代求得：先初始化权重与偏置，按 <code>y_pred = X·w + b</code> 计算预测，再用 <code>(1/m)·Xᵀ(y_pred−y)</code> 求梯度并更新。梯度下降法是一阶最优化算法，向当前点梯度的反方向按规定步长迭代搜索，如同下山找准方向、每次迈一小步直到山底。</p><p>直接用”线性回归 + 阈值”也能做分类（例如按肿瘤大小分良恶性），但很难得到鲁棒性好的分类器。对线性回归的输出套上一层 Sigmoid，把它映射到固定区间，就得到了逻辑回归。</p><h2 id="二、逻辑回归"><a href="#二、逻辑回归" class="headerlink" title="二、逻辑回归"></a>二、逻辑回归</h2><h3 id="Sigmoid-与概率解释"><a href="#Sigmoid-与概率解释" class="headerlink" title="Sigmoid 与概率解释"></a>Sigmoid 与概率解释</h3><p>Sigmoid 的数学表达式为：</p><p><code>Sigmoid(x) = 1 / (1 + e^(−x))</code></p><p>它把连续实值映射到 (0,1) 区间，因而可被解释为”事件发生的概率”。之所以选择它而非 <code>abs(x)</code>、<code>x²</code>，是因为后者不单调；指数函数 <code>e^x</code> 单调递增、定义域为 R 且值域大于零，是很合适的映射函数。</p><h3 id="为什么用交叉熵而不用-MSE"><a href="#为什么用交叉熵而不用-MSE" class="headerlink" title="为什么用交叉熵而不用 MSE"></a>为什么用交叉熵而不用 MSE</h3><p>这是逻辑回归最经典的追问，笔记中给出了多条理由：</p><ol><li><strong>概率建模更贴切</strong>：逻辑回归输出的是类别概率，交叉熵（对数损失）能更好地衡量概率预测的准确性，而平方损失偏向对预测值与真实值的距离建模，不适合概率预测问题。</li><li><strong>凸性更好</strong>：Sigmoid 变换后，MSE 得到的损失函数曲线凹凸不平，是<strong>非凸</strong>的；交叉熵是凸函数，凸优化中局部最优即全局最优，更易求解。换用对数损失既衡量参数好坏，又保证凸性。</li><li><strong>对离群点不敏感</strong>：MSE 对离群点敏感，逻辑回归中使用平方损失容易受异常值影响。</li><li><strong>梯度特性好</strong>：交叉熵的梯度与 Sigmoid 无关——误差大时更新快、误差小时更新慢；且 MLE 推导 LR 时，最大似然等价于最小化交叉熵。</li></ol><p>二元交叉熵损失为：</p><p><code>J(θ) = −(1/m)∑[y⁽ⁱ⁾log h_θ(x⁽ⁱ⁾) + (1−y⁽ⁱ⁾)log(1−h_θ(x⁽ⁱ⁾))]</code></p><p>当 <code>y=1</code> 而预测接近 0，或 <code>y=0</code> 而预测接近 1 时，<code>−log(h_θ(x))</code> 或 <code>−log(1−h_θ(x))</code> 会很大，从而施加更大惩罚。</p><h3 id="归一化与特征离散化"><a href="#归一化与特征离散化" class="headerlink" title="归一化与特征离散化"></a>归一化与特征离散化</h3><ul><li><strong>归一化</strong>：逻辑回归本身不受量纲影响，但其参数用梯度下降求解时受量纲影响很大。若不归一化，不同量纲会导致参数迭代缓慢，影响算法效率。</li><li><strong>特征离散化</strong>：① 逻辑回归是线性模型，离散化可引入非线性关系，增强建模能力；② 连续特征取值范围广，离散化能减少特征空间维度、降低复杂度，减少过拟合；③ 可把异常值归到特定区间，降低其影响。</li></ul><h3 id="多分类与相关特征"><a href="#多分类与相关特征" class="headerlink" title="多分类与相关特征"></a>多分类与相关特征</h3><ul><li><strong>多分类</strong>：把 Sigmoid 换成 Softmax；或把多分类拆成多个二分类，用 OvR（One-vs-Rest）——每次将一类作为正类、其余为负类，训练 N 个二分类器，预测时取最可能的结果。</li><li><strong>高度相关特征</strong>：训练时建议去掉。一方面可解释性更好，另一方面维度降低能大幅提高训练速度。</li><li><strong>非线性能力</strong>：可以引入多项式特征（平方、交叉乘积等），或用核技巧把特征映射到高维，使原始空间呈现非线性决策边界。</li></ul><h3 id="正则化"><a href="#正则化" class="headerlink" title="正则化"></a>正则化</h3><p>过拟合时可在损失后加 L2 正则项 <code>λ/(2m)∑θ_j²</code>。λ 越大，为使 J(θ) 变小参数绝对值就得越小，函数越光滑简单，越不易过拟合。</p><h2 id="三、决策树"><a href="#三、决策树" class="headerlink" title="三、决策树"></a>三、决策树</h2><p>决策树模拟人类决策过程：每个内部结点表示一个属性测试，每个分支表示一个测试输出，每个叶结点代表一种类别，可视为 if-then 规则的集合。从根结点开始测试特征、按取值选择分支，直到叶结点输出结果，整体是自根至叶的递归过程，核心是<strong>最优划分属性的选择</strong>。</p><h3 id="三种分裂方式"><a href="#三种分裂方式" class="headerlink" title="三种分裂方式"></a>三种分裂方式</h3><table><thead><tr><th>算法</th><th>划分标准</th><th>特点与不足</th></tr></thead><tbody><tr><td>ID3</td><td>信息增益</td><td>偏向选择取值多的属性；不能处理连续特征（需离散化）；无法处理缺失值；无剪枝，易过拟合</td></tr><tr><td>C4.5</td><td>信息增益比</td><td>解决 ID3 偏向多取值属性的问题；可直接处理连续特征找最优划分点；可处理缺失值；提供后剪枝</td></tr><tr><td>CART</td><td>基尼系数</td><td>既可用于分类也可用于回归；是二叉树</td></tr></tbody></table><h3 id="剪枝"><a href="#剪枝" class="headerlink" title="剪枝"></a>剪枝</h3><ul><li><strong>预剪枝</strong>：设定最大深度、叶子节点数量限制、信息增益最小阈值等，超过或不足即停止划分。由于是贪心策略，速度快，但不保证全局最优。</li><li><strong>后剪枝</strong>：先建完整树再剪，方法包括成本复杂性剪枝（用参数 α 权衡树的深度与拟合程度）、误差降低剪枝、最小误差剪枝、悲观剪枝（基于统计测试判断剪枝是否显著降低误差）。速度较慢。</li></ul><h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：易于理解和解释，可处理离散与连续特征，能处理多输出问题，对异常值和缺失值有一定鲁棒性。<br><strong>缺点</strong>：容易过拟合（生成过于复杂的树）；不稳定，训练数据稍有变化就可能得到完全不同的树；构建需遍历特征空间，大规模数据计算复杂度高；贪心构建可能陷入局部最优。</p><h2 id="四、朴素贝叶斯"><a href="#四、朴素贝叶斯" class="headerlink" title="四、朴素贝叶斯"></a>四、朴素贝叶斯</h2><p>KNN、逻辑回归、决策树都是<strong>判别方法</strong>——直接学习输出 Y 与特征 X 的关系（决策函数 <code>Y=f(X)</code> 或条件分布 <code>P(Y|X)</code>）；朴素贝叶斯则是<strong>生成方法</strong>，先找出联合分布 <code>P(X,Y)</code>，再通过 <code>P(Y|X)=P(X,Y)/P(X)</code> 计算判定结果。它常用于文本分类的 baseline。</p><h3 id="贝叶斯公式与条件独立假设"><a href="#贝叶斯公式与条件独立假设" class="headerlink" title="贝叶斯公式与条件独立假设"></a>贝叶斯公式与条件独立假设</h3><ul><li>先验概率 <code>P(A)</code>：事件发生前的预判概率；后验概率 <code>P(A|B)</code>：事件发生后求得的反向条件概率；<code>P(B|A)</code> 是似然概率，通常由历史数据统计得到。</li><li>贝叶斯公式：<code>P(y_i|X) = P(X|y_i)·P(y_i) / P(X)</code>。分母 P(X) 对任何待分类项都是常数，求最大后验时只需比较分子。</li><li>“<strong>朴素</strong>“指假定所有输入事件之间相互独立（独立事件概率计算更简单）。于是：</li></ul><p><code>P(X|y_i)·P(y_i) = P(y_i)·∏_&#123;j=1&#125;^&#123;n&#125; P(a_j|y_i)</code></p><p>分类时计算各类后验概率，取最大者作为所属类别。</p><h3 id="三种形态"><a href="#三种形态" class="headerlink" title="三种形态"></a>三种形态</h3><p>以文本分类为例，特征 <code>a_j</code> 是单词，类别标签是 y：</p><ul><li><strong>多项式朴素贝叶斯</strong>：直接以单词频次参与统计。先验 <code>P(c) = 类 c 下单词总数 / 整个训练样本单词总数</code>；类条件概率 <code>P(t_k|c) = (类 c 下词 t_k 出现次数之和 + 1) / (类 c 下单词总数 + |V|)</code>，V 为单词表。</li><li><strong>伯努利朴素贝叶斯</strong>：以是否出现（0&#x2F;1）参与统计，先对特征值二值化，假设各特征服从 n 重伯努利分布。</li><li><strong>高斯朴素贝叶斯</strong>：处理连续特征时，假设在类别 y_i 下特征 x 服从高斯分布，用概率密度函数估计似然：</li></ul><p><code>P(x_i|y_k) = 1/√(2πσ²_(yk,i)) · exp(−(x_i−μ_(yk,i))² / (2σ²_(yk,i)))</code></p><p>相比人工把身高划成区间的离散化方式，高斯模型避免了划分粗糙、同区间样本难区分的问题。</p><h3 id="拉普拉斯平滑"><a href="#拉普拉斯平滑" class="headerlink" title="拉普拉斯平滑"></a>拉普拉斯平滑</h3><p>零概率问题指某特征在训练集中未出现过，导致整个实例概率算成 0——不能因为没观察到就武断认为概率为 0。拉普拉斯平滑用”加 1”估计未出现现象的概率：</p><p><code>P(x_i|y) = (N_yi + α) / (N_y + nα)</code></p><p>其中 N_yi 是类 y 下特征 x_i 的特征值之和，N_y 是类 y 全部特征值之和，α 为平滑值（∈[0,1]），n 为特征总数。训练样本很大时加 1 的影响可忽略，却能有效避免零概率。</p><h3 id="优缺点-1"><a href="#优缺点-1" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：算法简单、易实现；对高维特征空间数据表现较好；对缺失数据不敏感——基于独立性假设，异常值对某些特征统计的影响会被其他相对稳定特征抵消。<br><strong>缺点</strong>：特征独立的假设现实里很难满足，特征相关性大时效果不好；连续变量需离散化，可能损失信息；模型过于简单；某特征未在训练集中出现会导致概率估计为 0（可用拉普拉斯平滑缓解，但仍需注意）。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>机器学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>机器学习</tag>
+      
+      <tag>逻辑回归</tag>
+      
+      <tag>决策树</tag>
+      
+      <tag>朴素贝叶斯</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>机器学习基础：信息论、模型评估与过拟合</title>
+    <link href="/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/"/>
+    <url>/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/</url>
+    
+    <content type="html"><![CDATA[<p>信息论为机器学习提供了度量”不确定性”的语言，而模型评估与过拟合则决定了我们能否把这种不确定性转化为可靠的预测能力。本文按这几条主线，把笔记中的基础概念串起来。</p><h2 id="一、信息论：从熵到互信息"><a href="#一、信息论：从熵到互信息" class="headerlink" title="一、信息论：从熵到互信息"></a>一、信息论：从熵到互信息</h2><h3 id="熵与自信息"><a href="#熵与自信息" class="headerlink" title="熵与自信息"></a>熵与自信息</h3><p>熵（Entropy）最初由克劳休斯于 1854 年提出，用于度量体系的混乱程度。热力学第二定律的熵增原理指出：在孤立系统中，体系总是自发向混乱度增大的方向变化。<strong>熵越大，表征随机变量的不确定度越大，其含有的信息量越多。</strong></p><p>生活中极少发生的事情最容易引起关注，而经常发生的事情不会引起注意——吃瓜群众从不会关心”明天太阳会不会东边升起”。也就是说，<strong>信息量的多少与事件发生概率的大小成反比</strong>。对于已发生的事件 i，其提供的信息量为：</p><p><code>I(p_i) = -log(p_i)</code></p><p>这个式子的前提是：概率越大信息量越小；信息量应该大于等于零。通常采用底数为 2（物理上常用 e，数学计算常用 10，计算机相关常用 2），负号保证信息量不为负。</p><h3 id="信息熵（香农熵）"><a href="#信息熵（香农熵）" class="headerlink" title="信息熵（香农熵）"></a>信息熵（香农熵）</h3><p>在机器学习领域，我们提到的熵默认都是信息熵。<code>H(x)</code> 表示消除这个事件不确定性所需要的统计信息量，即信息熵。其公式是各情况信息量的数学期望：</p><p><code>H(X) = -∑_i P(x_i) log P(x_i)</code></p><p>它有如下性质：</p><ul><li>若事件 x 的所有 n 个状态发生概率都一致（均为 1&#x2F;n），则信息熵有极大值；</li><li>对于两个相互独立的事件，它们的信息熵是可加的；</li><li>加入发生概率为 0 的结果并不会有影响；</li><li>不确定性的度量应该是连续的；</li><li>具有更多可能结果的均匀分布有更大的不确定性（”均匀分布熵最大”是相对同一事件而言，不同事件结果数量越多熵也越大）。</li></ul><p>这就意味着，<strong>在决策树算法的计算中，用熵来计算是有短板的</strong>（偏向取值较多的属性），后文 C4.5 采用信息增益比正是对此的改进。</p><h3 id="联合熵与条件熵"><a href="#联合熵与条件熵" class="headerlink" title="联合熵与条件熵"></a>联合熵与条件熵</h3><p>上面考虑的是单个事件，若两个事件同时发生（例如同时抛两枚硬币），就要用联合熵。两个离散随机变量 X、Y 的联合概率分布为 p(X,Y)，则：</p><p><code>H(X, Y) = -∑_x ∑_y p(x, y) log p(x, y)</code></p><p>同时抛两枚硬币有正正、正反、反正、反反四种结果，联合概率均为 1&#x2F;4，每项自信息量为 -log(1&#x2F;4)，代入后 <code>H(X,Y) = 2</code>。</p><p>信息熵代表随机变量的复杂度，条件熵代表在某个条件下随机变量的复杂度，即已知 X 时 Y 的不确定性，定义为条件分布的熵对 X 的数学期望：</p><p><code>H(Y|X) = -∑_(x,y) p(x, y) log p(y|x)</code></p><p>条件熵与联合熵的公式只在 log 项上不同，关系为 <code>H(Y|X) = H(X, Y) - H(X)</code>。展开如下：</p><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">H</span><span class="hljs-params">(Y|X)</span></span> = -∑ <span class="hljs-selector-tag">p</span>(<span class="hljs-attribute">x</span>,y) log[<span class="hljs-built_in">p</span>(x,y)/<span class="hljs-built_in">p</span>(x)]<br>       = -∑ <span class="hljs-selector-tag">p</span>(<span class="hljs-attribute">x</span>,y) log <span class="hljs-built_in">p</span>(x,y) + ∑ <span class="hljs-built_in">p</span>(x,y) log <span class="hljs-built_in">p</span>(x)<br>       = <span class="hljs-built_in">H</span>(X,Y) - <span class="hljs-built_in">H</span>(X)<br></code></pre></td></tr></table></figure><h3 id="信息增益与信息增益比"><a href="#信息增益与信息增益比" class="headerlink" title="信息增益与信息增益比"></a>信息增益与信息增益比</h3><ul><li><strong>信息增益 &#x3D; 信息熵 − 条件熵</strong>，代表在某一条件下信息复杂度（不确定性）减少的程度。</li><li><strong>信息增益比 &#x3D; (信息熵 − 条件熵) &#x2F; 结果数</strong>，比如骰子有 6 个面，摇骰子的结果数就是 6。</li></ul><h3 id="交叉熵、KL-散度与互信息"><a href="#交叉熵、KL-散度与互信息" class="headerlink" title="交叉熵、KL 散度与互信息"></a>交叉熵、KL 散度与互信息</h3><p><strong>交叉熵</strong>用来比较两个概率分布 p 和 q，衡量在真实分布下使用非真实分布制定的策略能够消除系统不确定性的大小：</p><p><code>H(p, q) = ∑_x p(x) log(1/q(x)) = -∑_x p(x) log q(x)</code></p><p>其中 p(x) 是真实分布概率，q(x) 是非真实（假设）分布概率。与信息熵相比，唯一不同是 log 里的概率由 p(x) 换成了 q(x)：交叉熵计算的不是 <code>log(p)</code> 在 p 下的期望，而是 <code>log(q)</code> 在 p 下的期望。若假设分布与真实分布一致，则<strong>交叉熵 &#x3D; 信息熵</strong>。它也可推广到连续域：<code>H(p,q) = -∫ p(x) log q(x) dx</code>。</p><p>**相对熵（KL 散度 &#x2F; KL 距离）**衡量用后验分布 q 近似先验分布 p 时造成的信息损失，直白说就是衡量不同策略之间的差异性：</p><p><code>D(p||q) = ∑_&#123;x∈X&#125; p(x) log[p(x)/q(x)] = H(p, q) − H(p)</code></p><p>即<strong>相对熵 &#x3D; 某策略的交叉熵 − 信息熵</strong>。它衡量 q 拟合 p 过程中的信息损耗，损耗越少拟合越好。需要注意：尽管直觉上它是个距离函数，但<strong>KL 散度不是真正的度量</strong>，因为不满足对称性——<code>D_KL(P||Q) ≠ D_KL(Q||P)</code>；不过恒有 <code>D(p||q) ≥ 0</code>。</p><p><strong>互信息</strong>用来表示两个变量 X 与 Y 之间是否有关系以及关系的强弱：</p><p><code>I(X, Y) = ∑_(x,y) p(x,y) log[p(x,y)/(p(x)p(y))]</code></p><p>计算可得，互信息就是信息熵与条件熵之差：<code>I(X,Y) = H(X) − H(X|Y) = H(X) + H(Y) − H(X,Y)</code>。</p><h2 id="二、三种学习范式"><a href="#二、三种学习范式" class="headerlink" title="二、三种学习范式"></a>二、三种学习范式</h2><ul><li><strong>监督学习</strong>（Supervised Learning）：训练集有标记信息，学习方式有分类和回归。从给定训练集中学出一个函数，新数据到来时据此预测结果，训练集中的目标由人标注。</li><li><strong>无监督学习</strong>（Unsupervised Learning）：训练集没有标记信息，学习方式有聚类和降维，常见算法有生成对抗网络（GAN）、聚类。</li><li><strong>强化学习</strong>（Reinforcement Learning）：有延迟和稀疏的反馈标签。通过观察来学习做出何种动作，每个动作都会对环境有所影响，学习对象根据观察到的环境反馈做出判断。</li></ul><p><strong>泛化能力</strong>指学得模型适用于新样本的能力，一般训练样本越大，越有可能获得强泛化能力的模型。按输出值不同，分类问题输出离散值（如垃圾邮件&#x2F;正常邮件），回归问题输出连续值（如房价）；分类又可细分为二分类、多类分类和多标签分类。</p><h2 id="三、模型评估：从经验误差到性能指标"><a href="#三、模型评估：从经验误差到性能指标" class="headerlink" title="三、模型评估：从经验误差到性能指标"></a>三、模型评估：从经验误差到性能指标</h2><h3 id="训练集、测试集与经验误差"><a href="#训练集、测试集与经验误差" class="headerlink" title="训练集、测试集与经验误差"></a>训练集、测试集与经验误差</h3><p><strong>训练集</strong>通过数据让模型确定拟合曲线的参数，<strong>测试集</strong>用于测试已训练好模型的精确度。模型在训练集上的误差称为<strong>经验误差</strong>（Empirical Error），但经验误差并不是越小越好——我们更希望在新数据上也有好的预估结果。</p><h3 id="常用评估指标"><a href="#常用评估指标" class="headerlink" title="常用评估指标"></a>常用评估指标</h3><table><thead><tr><th>指标</th><th>公式与含义</th></tr></thead><tbody><tr><td>错误率</td><td>分类错误样本数 &#x2F; 样本总数</td></tr><tr><td>准确率 Accuracy</td><td><code>(TN+TP)/(TN+FN+TP+FP)</code>，正确&#x2F;总数</td></tr><tr><td>查准率 Precision</td><td><code>TP/(TP+FP)</code>，预测为正中真正正确的比例</td></tr><tr><td>查全率 Recall</td><td><code>TP/(TP+FN) = TP/P</code>，真正正样本被预测正确的比例</td></tr><tr><td>F-score</td><td><code>F_α = (1+α²)·P·R/(α²·P+R)</code>，α&gt;1 查全率影响更大，α&lt;1 查准率影响更大，α&#x3D;1 即 F1</td></tr><tr><td>P-R 曲线</td><td>纵轴查准率，横轴查全率</td></tr></tbody></table><p>混淆矩阵中，<strong>假阳性率</strong>是负样本中被预测为正的样本比例，<strong>真阳性率</strong>是正样本中被预测为正的样本比例。</p><h3 id="ROC-曲线与-AUC"><a href="#ROC-曲线与-AUC" class="headerlink" title="ROC 曲线与 AUC"></a>ROC 曲线与 AUC</h3><p>很多学习器会为测试样本输出实值或概率预测，再与分类阈值比较：大于阈值为正类，反之为负类。改变阈值相当于在排序中移动”截断点”，因此排序质量本身就体现了学习器在不同任务下的<strong>期望泛化性能</strong>。</p><p>ROC（Receiver Operating Characteristic，受试者工作特征曲线）正是从这一角度评估泛化性能：纵轴是真正例率 <code>TPR = TP/P</code>，横轴是假正例率 <code>FPR = FP/N</code>。绘制时改变不同阈值得到不同的 (FPR, TPR) 点，再连成曲线。我们希望 TP 尽可能大、FP 尽可能小，因此<strong>曲线越靠近左上角越好</strong>。</p><p>**AUC（Area Under ROC Curve）**是 ROC 曲线下的面积，代表样本预测的排序质量。从较高角度看，高 AUC 意味着模型在尽可能多地识别异常用户的同时，对正常用户仍保持较低误判率。AUC 也等于随机抽取一个正样本和一个负样本时，正样本预测值大于负样本的概率；它对正负样本比例不敏感，因此比 PR 曲线更稳健。多分类时可用宏观 AUC（逐类做二分类求 AUC 再汇总）或微观 AUC。</p><h2 id="四、过拟合、欠拟合与应对"><a href="#四、过拟合、欠拟合与应对" class="headerlink" title="四、过拟合、欠拟合与应对"></a>四、过拟合、欠拟合与应对</h2><h3 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h3><ul><li><strong>过拟合</strong>（overfitting）：模型在训练集上表现很好，但在交叉验证集&#x2F;测试集上表现一般，对未知样本预测能力差、泛化能力弱，通常源于模型复杂度过大。拟合曲线的”抖动”——不规则、不光滑——就是过拟合的表现，模型太努力地学习当前样本，甚至把它们”记”了下来。</li><li><strong>欠拟合</strong>（underfitting）：模型未能充分学习数据规律，例如拟合曲线只能正确分类部分样本，分类精度低。</li></ul><h3 id="防止过拟合的常用方法"><a href="#防止过拟合的常用方法" class="headerlink" title="防止过拟合的常用方法"></a>防止过拟合的常用方法</h3><p>笔记中总结的手段有：<strong>Early Stopping、数据集扩增（Data Augmentation）、正则化、Dropout、交叉验证</strong>。</p><ul><li><strong>数据集扩增</strong>：得到更多符合要求的数据，与已有数据独立同分布或近似独立同分布。常见做法有：从数据源头采集更多数据、复制原有数据并加上随机噪声、重采样、根据当前数据集估计分布参数再用该分布产生更多数据。</li><li><strong>Dropout</strong>：通过修改神经网络本身结构实现，训练时随机失活一部分神经元。</li><li><strong>正则化</strong>：在目标函数后添加正则化项，约束参数搜索空间，保证决策边界不会剧烈抖动。</li><li><strong>Early Stopping &#x2F; 交叉验证</strong>：在训练过程中监控验证集表现并及时停止或用多折划分评估模型。</li></ul><h3 id="L1-与-L2-正则化"><a href="#L1-与-L2-正则化" class="headerlink" title="L1 与 L2 正则化"></a>L1 与 L2 正则化</h3><table><thead><tr><th></th><th>L1 正则化</th><th>L2 正则化</th></tr></thead><tbody><tr><td>核心效果</td><td>让参数变稀疏</td><td>让参数趋近于 0</td></tr><tr><td>几何解释</td><td>解空间是菱形，目标函数更容易与其相交在坐标轴上</td><td>解空间是球型，通常不相交于坐标轴</td></tr><tr><td>先验假设</td><td>假设参数服从 Laplace 分布</td><td>假设参数服从正态分布</td></tr></tbody></table><p>以逻辑回归为例，在对数损失上叠加 L2 正则项后：</p><p><code>J(θ) = (1/m)∑[-y⁽ⁱ⁾log h_θ(x⁽ⁱ⁾) − (1−y⁽ⁱ⁾)log(1−h_θ(x⁽ⁱ⁾))] + (λ/2m)∑θ_j²</code></p><p>其中 λ 是正则化系数，表示惩罚程度。λ 越大，为使 J(θ) 小，参数 θ 的绝对值就得越小，对应越光滑简单的函数，也就越不易过拟合；依然可以用梯度下降对加正则项后的损失函数进行优化。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>搜广推</category>
+      
+      <category>机器学习基础</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>机器学习</tag>
+      
+      <tag>信息论</tag>
+      
+      <tag>模型评估</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>添加CMD到鼠标右键</title>
+    <link href="/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/"/>
+    <url>/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/</url>
+    
+    <content type="html"><![CDATA[<p>使用hexo搭建个人主页头疼的一点在于经常需要使用win+R打开CMD，然后再慢慢cd到文件夹。这里记录一下如何将打开CMD直接添加到鼠标右键。（个人电脑：win 10）</p><p><img src="/PresonalWeb/img/2025-01-19.png"></p><p><a href="https://blog.csdn.net/weixin_40293491/article/details/105803151">win10添加右键此处打开cmd和anaconda prompt等终端_打开cmd.exe prompt，-CSDN博客</a></p><p>首先新建一个txt文件，直接用记事本打开，然后粘贴以下内容</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs bash">Windows Registry Editor Version 5.00<br><br>[HKEY_CLASSES_ROOT\Directory\shell\OpenCmdHere]<br>@=<span class="hljs-string">&quot;在此处打开命令窗口&quot;</span><br><span class="hljs-string">&quot;Icon&quot;</span>=<span class="hljs-string">&quot;cmd.exe&quot;</span><br><br>[HKEY_CLASSES_ROOT\Directory\shell\OpenCmdHere\<span class="hljs-built_in">command</span>]<br>@=<span class="hljs-string">&quot;cmd.exe /s /k pushd &quot;</span>%V<span class="hljs-string">&quot;&quot;</span><br><br>[HKEY_CLASSES_ROOT\Directory\Background\shell\OpenCmdHere]<br>@=<span class="hljs-string">&quot;在此处打开命令窗口&quot;</span><br><span class="hljs-string">&quot;Icon&quot;</span>=<span class="hljs-string">&quot;cmd.exe&quot;</span><br><br>[HKEY_CLASSES_ROOT\Directory\Background\shell\OpenCmdHere\<span class="hljs-built_in">command</span>]<br>@=<span class="hljs-string">&quot;cmd.exe /s /k pushd \&quot;%V\&quot;&quot;</span><br><br>[HKEY_CLASSES_ROOT\Drive\shell\OpenCmdHere]<br>@=<span class="hljs-string">&quot;在此处打开命令窗口&quot;</span><br><span class="hljs-string">&quot;Icon&quot;</span>=<span class="hljs-string">&quot;cmd.exe&quot;</span><br><br>[HKEY_CLASSES_ROOT\Drive\shell\OpenCmdHere\<span class="hljs-built_in">command</span>]<br>@=<span class="hljs-string">&quot;cmd.exe /s /k pushd \&quot;%V\&quot;&quot;</span><br><br>[HKEY_CLASSES_ROOT\LibraryFolder\background\shell\OpenCmdHere]<br>@=<span class="hljs-string">&quot;在此处打开命令窗口&quot;</span><br><span class="hljs-string">&quot;Icon&quot;</span>=<span class="hljs-string">&quot;cmd.exe&quot;</span><br><br>[HKEY_CLASSES_ROOT\LibraryFolder\background\shell\OpenCmdHere\<span class="hljs-built_in">command</span>]<br>@=<span class="hljs-string">&quot;cmd.exe /s /k pushd \&quot;%V\&quot;&quot;</span><br><br></code></pre></td></tr></table></figure><p>之后保存或者另存，注意此时得设置编码格式为ANSI（经过尝试，若不设置，也能成功，但是右键的内容会是乱码）</p><p><img src="/PresonalWeb/img/2025-01-19-2.png"></p><p>之后将文件后缀改成 .reg ，双击即可。</p>]]></content>
+    
+    
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>我的第一篇博客</title>
+    <link href="/PresonalWeb/2025/01/17/Hello-World-0/"/>
+    <url>/PresonalWeb/2025/01/17/Hello-World-0/</url>
+    
+    <content type="html"><![CDATA[<p>这是我的第一篇博客，记录个人网站的搭建过程。</p><p>站点基于 Hexo + Fluid 主题，部署在 GitHub Pages 上。</p><p>参考教程：</p><ul><li><a href="https://blog.csdn.net/clearloe/article/details/139879493">Hexo 博客搭建并部署到 GitHub Pages</a></li><li><a href="https://zhuanlan.zhihu.com/p/60578464">使用 Hexo+GitHub 搭建个人免费博客教程（小白向）</a></li></ul>]]></content>
+    
+    
+    <categories>
+      
+      <category>搭建个人主页</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Hexo</tag>
+      
+      <tag>Fluid</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  
+</search>

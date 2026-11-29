@@ -1,0 +1,680 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="召回阶段要从百万、千万级候选物料中快速筛出一小部分可能符合用户兴趣的物料。它决定了后续粗排、精排能看到什么，因此”召回什么”和”怎么召回”同样重要。本文按笔记整理协同过滤、双塔训练、负样本设计以及图召回几条主线。 一、ItemCF 与 UserCF：为什么 ItemCF 更常用笔记中的结论很明确：ItemCF 更常用。判断依据有两条。 一是算法复杂度。当用户数大于物品数时，基于物品的协同过滤优于基">
+<meta property="og:type" content="article">
+<meta property="og:title" content="召回阶段：协同过滤、双塔、负样本与图召回">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/recall-strategies/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="召回阶段要从百万、千万级候选物料中快速筛出一小部分可能符合用户兴趣的物料。它决定了后续粗排、精排能看到什么，因此”召回什么”和”怎么召回”同样重要。本文按笔记整理协同过滤、双塔训练、负样本设计以及图召回几条主线。 一、ItemCF 与 UserCF：为什么 ItemCF 更常用笔记中的结论很明确：ItemCF 更常用。判断依据有两条。 一是算法复杂度。当用户数大于物品数时，基于物品的协同过滤优于基">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.246Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="召回">
+<meta property="article:tag" content="双塔">
+<meta property="article:tag" content="负采样">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>召回阶段：协同过滤、双塔、负样本与图召回 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="召回阶段：协同过滤、双塔、负样本与图召回"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:30" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">召回阶段：协同过滤、双塔、负样本与图召回</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>召回阶段要从百万、千万级候选物料中快速筛出一小部分可能符合用户兴趣的物料。它决定了后续粗排、精排能看到什么，因此”召回什么”和”怎么召回”同样重要。本文按笔记整理协同过滤、双塔训练、负样本设计以及图召回几条主线。</p>
+<h2 id="一、ItemCF-与-UserCF：为什么-ItemCF-更常用"><a href="#一、ItemCF-与-UserCF：为什么-ItemCF-更常用" class="headerlink" title="一、ItemCF 与 UserCF：为什么 ItemCF 更常用"></a>一、ItemCF 与 UserCF：为什么 ItemCF 更常用</h2><p>笔记中的结论很明确：ItemCF 更常用。判断依据有两条。</p>
+<p>一是算法复杂度。当用户数大于物品数时，基于物品的协同过滤优于基于用户的协同过滤。二是相似度计算的准确度。以电影评分为例，单个用户评分过的电影往往不超过几十部，而单部电影的评分数据常超过一千条；数据稀疏会影响相似度计算的可信度，计算物品相似度时的有效评分数据量级更大，因此更可靠。综合来看，当物品数量远小于用户数量时，无论复杂度还是可信度，ItemCF 都更好。反过来，当用户数与物品数相差不大、人均积累的评分行为较多、兴趣又比较稳定时，UserCF 也能有不错的效果。</p>
+<h2 id="二、ItemCF-的次序关系：把相似度看成有向图"><a href="#二、ItemCF-的次序关系：把相似度看成有向图" class="headerlink" title="二、ItemCF 的次序关系：把相似度看成有向图"></a>二、ItemCF 的次序关系：把相似度看成有向图</h2><p>基础 ItemCF 用”两个物品共同被许多用户喜欢”来度量相似度，但不可能对所有文章两两计算。笔记提出把新闻之间的关系看成一个有向图：A→B 与 B→A 并不相等。买电脑的人往往还会买鼠标、键盘，反过来看了键盘的人未必会去买电脑；新闻同理，读到某地发生自然灾害的人可能想看基础科普或深度分析，也可能追热点更新，但反向关系并不成立。量化做法是：若 A 与 B 在点击序列中连续出现，赋予更高权重，同时统计全局共现频率，加权融合两种指标。既然 A→B 成立，用户看过 A 时召回可以给 B 更高权重；用户看过 B 时，推荐 A 的权重则应适当降低。</p>
+<h2 id="三、Word2Vec-与-Item2Vec：把行为序列当作句子"><a href="#三、Word2Vec-与-Item2Vec：把行为序列当作句子" class="headerlink" title="三、Word2Vec 与 Item2Vec：把行为序列当作句子"></a>三、Word2Vec 与 Item2Vec：把行为序列当作句子</h2><p>Word2Vec 分 CBOW 与 Skip-gram：前者用周围词预测中心词，后者用中心词预测周围词。经验上 Skip-gram 准确率更高、对生僻词效果更好，但训练时间更长，原因是训练样本更多；负样本从词汇表中随机选取，但并非均匀采样。</p>
+<p>Item2Vec 是把这一思路搬到推荐里最直接的做法：把用户在某个 session 内点击过的物料序列当作一个”句子”，每个 item id 当作一个”词”，直接套用 Word2Vec 训练得到每个 item 的 embedding，用于 I2I 召回。正样本沿用滑窗，只把某个物料前后出现的其他物料视为相似；负样本仿照 Word2Vec 在物料库中随机采样。使用时把用户历史行为对应的物品向量做平均，得到用户兴趣向量，再与候选物品向量算余弦相似度取 topN。它的优点是能捕捉语义相似性、训练推理快、可解释性强；缺点是基于局部共现、忽略物品属性、对新物品有冷启动问题。</p>
+<h2 id="四、双塔的三种训练方式"><a href="#四、双塔的三种训练方式" class="headerlink" title="四、双塔的三种训练方式"></a>四、双塔的三种训练方式</h2><p>双塔把用户与物料分别编码成向量，再计算余弦相似度，训练方式分三类。</p>
+<p><strong>pointwise</strong>：样本是二元组 (user, item+) 或 (user, item-)，把召回当作二元分类——正样本鼓励 cos(a, b+) 接近 +1，负样本鼓励 cos(a, b-) 接近 -1，正负比例控制在 1:2 或 1:3。</p>
+<p><strong>pairwise</strong>：样本是三元组 (user, item+, item-)，鼓励 cos(a, b+) 大于 cos(a, b-)。常见损失有 hinge loss（正例匹配程度要远高于负例）和 BPR loss（把正确排序的概率 sigmoid(ui+ − ui-) 最大化）。</p>
+<p><strong>listwise</strong>：样本是 n 元组，鼓励正例相似度尽量大、负例尽量小，典型是 softmax。其中温度系数起”放大器”作用：温度很小时，任何没训练好的负例都会被放大成很大的损失，模型被迫重点关照它，召回精度高但覆盖不足，容易让用户陷入信息茧房；温度大时放大作用弱，能覆盖部分隐藏兴趣、提升多样性，但召回把关变松，有损体验。为简化超大规模多分类的分母，NCE 把它转化为一系列”样本是否来自噪声”的二分类；NEG 进一步忽略修正项，计算更简便但理论保证弱于 NCE。不过召回的目标不是把概率分布学准，而是学到高质量的用户向量与物料向量，所以 NEG 依然被广泛使用。</p>
+<h2 id="五、负样本：简单、困难与-batch-内纠偏"><a href="#五、负样本：简单、困难与-batch-内纠偏" class="headerlink" title="五、负样本：简单、困难与 batch 内纠偏"></a>五、负样本：简单、困难与 batch 内纠偏</h2><p>负样本大致分两类。简单负样本走全局采样，抽样概率与热门程度正相关，笔记给出的经验是正比于点击次数的 0.75 次方；batch 内负样本的抽样概率正比于点击次数的一次方，”太狠了”，因此需要纠偏。困难负样本则来自粗排、精排淘汰的物料，以及曝光未点击的物料。</p>
+<p>batch 内负采样的好处是：某个负例的向量已经作为另一条样本的正例被算过，可以复用、避免重复计算。坏处是召回正样本来自点击数据，而点击的多是热门物料，于是采集到的负样本几乎都是困难负样本，缺少简单负样本。混合负采样的做法是额外建一个”向量缓存”，存放物料塔在训练中得到的最新向量：每个 batch 先做 batch 内负采样得到硬负例，再从缓存里采样之前算好的物料向量作为简单负例。至于纠偏的具体公式，笔记中是以图片形式记录的，这里只记结论，不臆造公式。</p>
+<h2 id="六、Airbnb-与-EGES：业务约束下的采样改进"><a href="#六、Airbnb-与-EGES：业务约束下的采样改进" class="headerlink" title="六、Airbnb 与 EGES：业务约束下的采样改进"></a>六、Airbnb 与 EGES：业务约束下的采样改进</h2><p>Airbnb 的 I2I 正样本除了 session 窗口内的两两组合，还特别保留”最终成功预订”这一强业务信号。它的难点在于业务特色：一个点击序列中的房屋基本同城，而随机负采样的多是异地房屋；若只用随机负采样，模型可能只学”是否同城”这种粗粒度差异，把房屋向量按城市聚类，忽视同城内部的差异。为此 Airbnb 为每个房屋在同城其他房屋中采样一部分困难负样本，迫使模型关注城市之外的细节。U2I 则面临样本稀疏：解法是按属性和人工规则把用户与房屋分类，把”单个用户—单个房屋”的稀疏记录聚合成”某类用户—某类房屋”的丰富记录。</p>
+<p>EGES 针对 Word2Vec 的两个局限：一是正样本只覆盖同 session 共现，无法跨 session（A 与 B 同 session、B 与 C 同 session，A 与 C 可能相似却被忽略）；二是只用了 ID 特征。EGES 先根据用户行为建物料关系图，在图上按边权随机游走生成新序列（边权是先点击 i 再点击 j 的次数），再在新序列上套滑窗 Word2Vec；同时生成 1+n 个 embedding 矩阵，训练时把 n+1 个 embedding 做 pooling 或加权平均，预测时若拿不到新 item 的 ID embedding，就只用其他 n 个特征 embedding。</p>
+<h2 id="七、GraphSAGE-与超大规模图训练"><a href="#七、GraphSAGE-与超大规模图训练" class="headerlink" title="七、GraphSAGE 与超大规模图训练"></a>七、GraphSAGE 与超大规模图训练</h2><p>GCN 过去是直推式（Transductive）的：预测与训练只能用同一张图，没在训练图里出现过的节点无法得到表示。GraphSAGE 改为归纳式（Inductive）——不直接学每个节点的向量，而是学一个转换函数，输入节点特征与连接关系就能返回向量，因此能泛化到新节点。</p>
+<p>在超大规模图上训练 GCN 召回模型，笔记给了三招：Mini-Batch 训练，GPU 每轮只加载当前 batch 所需的子图；邻居采样，不用全部邻居而抽样子集，PinSage 用随机游走按访问次数取前 T 个邻居。推理则与训练不同：训练时因邻居采样引入随机性，预测时必须聚合节点的全部邻居；不同 batch 生成的子图常包含相同的邻居节点，卷积结果被反复计算浪费算力；图上有上亿节点，单机来不及，必须分布式并发计算。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>召回的核心矛盾是”候选空间极大”与”用户兴趣信号稀疏”。ItemCF 靠共现、Word2Vec 靠序列共现、双塔靠向量化、图方法靠高阶连接，而负样本设计决定了模型到底在学什么——这也是 Airbnb、EGES、混合负采样真正下功夫的地方。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="category-chain-item">推荐系统</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/%E5%8F%AC%E5%9B%9E/" class="print-no-link">#召回</a>
+      
+        <a href="/PresonalWeb/tags/%E5%8F%8C%E5%A1%94/" class="print-no-link">#双塔</a>
+      
+        <a href="/PresonalWeb/tags/%E8%B4%9F%E9%87%87%E6%A0%B7/" class="print-no-link">#负采样</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>召回阶段：协同过滤、双塔、负样本与图召回</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/recall-strategies/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/coarse-fine-ranking/" title="粗排与精排：从双塔到 CTR 经典模型">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">粗排与精排：从双塔到 CTR 经典模型</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/" title="优化、正则化与损失函数：训练技巧八股总结">
+                        <span class="hidden-mobile">优化、正则化与损失函数：训练技巧八股总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

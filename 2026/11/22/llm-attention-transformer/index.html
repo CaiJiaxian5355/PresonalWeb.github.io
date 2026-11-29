@@ -1,0 +1,757 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="注意力机制是 Transformer 的核心。本文先梳理注意力与 Transformer 的关键设计，再逐段拆解两份手写源码 attention.py 与 transformer.py 的实现要点，并对比二者写法差异。 为什么要除以 √d_k缩放点积注意力中，QK 点积要除以 √d_k，原因有三：  缓解点积量级过大：d_k 较大时点积结果也大，容易产生数值稳定性问题（如溢出），影响精度。 保持训">
+<meta property="og:type" content="article">
+<meta property="og:title" content="注意力机制与 Transformer 手写要点">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-attention-transformer/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="注意力机制是 Transformer 的核心。本文先梳理注意力与 Transformer 的关键设计，再逐段拆解两份手写源码 attention.py 与 transformer.py 的实现要点，并对比二者写法差异。 为什么要除以 √d_k缩放点积注意力中，QK 点积要除以 √d_k，原因有三：  缓解点积量级过大：d_k 较大时点积结果也大，容易产生数值稳定性问题（如溢出），影响精度。 保持训">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.441Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="Transformer">
+<meta property="article:tag" content="注意力">
+<meta property="article:tag" content="手写代码">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>注意力机制与 Transformer 手写要点 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="注意力机制与 Transformer 手写要点"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:30" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">注意力机制与 Transformer 手写要点</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>注意力机制是 Transformer 的核心。本文先梳理注意力与 Transformer 的关键设计，再逐段拆解两份手写源码 <code>attention.py</code> 与 <code>transformer.py</code> 的实现要点，并对比二者写法差异。</p>
+<h2 id="为什么要除以-√d-k"><a href="#为什么要除以-√d-k" class="headerlink" title="为什么要除以 √d_k"></a>为什么要除以 √d_k</h2><p>缩放点积注意力中，QK 点积要除以 √d_k，原因有三：</p>
+<ol>
+<li><strong>缓解点积量级过大</strong>：d_k 较大时点积结果也大，容易产生数值稳定性问题（如溢出），影响精度。</li>
+<li><strong>保持训练稳定</strong>：点积过大经 softmax 后输出趋于极端（某些位置≈1、其余≈0），这些位置的梯度接近 0，会造成梯度消失。</li>
+<li><strong>数学上的合理性</strong>：假设 Q、K 元素为均值 0、方差 1 的独立同分布随机变量，维度为 d_k，则内积期望为 0、方差为 d_k；除以 √d_k 把方差重新拉回 1，数值与梯度传播更稳定。</li>
+</ol>
+<h2 id="QKV、多头与位置编码"><a href="#QKV、多头与位置编码" class="headerlink" title="QKV、多头与位置编码"></a>QKV、多头与位置编码</h2><p>注意力层采用加权平均思想把前文信息叠加到当前状态。它把输入 {x₁,…,x_t} 编码为 {(q₁,k₁,v₁),…,(q_t,k_t,v_t)}：<code>q_i = W^q x_i, k_i = W^k x_i, v_i = W^v x_i</code>，其中 query 与 key 用于计算自注意力权重 α（衡量相关程度），value 是对输入的编码，最终 <code>Attention(x_t) = Σ_i α_&#123;t,i&#125; v_i</code>，其中 <code>α_&#123;t,i&#125; = softmax(sim(q_t,k_i)) = exp(sim(q_t,k_i)) / Σ_j exp(sim(q_t,k_j))</code>。以三个元素的输入 {x₁,x₂,x₃} 为例，每个位置都用自己的 q 去和所有位置的 k 算相关性，再对 v 加权求和，因此每个位置的表示都能”看到”整个序列。</p>
+<p>多头注意力把 Q&#x2F;K&#x2F;V 切成多个头分别计算再拼接：每个头在不同的表示子空间里关注不同方面的信息，最后合并。相对单头，<strong>多头参数量与计算量都更大</strong>，因为多出了最后的线性变换部分——这是面试中常问的结论。</p>
+<p>位置编码方面，正弦余弦编码有若干缺点：它是预定义的、非训练所得，<strong>缺乏适应性</strong>，可能不如可学习位置编码灵活；虽然能较好捕获相对位置关系，但<strong>绝对位置信息不足</strong>，某些任务中绝对位置同样重要；其<strong>周期性</strong>在序列很长时可能引入干扰，使不同位置编码过于相似、影响区分能力。改进方向是把位置嵌入作为模型参数<strong>可学习</strong>，或补充绝对位置信息。Transformer 原始结构用正弦余弦编码，很多后续模型（如可学习位置嵌入）则改用可学习方案。</p>
+<p>注意力模块与全连接前馈模块各自还包含残差连接与层正则化。层正则化对每个隐藏向量按维度做归一化 <code>LN(v_i) = α(v_i−μ)/δ + β</code>（α、β 可学习，μ、δ 为均值与方差）；残差连接把子层输入旁路加到输出上，有效缓解梯度消失。全连接前馈层占据 Transformer 近三分之二的参数，可看作 Key-Value 模式的记忆存储：第一层可视为神经记忆中的 key，第二层为 value。</p>
+<p><strong>Pre-Norm 与 Post-Norm</strong> 的区别在于层归一化的位置：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>公式</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Post-Norm</td>
+<td><code>Output = LayerNorm(x + SubLayer(x))</code></td>
+<td>应对表征坍塌更强，浅层效果好</td>
+<td>深层易梯度消失&#x2F;爆炸</td>
+</tr>
+<tr>
+<td>Pre-Norm</td>
+<td><code>Output = x + LayerNorm(SubLayer(x))</code></td>
+<td>梯度传播更稳定，深层表现好</td>
+<td>早期收敛可能较慢</td>
+</tr>
+</tbody></table>
+<p>Pre-Norm 把归一化放在残差连接之前（子层输入侧），让残差通路始终保持”干净”的梯度传播，因此在深层网络中更稳定，能缓解梯度消失与爆炸；代价是早期训练收敛可能偏慢，因为输入归一化可能影响模型捕捉复杂模式。Post-Norm 是最早被 Transformer 采用的方案，浅层表现好，但深层容易梯度不稳。这也是 LLaMA 等现代大模型普遍采用 Pre-Norm 的原因。</p>
+<h2 id="attention-py：单头与多头自注意力"><a href="#attention-py：单头与多头自注意力" class="headerlink" title="attention.py：单头与多头自注意力"></a>attention.py：单头与多头自注意力</h2><p><code>SelfAttention(dim_in, dim_k, dim_v)</code> 用三个无偏置线性层生成 Q&#x2F;K&#x2F;V，缩放因子 <code>1/sqrt(dim_k)</code> 在初始化时算好。前向的形状变化：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># x: (batch, n, dim_in)</span><br>q = <span class="hljs-variable language_">self</span>.linear_q(x)                        <span class="hljs-comment"># (batch, n, dim_k)</span><br>k = <span class="hljs-variable language_">self</span>.linear_k(x)                        <span class="hljs-comment"># (batch, n, dim_k)</span><br>v = <span class="hljs-variable language_">self</span>.linear_v(x)                        <span class="hljs-comment"># (batch, n, dim_v)</span><br>dist = torch.bmm(q, k.transpose(<span class="hljs-number">1</span>,<span class="hljs-number">2</span>)) * norm_fact   <span class="hljs-comment"># (batch, n, n)</span><br>dist = torch.softmax(dist, dim=-<span class="hljs-number">1</span>)          <span class="hljs-comment"># (batch, n, n)</span><br>att  = torch.bmm(dist, v)                   <span class="hljs-comment"># (batch, n, dim_v)</span><br></code></pre></td></tr></table></figure>
+
+<p><code>MultiHeadSelfAttention(dim_in, dim_k, dim_v, num_heads=8)</code> 要求 dim_k、dim_v 都能被头数整除，缩放因子改为 <code>1/sqrt(dim_k // num_heads)</code>。关键是把输入 reshape 成 <code>(batch, n, nh, dk)</code> 后 <code>transpose(1,2)</code> 得到 <code>(batch, nh, n, dk)</code>，让”头”成为独立维度；算出 <code>(batch, nh, n, n)</code> 的注意力后，再 <code>transpose(1,2).reshape(batch, n, dim_v)</code> 合并各头。<strong>注意这份多头实现最后没有拼接输出线性层</strong>，直接返回合并结果——与八股笔记中带 <code>self.fc</code> 的版本不同。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>SelfAttention 形状</th>
+<th>MultiHeadSelfAttention 形状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入 x</td>
+<td>(batch, n, dim_in)</td>
+<td>(batch, n, dim_in)</td>
+</tr>
+<tr>
+<td>q &#x2F; k &#x2F; v</td>
+<td>(batch, n, dim_k&#x2F;dim_v)</td>
+<td>(batch, nh, n, dk&#x2F;dv)</td>
+</tr>
+<tr>
+<td>注意力分数</td>
+<td>(batch, n, n)</td>
+<td>(batch, nh, n, n)</td>
+</tr>
+<tr>
+<td>输出 att</td>
+<td>(batch, n, dim_v)</td>
+<td>(batch, n, dim_v)</td>
+</tr>
+</tbody></table>
+<p>实现要点还有：单头用 <code>torch.bmm</code> 是因为 q、k、v 都是三维，多头用 <code>matmul</code> 配合 <code>k.transpose(2,3)</code>；softmax 一定要在最后一个维度 <code>dim=-1</code> 上做，才能对每个 query 归一化所有 key；<code>assert dim_in == self.dim_in</code> 用来校验输入维度一致。</p>
+<h2 id="transformer-py：完整-Encoder-Decoder"><a href="#transformer-py：完整-Encoder-Decoder" class="headerlink" title="transformer.py：完整 Encoder-Decoder"></a>transformer.py：完整 Encoder-Decoder</h2><p>该文件实现了位置编码、多头注意力、前馈层、掩码、Encoder&#x2F;Decoder 与整体 Transformer。</p>
+<p><strong>位置编码</strong>同时提供可学习与正弦余弦两种：<code>LearnablePositionalEncoding</code> 用 <code>nn.Parameter(torch.zeros(len, emb_dim))</code> 容纳可训练参数；<code>PositionalEncoding</code> 用 <code>div = freq^(arange(0,emb_dim,2)/emb_dim)</code>，偶数维填 sin、奇数维填 cos，前向时 <code>x + self.pe[:len, :]</code>。文件里还留有几段”我自己写的”变体（部分写法有误，如用 <code>self.pe[::2]</code> 按行索引），阅读时要留意区分。</p>
+<p><strong>掩码</strong>是两个工具函数：</p>
+<ul>
+<li><code>attn_mask(len)</code>：<code>torch.triu(torch.ones(len,len,dtype=torch.bool), 1)</code>，得到上三角为 True 的因果掩码，防止解码时”看见”未来。</li>
+<li><code>padding_mask(pad_q, pad_k)</code>：用 <code>pad_q.bool().unsqueeze(2) * pad_k.bool().unsqueeze(1)</code> 再取反，得到 <code>(B, len_q, len_k)</code> 的填充掩码。</li>
+</ul>
+<p><strong>MultiHeadAttention</strong> 前向支持 mask：<code>attn = matmul(q, k.transpose(-2,-1)) / sqrt(dim_qk)</code>，若传入 mask 则 <code>masked_fill(mask, -1e20)</code>，再 softmax、dropout，最后 <code>matmul(attn, v)</code> 并把 <code>(B, nh, len_q, d_v)</code> 还原成 <code>(B, len_q, dim_v)</code>。</p>
+<p><strong>前馈层</strong>提供两种写法：<code>Feedforward(dim, hidden_dim=2048, dropout=0., activate=nn.ReLU())</code> 用 fc1→激活→dropout→fc2；另有一个 <code>FeedForward_CJX</code> 变体，结构相同只是命名不同（Linear1&#x2F;Linear2&#x2F;Drop&#x2F;act）。注意 ReLU 激活在源码里作为默认参数对象传入。</p>
+<p><strong>EncoderLayer &#x2F; DecoderLayer</strong> 都有 <code>pre_norm</code> 开关：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># EncoderLayer.pre_norm=True</span><br>res1 = norm1(x); x = x + attn(res1, res1, res1, mask)<br>res2 = norm2(x); x = x + ffn(res2)<br><span class="hljs-comment"># pre_norm=False 则是先 attn+残差再 norm1，先 ffn+残差再 norm2</span><br><br><span class="hljs-comment"># DecoderLayer 三个子层：带 mask 的自注意力 attn1、</span><br><span class="hljs-comment"># 与编码器交互的交叉注意力 attn2(q=x, k=v=enc)、ffn</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>整体 Transformer</strong> 的参数与输出形状：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python">model = Transformer(dim=<span class="hljs-number">512</span>, vocabulary=<span class="hljs-number">10000</span>, num_heads=<span class="hljs-number">8</span>,<br>                    num_layers=<span class="hljs-number">6</span>, dropout=<span class="hljs-number">0.1</span>, learnable_pos=<span class="hljs-literal">True</span>, pre_norm=<span class="hljs-literal">True</span>)<br>src, tgt = randint(<span class="hljs-number">0</span>,<span class="hljs-number">10000</span>,(<span class="hljs-number">2</span>,<span class="hljs-number">10</span>)), randint(<span class="hljs-number">0</span>,<span class="hljs-number">10000</span>,(<span class="hljs-number">2</span>,<span class="hljs-number">8</span>))<br>src_mask, tgt_mask, pad_mask = model.get_mask(tgt, src_pad)<br>output = model(src, tgt, src_mask, tgt_mask, pad_mask)<br><span class="hljs-comment"># output.size() == torch.Size([2, 8, 10000])</span><br></code></pre></td></tr></table></figure>
+
+<p>前向顺序是：src 经 embedding→pos_enc→encoder 得到上下文；tgt 经 embedding→pos_enc→decoder（带自注意力掩码与交叉注意力）→linear 映射到词表，输出 <code>(B, len_tgt, vocabulary)</code>。</p>
+<p><code>get_mask(tgt, src_pad)</code> 一次性生成三种掩码：<code>src_mask = padding_mask(src_pad, src_pad)</code>（形状 <code>[B, len_src, len_src]</code>）、<code>tgt_mask = attn_mask(tgt.size(1))</code>（形状 <code>[len_tgt, len_tgt]</code>）、<code>pad_mask = padding_mask(torch.zeros_like(tgt), src_pad)</code>（形状 <code>[B, len_tgt, len_src]</code>）。Encoder 的注意力用 src_mask 屏蔽填充位，Decoder 自注意力用 tgt_mask 防止未来信息泄露，交叉注意力用 pad_mask 屏蔽编码端的填充。注意源码注释提到：tgt 的 padding 通常在计算损失时处理，不一定在 decoder 内部做掩码。</p>
+<h2 id="两份源码的写法差异"><a href="#两份源码的写法差异" class="headerlink" title="两份源码的写法差异"></a>两份源码的写法差异</h2><ul>
+<li><strong>矩阵乘法 API</strong>：<code>attention.py</code> 单头用 <code>torch.bmm</code>（三维批量矩阵乘），多头用 <code>torch.matmul</code>；<code>transformer.py</code> 统一用 <code>torch.matmul</code>。</li>
+<li><strong>缩放因子位置</strong>：<code>attention.py</code> 在 <code>__init__</code> 中预存 <code>_norm_fact</code>；<code>transformer.py</code> 在 forward 里直接除以 <code>self.dim_qk ** 0.5</code>。</li>
+<li><strong>掩码与 dropout</strong>：<code>attention.py</code> 两套注意力都不支持 mask、没有 dropout；<code>transformer.py</code> 的注意力支持 <code>masked_fill</code> 与 dropout。</li>
+<li><strong>输出投影</strong>：<code>attention.py</code> 的 NLP 八股版本多头实现末尾带 <code>self.fc</code> 线性层，而文件内实际版本没有；<code>transformer.py</code> 则通过 reshape 回 <code>dim_v</code> 完成合并，也没有额外输出线性层。</li>
+<li><strong>功能完整度</strong>：<code>attention.py</code> 只实现注意力模块；<code>transformer.py</code> 是含位置编码、前馈层、掩码、Encoder&#x2F;Decoder 与 pre_norm 开关的完整可运行模型，并附带 <code>get_mask</code> 工具。</li>
+</ul>
+<p>手写注意力时的易错点还有：<code>assert</code> 校验不可省（维度不匹配时尽早暴露）；reshape 后用 <code>contiguous()</code> 再 view，避免张量不连续报错；mask 要用 <code>-1e20</code> 这种足够小的负数填充，且维度要能广播到 <code>(B, nh, len_q, len_kv)</code>；多头拆分时 <code>dk = dim_k // num_heads</code>，缩放必须用每头维度而不是总维度。理解这些形状变化，比死记代码更重要——因为无论库实现如何变化，QKV 点积、缩放、softmax 加权求和这条主线始终不变。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/Transformer/" class="category-chain-item">Transformer</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/Transformer/" class="print-no-link">#Transformer</a>
+      
+        <a href="/PresonalWeb/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B/" class="print-no-link">#注意力</a>
+      
+        <a href="/PresonalWeb/tags/%E6%89%8B%E5%86%99%E4%BB%A3%E7%A0%81/" class="print-no-link">#手写代码</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>注意力机制与 Transformer 手写要点</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-attention-transformer/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-architectures/" title="三大架构与主流模型演进">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">三大架构与主流模型演进</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/" title="扩展法则、涌现能力与解码评测">
+                        <span class="hidden-mobile">扩展法则、涌现能力与解码评测</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

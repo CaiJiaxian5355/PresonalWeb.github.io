@@ -1,0 +1,773 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="当模型参数量与训练数据量同步增长，大语言模型不仅性能稳步提升，还”解锁”了一系列新能力。本文梳理大模型的发展阶段、扩展法则、涌现能力，以及解码与评测的核心方法。 三个阶段的发展大模型的发展可大致划分为三个阶段：    阶段 时间 代表模型 特征    萌芽期 2017—2018 Transformer、BERT、GPT-1 预训练语言模型开端   发展期 2019—2022 GPT-2、T5、GP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="扩展法则、涌现能力与解码评测">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="当模型参数量与训练数据量同步增长，大语言模型不仅性能稳步提升，还”解锁”了一系列新能力。本文梳理大模型的发展阶段、扩展法则、涌现能力，以及解码与评测的核心方法。 三个阶段的发展大模型的发展可大致划分为三个阶段：    阶段 时间 代表模型 特征    萌芽期 2017—2018 Transformer、BERT、GPT-1 预训练语言模型开端   发展期 2019—2022 GPT-2、T5、GP">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:25:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.424Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="Scaling Law">
+<meta property="article:tag" content="解码">
+<meta property="article:tag" content="评测">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>扩展法则、涌现能力与解码评测 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="扩展法则、涌现能力与解码评测"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:25" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          18 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">扩展法则、涌现能力与解码评测</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>当模型参数量与训练数据量同步增长，大语言模型不仅性能稳步提升，还”解锁”了一系列新能力。本文梳理大模型的发展阶段、扩展法则、涌现能力，以及解码与评测的核心方法。</p>
+<h2 id="三个阶段的发展"><a href="#三个阶段的发展" class="headerlink" title="三个阶段的发展"></a>三个阶段的发展</h2><p>大模型的发展可大致划分为三个阶段：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>代表模型</th>
+<th>特征</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>萌芽期</td>
+<td>2017—2018</td>
+<td>Transformer、BERT、GPT-1</td>
+<td>预训练语言模型开端</td>
+</tr>
+<tr>
+<td>发展期</td>
+<td>2019—2022</td>
+<td>GPT-2、T5、GPT-3</td>
+<td>参数规模与能力大幅提升</td>
+</tr>
+<tr>
+<td>突破期</td>
+<td>2022 起</td>
+<td>ChatGPT、GPT-4</td>
+<td>技术显著进步，各机构百花齐放</td>
+</tr>
+</tbody></table>
+<h2 id="涌现能力与突变性"><a href="#涌现能力与突变性" class="headerlink" title="涌现能力与突变性"></a>涌现能力与突变性</h2><p>数据规模与参数量的提升，不仅带来学习能力增强，还让模型<strong>无需针对特定下游任务训练</strong>就自然获得新能力，如上下文学习、常识推理、数学运算、代码生成等，这被称为<strong>涌现能力（Emergent Abilities）</strong>。</p>
+<p>涌现能力往往具有<strong>突变性与不可预见性</strong>：类似非线性系统中的”相变”，能力并非平滑积累，而是在模型达到一定规模后突然显现。以 GPT 系列为例：</p>
+<ul>
+<li><strong>上下文学习（ICL）</strong>：GPT-1&#x2F;2 能力非常有限，无法直接利用上下文准确推理；GPT-3 的 130 亿参数版本明显进步，能在提示下完成常见任务；1750 亿参数版本与 GPT-4 则能基于少量示例完成高度复杂任务。</li>
+<li><strong>常识推理</strong>：GPT-1&#x2F;2 常出现错误推断；GPT-3 较大版本多数情况下能生成合理连贯的常识回答；1750 亿参数版本与 GPT-4 在处理复杂常识推理时展现逻辑性、一致性与细节丰富性。</li>
+<li><strong>代码生成</strong>：GPT-1&#x2F;2 只能生成简单片段，难以理解具体需求；130 亿参数的 GPT-3 已能处理常见编程任务、生成结构化代码；1750 亿参数时能处理复杂任务、多语言生成、代码优化与错误修复。</li>
+<li><strong>逻辑推理</strong>：GPT-1&#x2F;2 能力非常有限；130 亿参数的 GPT-3 能处理部分任务但复杂度与精确性有限；直到 1750 亿参数版本才能处理复杂逻辑推理、生成详细连贯的推理过程。</li>
+</ul>
+<p>这些能力不是在特定下游任务上训练出来的，而是随模型复杂度提升自然”解锁”。涌现能力让模型无需专项训练即可完成各类任务，但也带来可解释性、信息安全与隐私、伦理公平，以及对计算资源的巨大需求等挑战，需要技术、法律与社会层面综合应对。</p>
+<h2 id="扩展法则（Scaling-Laws）"><a href="#扩展法则（Scaling-Laws）" class="headerlink" title="扩展法则（Scaling Laws）"></a>扩展法则（Scaling Laws）</h2><p>扩展法则揭示模型能力随规模变化的规律，指导算力分配。</p>
+<p><strong>Kaplan-McCandlish 扩展法则（OpenAI，2020）</strong> 在不同数据规模（2200 万<del>230 亿 Token）与模型规模（768</del>15 亿参数）上实验拟合出：</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">L</span>(D) = (D / D_c)^&#123;α_D&#125;,  α_D ≈ −<span class="hljs-number">0</span>.<span class="hljs-number">095</span>, D_c ≈ <span class="hljs-number">5</span>.<span class="hljs-number">4</span>×<span class="hljs-number">10</span>¹³<br><span class="hljs-attribute">L</span>(N) = (N / N_c)^&#123;α_N&#125;,  α_N ≈ −<span class="hljs-number">0</span>.<span class="hljs-number">076</span>, N_c ≈ <span class="hljs-number">8</span>.<span class="hljs-number">8</span>×<span class="hljs-number">10</span>¹³<br></code></pre></td></tr></table></figure>
+
+<p>L 为交叉熵损失，值越小说明拟合越精确。结论是性能与模型规模、数据规模都高度正相关，而架构影响相对较小。进一步研究给出计算量 C ≈ 6ND，最优分配为 <strong>N_opt ∝ C^0.73，D_opt ∝ C^0.27</strong>——即算力增加时模型规模增长应略快于数据：预算增加 10 倍，模型约扩大 5.37 倍，数据约扩大 1.86 倍。</p>
+<p><strong>Chinchilla 扩展法则（DeepMind，2022）</strong> 在更大范围（7000 万<del>1600 亿参数、50 亿</del>5000 亿 Token）上提出：</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">L</span>(N, D) = E + A / N^α + B / D^β<br><span class="hljs-attribute">E</span>=<span class="hljs-number">1</span>.<span class="hljs-number">69</span>, A=<span class="hljs-number">406</span>.<span class="hljs-number">4</span>, B=<span class="hljs-number">410</span>.<span class="hljs-number">7</span>, α=<span class="hljs-number">0</span>.<span class="hljs-number">34</span>, β=<span class="hljs-number">0</span>.<span class="hljs-number">28</span><br></code></pre></td></tr></table></figure>
+
+<p>其最优分配为 <strong>N_opt ∝ C^0.46，D_opt ∝ C^0.54</strong>——数据与模型几乎同等重要，预算增加 10 倍时二者都扩大约 3.16 倍。Chinchilla 还提出理想数据量约为模型规模的 20 倍（如 7B 模型对应 140B Token）。据此，DeepMind 训练了 700 亿参数、1.4 万亿 Token 的 Chinchilla，性能显著突破。两者的核心差异在于：<strong>Kaplan 偏重”大模型”，Chinchilla 强调数据规模不可被低估</strong>。</p>
+<h2 id="解码方法"><a href="#解码方法" class="headerlink" title="解码方法"></a>解码方法</h2><p>语言模型输出是词表上的概率向量，将其解码为文本的过程显著影响生成质量。</p>
+<p><strong>概率最大化方法：</strong></p>
+<ul>
+<li><strong>贪心搜索（Greedy Search）</strong>：每轮选概率最大的词，w_{i+1} &#x3D; argmax_{w∈D} o_i[w]。只顾眼前利益，易陷入局部最优——书中例子里，首词选概率最高的”是”最终得到概率仅 0.03 的”是草食”，而选次高概率的”脖子”再选”长”能得到 0.1 的”脖子长”。</li>
+<li><strong>波束搜索（Beam Search）</strong>：每轮保留 b 个可能性最高的候选，最后从候选组合中挑联合概率最大的。上例 b&#x3D;2 时能得到”是草食””是反刍””脖子长””脖子优雅”四个候选，选出最优的”脖子长”。</li>
+</ul>
+<p>但概率最大的文本往往平庸重复，缺乏多样性，易产生”废话文学”。为此引入<strong>随机采样方法</strong>：</p>
+<ul>
+<li><strong>Top-K 采样</strong>：只从概率最高的 K 个词中按归一化分布采样，增加新颖度。但固定 K 有缺陷：分布方差大时可能采样出”长颈鹿有四条裤子”这类胡言乱语；方差小时候选不够丰富，又局限于”觅食&#x2F;眺望”而枯燥无味。</li>
+<li><strong>Top-P（Nucleus）采样</strong>：设阈值 p，取累积概率≥p 的候选集再采样，避免选到概率极小的词，又能容纳更多相近概率的词（如”打架、睡觉”等鲜为人知的用途）。</li>
+<li><strong>Temperature 机制</strong>：对 Softmax 自变量做 1&#x2F;T 尺度变换。T&gt;1 时分布更平坦、随机性增强；0&lt;T&lt;1 时概率差距加大、随机性减弱。开放创作可用较大 T，代码生成等保守场景用较小 T。</li>
+</ul>
+<h2 id="评测指标"><a href="#评测指标" class="headerlink" title="评测指标"></a>评测指标</h2><p><strong>内在评测</strong>不依赖具体任务，最常用的是<strong>困惑度（PPL）</strong>：</p>
+<figure class="highlight excel"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs excel">PPL(s_test) = P(w₁<span class="hljs-symbol">:N</span>)^&#123;−<span class="hljs-number">1</span>/<span class="hljs-built_in">N</span>&#125; = <span class="hljs-built_in">exp</span>(−(<span class="hljs-number">1</span>/<span class="hljs-built_in">N</span>) Σ_&#123;i=<span class="hljs-number">1</span>&#125;^&#123;<span class="hljs-built_in">N</span>&#125; <span class="hljs-built_in">log</span> P(w_i | w_&#123;&lt;i&#125;))<br></code></pre></td></tr></table></figure>
+
+<p>模型对测试文本越”肯定”（概率越高），PPL 越小。PPL 的指数项可看作生成分布与真实分布的交叉熵，交叉熵减小意味着熵减、”胡言乱语”的可能性降低。</p>
+<p><strong>外在评测</strong>依赖具体任务，分统计指标与语言模型评测两类。两种经典统计指标：</p>
+<ul>
+<li><strong>BLEU</strong>（BiLingual Evaluation Understudy，机器翻译，精度导向）：在词级别计算生成翻译与参考翻译的重合度，取多层次 n-gram 精度的几何平均。n-gram 精度 Pr(g^n) 的分子是生成与参考重合的 n-gram 个数，分母是生成文本中 n-gram 总数。例：将”大语言模型”译为英文，生成”big language models”、参考”large language models”，n&#x3D;1 时 Pr(g¹)&#x3D;2&#x2F;3，n&#x3D;2 时 Pr(g²)&#x3D;1&#x2F;2；若取 N&#x3D;3，BLEU 就是 uni&#x2F;bi&#x2F;trigram 精度的几何平均。还可对不同 n 加权或加入文本长度惩罚，使其更贴近人类评测。</li>
+<li><strong>ROUGE</strong>（Recall-Oriented Understudy for Gisting Evaluation，摘要生成，召回导向）：常用 ROUGE-N、ROUGE-L、ROUGE-W、ROUGE-S 四种。ROUGE-N 是基于 n-gram 的召回指标；ROUGE-L 基于最长公共子序列（LCS）的召回；ROUGE-W 在 ROUGE-L 基础上对 LCS 加权；ROUGE-S 基于 Skip-bigram。ROUGE-L 采用类似 F 值的形式：ROUGE-L &#x3D; (1+β²)·R_rg·R_gr &#x2F; (R_rg + β²·R_gr)。</li>
+</ul>
+<p>BLEU 精度导向、ROUGE 召回导向，二者分别从”生成的内容有多少命中参考”和”参考的内容有多少被生成”两个角度衡量契合程度，是外在评测中最广泛使用的统计指标。除统计指标外，还有基于语言模型的评测方法，用模型打分替代人工或统计指标。</p>
+<table>
+<thead>
+<tr>
+<th>解码&#x2F;评测方法</th>
+<th>核心思想</th>
+<th>主要特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>贪心搜索</td>
+<td>每轮取概率最大词</td>
+<td>快，但易局部最优</td>
+</tr>
+<tr>
+<td>波束搜索</td>
+<td>每轮保留 b 个最优候选</td>
+<td>更全局，文本可能平庸</td>
+</tr>
+<tr>
+<td>Top-K &#x2F; Top-P</td>
+<td>限定候选集后随机采样</td>
+<td>增加多样性</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>缩放 logits 调节随机性</td>
+<td>T 大更发散，T 小更保守</td>
+</tr>
+<tr>
+<td>PPL</td>
+<td>测试集概率的几何平均倒数</td>
+<td>不依赖任务，越小越好</td>
+</tr>
+<tr>
+<td>BLEU &#x2F; ROUGE</td>
+<td>n-gram 精度 &#x2F; 召回</td>
+<td>依赖参考答案</td>
+</tr>
+</tbody></table>
+<p>这些方法共同构成了大语言模型从”训练完成”到”可用、可控、可评”的关键环节。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/" class="category-chain-item">基础概念</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/Scaling-Law/" class="print-no-link">#Scaling Law</a>
+      
+        <a href="/PresonalWeb/tags/%E8%A7%A3%E7%A0%81/" class="print-no-link">#解码</a>
+      
+        <a href="/PresonalWeb/tags/%E8%AF%84%E6%B5%8B/" class="print-no-link">#评测</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>扩展法则、涌现能力与解码评测</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-scaling-decoding-evaluation/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-attention-transformer/" title="注意力机制与 Transformer 手写要点">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">注意力机制与 Transformer 手写要点</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-language-model-basics/" title="语言模型基础：从 n-grams 到 Transformer">
+                        <span class="hidden-mobile">语言模型基础：从 n-grams 到 Transformer</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

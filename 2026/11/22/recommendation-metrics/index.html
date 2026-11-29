@@ -1,0 +1,693 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="在模型迭代中，”排序能力”与”预测值精准度”是两条不同的信息维度：我们通常更在意排序能力，对应 AUC&#x2F;GAUC;但做点击率校准时又必须关心预估值本身的大小是否准确，对应 PCOC。这篇把笔记里散落的评价指标整理到一处。 一、分类指标与 ROC&#x2F;AUC 准确率：(TP + TN) &#x2F; ALL 精确率：TP &#x2F; (TP + FP) 召回率：TP &#x2F;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/recommendation-metrics/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="在模型迭代中，”排序能力”与”预测值精准度”是两条不同的信息维度：我们通常更在意排序能力，对应 AUC&#x2F;GAUC;但做点击率校准时又必须关心预估值本身的大小是否准确，对应 PCOC。这篇把笔记里散落的评价指标整理到一处。 一、分类指标与 ROC&#x2F;AUC 准确率：(TP + TN) &#x2F; ALL 精确率：TP &#x2F; (TP + FP) 召回率：TP &#x2F;">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:45:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.305Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="评价指标">
+<meta property="article:tag" content="AUC">
+<meta property="article:tag" content="NDCG">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:45" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>在模型迭代中，”排序能力”与”预测值精准度”是两条不同的信息维度：我们通常更在意排序能力，对应 AUC&#x2F;GAUC;但做点击率校准时又必须关心预估值本身的大小是否准确，对应 PCOC。这篇把笔记里散落的评价指标整理到一处。</p>
+<h2 id="一、分类指标与-ROC-AUC"><a href="#一、分类指标与-ROC-AUC" class="headerlink" title="一、分类指标与 ROC&#x2F;AUC"></a>一、分类指标与 ROC&#x2F;AUC</h2><ul>
+<li><strong>准确率</strong>：(TP + TN) &#x2F; ALL</li>
+<li><strong>精确率</strong>：TP &#x2F; (TP + FP)</li>
+<li><strong>召回率</strong>：TP &#x2F; (TP + FN)</li>
+<li><strong>F1-score</strong>：2 × Precision × Recall &#x2F; (Precision + Recall)</li>
+</ul>
+<p>P-R 曲线以召回率为横轴、精确率为纵轴;ROC 曲线以假阳率 FP&#x2F;(FP+TN) 为横轴、真阳率 TP&#x2F;(TP+FN)（等同于 recall）为纵轴。AUC 就是 ROC 下的面积，越大越好。它还有个等价的物理意义：随机从正负样本集中各抽一个，正样本预测值大于负样本的概率。AUC 对正负样本比例不敏感，这是它比 P-R 曲线好用的地方。</p>
+<h2 id="二、AUC-的两种计算"><a href="#二、AUC-的两种计算" class="headerlink" title="二、AUC 的两种计算"></a>二、AUC 的两种计算</h2><p>第一种是枚举所有正负样本对，正例得分大于负例记 1，相等记 0.5，再除以总对数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">calculate_auc_func1</span>(<span class="hljs-params">y_labels, y_scores</span>):<br>    pos = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(y_labels)) <span class="hljs-keyword">if</span> y_labels[i] == <span class="hljs-number">1</span>]<br>    neg = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(y_labels)) <span class="hljs-keyword">if</span> y_labels[i] == <span class="hljs-number">0</span>]<br>    s = <span class="hljs-number">0</span><br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> pos:<br>        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> neg:<br>            <span class="hljs-keyword">if</span> y_scores[i] &gt; y_scores[j]: s += <span class="hljs-number">1</span><br>            <span class="hljs-keyword">elif</span> y_scores[i] == y_scores[j]: s += <span class="hljs-number">0.5</span><br>    <span class="hljs-keyword">return</span> s / (<span class="hljs-built_in">len</span>(pos) * <span class="hljs-built_in">len</span>(neg))<br></code></pre></td></tr></table></figure>
+
+<p>第二种是按得分排序后利用正样本秩次求和，复杂度更低：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">calculate_auc_func2</span>(<span class="hljs-params">y_labels, y_scores</span>):<br>    rank = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">zip</span>(y_scores, y_labels), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>])<br>    pos_rank = [i + <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(rank)) <span class="hljs-keyword">if</span> rank[i][<span class="hljs-number">1</span>] == <span class="hljs-number">1</span>]<br>    pos_cnt, neg_cnt = <span class="hljs-built_in">sum</span>(y_labels), <span class="hljs-built_in">len</span>(y_labels) - <span class="hljs-built_in">sum</span>(y_labels)<br>    <span class="hljs-keyword">return</span> (<span class="hljs-built_in">sum</span>(pos_rank) - pos_cnt * (pos_cnt + <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>) / (pos_cnt * neg_cnt)<br></code></pre></td></tr></table></figure>
+
+<p>上述实现没有处理同分取平均秩的情况，数据量较大时可以忽略。至于多分类 AUC，笔记只记录了二分类实现；通用做法是按 one-vs-rest 拆成多个二分类 AUC 再取宏平均，或按样本量做微平均，这里作为补充而非笔记原文。</p>
+<h2 id="三、GAUC"><a href="#三、GAUC" class="headerlink" title="三、GAUC"></a>三、GAUC</h2><p>AUC 有全局性缺陷：离线 AUC 基于所有用户构成的全量样本计算，而线上推理只面对当前一个用户。全局 AUC 高并不代表对特定用户准确，于是有了 GAUC——在 AUC 基础上按用户分组计算再乘权重平均，颗粒度更细。</p>
+<p>理论上离线与在线仍无法完全对齐：线上呈现的是当前这一次请求的结果，离线评估用的是用户某段时间的全部样本。若按 session 粒度对齐，低活用户在 session 内可能没有任何正样本，AUC 无法计算，评估有效性打折。因此需要在对齐与有效性之间平衡，目前采用 GAUC 基本能较好解决。</p>
+<h2 id="四、位置相关的排序指标"><a href="#四、位置相关的排序指标" class="headerlink" title="四、位置相关的排序指标"></a>四、位置相关的排序指标</h2><p>AUC 不能反映位置信息，因此引入 DCG 一族。DCG 中 K 代表排序结果长度，第 k 个位置的贡献在用户未点击时为 0，点击时是观看时长、销售金额等指标的函数（线性、开方、对数均可），且越靠后的位置折扣越大。IDCG 是假设完美排序模型按真实贡献排序时得到的 DCG，即 DCG 的最大值。NDCG &#x3D; DCG &#x2F; IDCG，把不同长度的列表归一到同一尺度。</p>
+<p>MAP 的思路是：每次只取前 i 个作为召回结果，把不同 i 下的 Precision、Recall 连成 P-R 曲线，其下面积是 Average Precision;多次召回结果的 AP 取平均得到 MAP，用于衡量模型整体召回性能。竞赛笔记中还用到 HitRate 与 MRR：HitRate 看召回列表中是否命中用户后续交互物品，MRR 是命中排名倒数的平均（倒数排序分数），越靠前得分越高。</p>
+<h2 id="五、PCOC-与点击率校准"><a href="#五、PCOC-与点击率校准" class="headerlink" title="五、PCOC 与点击率校准"></a>五、PCOC 与点击率校准</h2><p>真实点击概率无法被准确观测：理论上若有平行空间把同一广告对同一用户重复曝光无数次，可按大数定律估算;现实世界中我们只能观察到单次事件是否点击。因此 CTR 模型不能直接对点击率做回归，而是假设特征与点击事件服从某种函数形式，再以数据驱动方式训练;预估偏差取决于分布假设与实际情况的差异，也受限于模型的学习效率。</p>
+<p>AUC 只能度量预测序关系对真实序关系的逼近程度，无法表征预估值”大小准确性”——若广告点击率是 1%，曝光 10000 次就该有约 100 次真实点击，低于则是高估，反之低估。校准技术就是在现有模型基础上优化大小准确性。PCOC 是校准后点击率与后验点击率（近似真实概率）的比值：越接近 1 越准，大于 1 为高估，小于 1 为低估。</p>
+<p>但 PCOC 也有局限：2 万个样本中，1 万个预估 0.2、后验 0.4，PCOC&#x3D;0.5 明显低估;另 1 万个预估 0.8、后验 0.6，PCOC≈1.3 明显高估。合起来看校准后均值 (0.2+0.8)&#x2F;2&#x3D;0.5、后验均值 (0.4+0.6)&#x2F;2&#x3D;0.5，整体 PCOC&#x3D;1.0 完全正常。所以单一 PCOC 不能表征各维度下的校准水平。</p>
+<h2 id="六、AUC-的局限与离在线落差"><a href="#六、AUC-的局限与离在线落差" class="headerlink" title="六、AUC 的局限与离在线落差"></a>六、AUC 的局限与离在线落差</h2><p>离线 AUC 涨了线上没涨，除了先排查代码 bug、A&#x2F;B 配置冲突、数据集太小或含节日促销等特殊事件，还有几类机制性原因。</p>
+<p><strong>冰山现象</strong>：精排训练与评估都以点击为正、曝光未点击为负，所谓”效果好”只是新模型在老系统筛出的那部分优质物料（海面冰山尖）上更好。对老模型未曝光、新模型从未见过的物料，表现完全靠猜;而新模型刚上线只占小流量，在线学习喂给它的主要还是老模型产生的样本，缓解办法是给新模型自产样本更大权重。</p>
+<p><strong>位置信息</strong>：CTR 与位置强相关，位置越靠前点击率越高，离线 AUC 评估的其实是含位置信息的 CTR，线上推理并未考虑位置。可显式建模位置消偏，训练时考虑位置、线上对所有 item 取同一个位置值。</p>
+<p><strong>链路一致性</strong>：新增一路”封面召回”后，若粗排、精排没用上封面信息，会把这些物料当成与兴趣不搭边而筛掉，A&#x2F;B 自然看不出效果——模型不仅要拟合用户兴趣，还要迎合下游口味。另外离线评估简单快捷、不需等待用户反馈，但只是理想简化环境下的指标，不能直观反映业务影响;在线评估环境真实、反馈客观，但回溯历史与等待反馈的时间成本都很高。也要排除小流量波动，扩大流量再看。</p>
+<p><strong>老汤模型</strong>是另一类落差来源：用大量数据追老模型效率低;热训练则非常麻烦，新老模型参数映射没有规律，每次提取、剪裁、补齐、重填都要重写脚本与配置，费时易错，还束缚算法工程师不敢对模型做大改，且尺寸不匹配时截断或补齐发生在头部还是尾部缺乏理论保证。模型更新越实时，离在线分布差异越小，由分布差异导致的 AUC 不一致也会缓解。</p>
+<h2 id="七、特征相关性与样本不均衡"><a href="#七、特征相关性与样本不均衡" class="headerlink" title="七、特征相关性与样本不均衡"></a>七、特征相关性与样本不均衡</h2><p>衡量特征相关性有三种方法：<strong>Pearson</strong> 衡量连续变量的线性关系，只能检测线性;<strong>Spearman</strong> 把数据转成排名后算 Pearson，衡量单调关系，对异常值不敏感;<strong>Kendall</strong> 基于成对观测的一致性，适用于有序分类变量，对小样本更稳健。</p>
+<p>处理样本不均衡的常用手段包括：上采样少数类&#x2F;下采样多数类、在损失函数中给少数类更高权重、改用 F1&#x2F;AUC 等更合适的指标、采用对不平衡更鲁棒的树模型集成算法，以及用数据增强或 GAN 人工合成少数类样本、使用 Focal loss。</p>
+<p>顺带记录评估特征重要性的三种方法：<strong>Ablation Test</strong> 每次从 N 个特征中去掉一个看效果，缺点是太费时间;<strong>Permutation Test</strong> 在测试集上逐列打乱特征看指标变化，但”物料分类”与”物料标签”这类强关联特征被打乱后会造出分类是音乐、标签却是美食的不合理样本，结论失真;<strong>Top-Bottom Analysis</strong> 把预测结果按打分排序，取前 N 与后 N 看特征差距。还可以用 SENet 这类可解释模型。评估模块重要性则可把每层输出的向量用 t-SNE 降到二维画散点图，或拿各层输出分别拟合一个 Logistic Regression 比较性能——特意用简单模型，是为了让差异体现在输入向量质量上。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E7%89%B9%E5%BE%81%E4%B8%8E%E8%AF%84%E4%BC%B0/" class="category-chain-item">特征与评估</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87/" class="print-no-link">#评价指标</a>
+      
+        <a href="/PresonalWeb/tags/AUC/" class="print-no-link">#AUC</a>
+      
+        <a href="/PresonalWeb/tags/NDCG/" class="print-no-link">#NDCG</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/recommendation-metrics/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/multi-task-learning/" title="多任务学习：MMoE、CGC、ESMM 与 AITM">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">多任务学习：MMoE、CGC、ESMM 与 AITM</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/feature-engineering-embedding/" title="推荐系统特征工程与 Embedding">
+                        <span class="hidden-mobile">推荐系统特征工程与 Embedding</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

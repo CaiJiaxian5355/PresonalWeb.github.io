@@ -1,0 +1,685 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="推荐系统里常常要同时预估点击率、转化率、观看时长等多个目标。把它们塞进一个模型能共享表示、节省资源，但也会带来负迁移、Expert 极化、目标间分布差异等一系列问题。这篇按笔记梳理结构演进与融合方式。 一、为什么不为每个目标单独建模首先是资源：大厂推荐模型本就对内存、算力消耗巨大，同时建模 10 个目标并不罕见，单独建模要把消耗乘上 10，预算很难批下来。其次是转化链条：用户先点击、再加购物车、最">
+<meta property="og:type" content="article">
+<meta property="og:title" content="多任务学习：MMoE、CGC、ESMM 与 AITM">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/multi-task-learning/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="推荐系统里常常要同时预估点击率、转化率、观看时长等多个目标。把它们塞进一个模型能共享表示、节省资源，但也会带来负迁移、Expert 极化、目标间分布差异等一系列问题。这篇按笔记梳理结构演进与融合方式。 一、为什么不为每个目标单独建模首先是资源：大厂推荐模型本就对内存、算力消耗巨大，同时建模 10 个目标并不罕见，单独建模要把消耗乘上 10，预算很难批下来。其次是转化链条：用户先点击、再加购物车、最">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:50:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.320Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="多任务">
+<meta property="article:tag" content="MMoE">
+<meta property="article:tag" content="ESMM">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>多任务学习：MMoE、CGC、ESMM 与 AITM - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="多任务学习：MMoE、CGC、ESMM 与 AITM"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:50" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">多任务学习：MMoE、CGC、ESMM 与 AITM</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>推荐系统里常常要同时预估点击率、转化率、观看时长等多个目标。把它们塞进一个模型能共享表示、节省资源，但也会带来负迁移、Expert 极化、目标间分布差异等一系列问题。这篇按笔记梳理结构演进与融合方式。</p>
+<h2 id="一、为什么不为每个目标单独建模"><a href="#一、为什么不为每个目标单独建模" class="headerlink" title="一、为什么不为每个目标单独建模"></a>一、为什么不为每个目标单独建模</h2><p>首先是资源：大厂推荐模型本就对内存、算力消耗巨大，同时建模 10 个目标并不罕见，单独建模要把消耗乘上 10，预算很难批下来。其次是转化链条：用户先点击、再加购物车、最后购买，越靠后的环节价值越大，可用于训练的正样本却越少，单独训练连稀疏 Embedding 都训不好，误差一定很大。</p>
+<h2 id="二、为什么不直接建模最终目标"><a href="#二、为什么不直接建模最终目标" class="headerlink" title="二、为什么不直接建模最终目标"></a>二、为什么不直接建模最终目标</h2><p>以电商为例，要同时建模 CTR、CVR、CTCVR。用户最终没有购买并不代表不喜欢，可能只是价格太高；若只以提高 CTCVR 为唯一目标，APP 推给用户的就都是其消费能力内的中低端商品。短期或许提高销售额，但一是容易造成审美疲劳、不利于长期留存，二是失去”种草”机会——万一哪天用户想剁手，APP 却推不出高端商品。另外无论是否转化，每次点击都有价值：广告定价会针对 CTR、CVR、CTCVR 设计不同计费模式，三个概率都要建模且尽量准确。只建模 CTCVR，可用数据少、训练不充分、误差大。</p>
+<h2 id="三、损失融合与打分融合"><a href="#三、损失融合与打分融合" class="headerlink" title="三、损失融合与打分融合"></a>三、损失融合与打分融合</h2><p><strong>损失融合</strong>常用加权。设置权重主要考虑两点：不同目标的轻重缓急，重要目标权重大些;不同损失的数值范围——CTR 用交叉熵，观看时长用均方误差，而时长往往几十到几百秒，损失能比 CTR 大一两个数量级。可先对时长除以常数、开方或取对数压缩数值，再用合理权重把两类损失拉到同一量级。</p>
+<p><strong>打分融合</strong>有乘法融合与加法融合。难点在于 F 函数：各目标的天然分布不同，样本中点击比例远高于转化比例，预估 CVR 普遍比 CTCVR 高，权重没调好就会让融合分不当地偏向 CTR。一种思路是把 F 设成各目标打分转化为排名后再融合。</p>
+<h2 id="四、Expert-极化怎么处理"><a href="#四、Expert-极化怎么处理" class="headerlink" title="四、Expert 极化怎么处理"></a>四、Expert 极化怎么处理</h2><p>Gate 可能只偏爱少数专家，造成极化。处理办法：gate 中加 dropout 缓解过拟合，加 BN、L2 正则化防止出现极值;对进入 softmax 前的 logit 做缩放，比如除以维度中最大的 logit 归一化;复杂化 gate 网络，增加层数。</p>
+<p>但极化不一定坏：若某些专家确实更适合某任务，模型倾向它是合理的;也可能说明存在冗余专家，正好减少专家数、简化模型。</p>
+<h2 id="五、结构演进：从-Share-bottom-到-CGC"><a href="#五、结构演进：从-Share-bottom-到-CGC" class="headerlink" title="五、结构演进：从 Share-bottom 到 CGC"></a>五、结构演进：从 Share-bottom 到 CGC</h2><p><strong>Share-bottom（Hard-parameter sharing）</strong>：<code>y^k = h^k(f(x))</code>，f 是共享 bottom，h 是各任务独立 tower。任务相关性高时效果好，任务越多单个任务越不容易过拟合;但相关性差时 bottom 难学到共同表征，还会出现”跷跷板效应”——一些子任务好、一些差，甚至都差，原因是把共享层直接作为不同任务输入会造成互斥任务间的排斥。优点是简单直接、符合多任务共享表示的直观思想，应用场景广泛：能快速帮助冷启模型收敛，为稀疏数据场景下的子任务扩充数据源，从更多角度提升模型泛化性;且易于实现，特别适合快速迭代和简易推荐系统的搭建。</p>
+<p><strong>MMoE</strong>：把 bottom 切成多个 expert，用 gate 控制各 expert 的权重（类似注意力）。MoE 只有一个 gate，MMoE 为每个 tower 都配一个 gate，因此不同任务能更多样地使用 experts，动态捕捉共享信息与任务特定信息：</p>
+<figure class="highlight isbl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs isbl"><span class="hljs-variable">y_k</span> = <span class="hljs-variable">h</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">f</span>^<span class="hljs-title">k</span>(<span class="hljs-variable">x</span>))</span><br><span class="hljs-variable">f</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">x</span>) = Σ<span class="hljs-variable">_i</span> <span class="hljs-variable">g</span>^<span class="hljs-title">k</span>(<span class="hljs-variable">x</span>)<span class="hljs-variable">_i</span> <span class="hljs-title">f_i</span>(<span class="hljs-variable">x</span>)</span><br><span class="hljs-variable">g</span>^<span class="hljs-function"><span class="hljs-title">k</span>(<span class="hljs-variable">x</span>) = <span class="hljs-title">softmax</span>(<span class="hljs-variable">W_gk</span> · <span class="hljs-variable">x</span>)</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>CGC</strong>：MMoE 中所有 experts 被所有任务共享，无法捕捉更复杂的任务关系、experts 之间缺乏交互。CGC 增加一组共享 experts 学公共信息，A、B 两组任务特有 experts 学各自信息，gate 也相应调整：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus">g^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = w^<span class="hljs-built_in">k</span>(x) · S^<span class="hljs-built_in">k</span>(x)<br>w^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = <span class="hljs-built_in">Softmax</span>(W_g^k · x)<br>S^<span class="hljs-built_in">k</span>(<span class="hljs-attribute">x</span>) = [任务特有 experts 输出; 共享 experts 输出]<br></code></pre></td></tr></table></figure>
+
+<h2 id="六、ESMM：用全空间数据破解样本偏差"><a href="#六、ESMM：用全空间数据破解样本偏差" class="headerlink" title="六、ESMM：用全空间数据破解样本偏差"></a>六、ESMM：用全空间数据破解样本偏差</h2><p>前面的框架里各 tower 之间没有交互，损失就是各 tower 损失求和。ESMM 则显式建模任务关系：CTR 在曝光数据上训练（点击为正、未点击为负），CVR 在点击数据上训练（转化为正、点击未转化为负）。这带来两个问题：预测都在有偏数据上做，影响泛化;点击量远小于曝光量，数据稀疏使 CVR 拟合困难。</p>
+<p>ESMM 挖掘 cvr、ctr、ctcvr 三者的关系，让 ctcvr 与 ctr 都在全量（曝光）样本上训练，从而消除样本选择偏差，再间接算出 cvr。损失函数由两部分组成：ctr-task 的损失与 ctcvr 的损失。需要注意，item 点击率低不代表转化率低——可能展示太丑没人点，点进去却很符合要求。</p>
+<h2 id="七、AITM：建模序列动作依赖"><a href="#七、AITM：建模序列动作依赖" class="headerlink" title="七、AITM：建模序列动作依赖"></a>七、AITM：建模序列动作依赖</h2><p>AITM 考虑”看到 → 点击 → 购买”这类序列动作：前面的动作能给后面带来有用信息，用户点击了 item 就更可能购买它。模型增加 Info 模块从前一任务向后一任务传递信息，再用 AIT 模块融合：</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">q_t</span> = f_t(v)<br><span class="hljs-attribute">z_t</span> = AIT(p_&#123;t-<span class="hljs-number">1</span>&#125;, q_t)<br><span class="hljs-attribute">p_</span>&#123;t-<span class="hljs-number">1</span>&#125; = g_&#123;t-<span class="hljs-number">1</span>&#125;(z_&#123;t-<span class="hljs-number">1</span>&#125;)<br></code></pre></td></tr></table></figure>
+
+<p>其中 v 是输入特征 embedding，q_t 是 tower t 的输出，p_{t-1} 是从上一 tower 传来的 info，g 是前馈网络（代码中为单层）。AIT 计算类似 self-attention：<code>z_t = Σ_u w_u h_1(u)</code>，<code>w_u = exp(ŵ_u)/Σ exp(ŵ_u)</code>，<code>ŵ_u = &lt;h_2(u), h_3(u)&gt;/√k</code>，最后 <code>ŷ_t = sigmoid(MLP(z_t))</code>。由于顺序依赖，同一受众前一任务的端到端转化概率应高于后一任务，因此还加了 Behavioral Expectation Calibrator 这一正则项维持该约束，与交叉熵一起构成总损失。</p>
+<h2 id="八、其他多目标方案对比"><a href="#八、其他多目标方案对比" class="headerlink" title="八、其他多目标方案对比"></a>八、其他多目标方案对比</h2><p>项目笔记还列了几类方案。<strong>分层模型</strong>先粗排（CTR）再精排（CVR）级联优化，典型如 YouTube 推荐系统、美团多目标模型：粗排快速筛候选、精排精细优化，降低计算成本、适合实时场景，但粗排只优化 CTR、精排要重新建模，目标间容易割裂，难以利用联合信息。<strong>动态权重调整</strong>如 Uncertainty-based Loss（按任务不确定性调整）、Gradient Balancing（平衡各任务梯度），数据驱动地自适应目标重要性、无需人工调参，但对噪声敏感、可能放大异常样本，且有额外计算开销。<strong>混合模型</strong>如 MTL + 双塔、专家网络 + 强化学习，能灵活适配复杂业务、融合文本&#x2F;图像&#x2F;行为等多模态数据，但复杂度高、维护成本大，还要权衡各子模型的训练节奏。</p>
+<p>落地时还要考虑冷启动：共享底层与双塔在冷启动时表现较好（可利用用户&#x2F;物品画像），MMoE 则需足够数据训练专家网络，可引入元学习或迁移学习加速新任务适应;可解释性方面，共享底层更强（Wide 侧有显式特征交互），MMoE 专家网络较难直观解释，趋势是结合因果推断（如 IPS）量化目标间因果;资源效率方面，分层与动态权重模型在线推理更轻量，适合移动端或边缘设备，也可用模型蒸馏压缩多目标模型降低部署成本。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="category-chain-item">推荐系统</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%9A%E4%BB%BB%E5%8A%A1/" class="print-no-link">#多任务</a>
+      
+        <a href="/PresonalWeb/tags/MMoE/" class="print-no-link">#MMoE</a>
+      
+        <a href="/PresonalWeb/tags/ESMM/" class="print-no-link">#ESMM</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>多任务学习：MMoE、CGC、ESMM 与 AITM</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/multi-task-learning/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/tianchi-news-rec/" title="天池新闻推荐竞赛实战总结">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">天池新闻推荐竞赛实战总结</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/recommendation-metrics/" title="推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC">
+                        <span class="hidden-mobile">推荐系统评价指标：AUC、GAUC、NDCG 与 PCOC</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

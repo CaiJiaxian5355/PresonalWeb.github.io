@@ -1,0 +1,739 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="分类问题的输出是离散值（如垃圾邮件&#x2F;正常邮件），回归问题的输出是连续值（如房价），二者都是通过对数据集的学习来预测未知结果。本文围绕几个最经典的模型，整理笔记中对它们的常见追问。 一、线性回归基础线性回归用一条拟合曲线刻画输入与输出的关系，其参数可通过梯度下降逐步迭代求得：先初始化权重与偏置，按 y_pred &#x3D; X·w + b 计算预测，再用 (1&#x2F;m)·Xᵀ(y_pred−y) 求梯">
+<meta property="og:type" content="article">
+<meta property="og:title" content="经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="分类问题的输出是离散值（如垃圾邮件&#x2F;正常邮件），回归问题的输出是连续值（如房价），二者都是通过对数据集的学习来预测未知结果。本文围绕几个最经典的模型，整理笔记中对它们的常见追问。 一、线性回归基础线性回归用一条拟合曲线刻画输入与输出的关系，其参数可通过梯度下降逐步迭代求得：先初始化权重与偏置，按 y_pred &#x3D; X·w + b 计算预测，再用 (1&#x2F;m)·Xᵀ(y_pred−y) 求梯">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:05:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.179Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="逻辑回归">
+<meta property="article:tag" content="决策树">
+<meta property="article:tag" content="朴素贝叶斯">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:05" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          20 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>分类问题的输出是离散值（如垃圾邮件&#x2F;正常邮件），回归问题的输出是连续值（如房价），二者都是通过对数据集的学习来预测未知结果。本文围绕几个最经典的模型，整理笔记中对它们的常见追问。</p>
+<h2 id="一、线性回归基础"><a href="#一、线性回归基础" class="headerlink" title="一、线性回归基础"></a>一、线性回归基础</h2><p>线性回归用一条拟合曲线刻画输入与输出的关系，其参数可通过梯度下降逐步迭代求得：先初始化权重与偏置，按 <code>y_pred = X·w + b</code> 计算预测，再用 <code>(1/m)·Xᵀ(y_pred−y)</code> 求梯度并更新。梯度下降法是一阶最优化算法，向当前点梯度的反方向按规定步长迭代搜索，如同下山找准方向、每次迈一小步直到山底。</p>
+<p>直接用”线性回归 + 阈值”也能做分类（例如按肿瘤大小分良恶性），但很难得到鲁棒性好的分类器。对线性回归的输出套上一层 Sigmoid，把它映射到固定区间，就得到了逻辑回归。</p>
+<h2 id="二、逻辑回归"><a href="#二、逻辑回归" class="headerlink" title="二、逻辑回归"></a>二、逻辑回归</h2><h3 id="Sigmoid-与概率解释"><a href="#Sigmoid-与概率解释" class="headerlink" title="Sigmoid 与概率解释"></a>Sigmoid 与概率解释</h3><p>Sigmoid 的数学表达式为：</p>
+<p><code>Sigmoid(x) = 1 / (1 + e^(−x))</code></p>
+<p>它把连续实值映射到 (0,1) 区间，因而可被解释为”事件发生的概率”。之所以选择它而非 <code>abs(x)</code>、<code>x²</code>，是因为后者不单调；指数函数 <code>e^x</code> 单调递增、定义域为 R 且值域大于零，是很合适的映射函数。</p>
+<h3 id="为什么用交叉熵而不用-MSE"><a href="#为什么用交叉熵而不用-MSE" class="headerlink" title="为什么用交叉熵而不用 MSE"></a>为什么用交叉熵而不用 MSE</h3><p>这是逻辑回归最经典的追问，笔记中给出了多条理由：</p>
+<ol>
+<li><strong>概率建模更贴切</strong>：逻辑回归输出的是类别概率，交叉熵（对数损失）能更好地衡量概率预测的准确性，而平方损失偏向对预测值与真实值的距离建模，不适合概率预测问题。</li>
+<li><strong>凸性更好</strong>：Sigmoid 变换后，MSE 得到的损失函数曲线凹凸不平，是<strong>非凸</strong>的；交叉熵是凸函数，凸优化中局部最优即全局最优，更易求解。换用对数损失既衡量参数好坏，又保证凸性。</li>
+<li><strong>对离群点不敏感</strong>：MSE 对离群点敏感，逻辑回归中使用平方损失容易受异常值影响。</li>
+<li><strong>梯度特性好</strong>：交叉熵的梯度与 Sigmoid 无关——误差大时更新快、误差小时更新慢；且 MLE 推导 LR 时，最大似然等价于最小化交叉熵。</li>
+</ol>
+<p>二元交叉熵损失为：</p>
+<p><code>J(θ) = −(1/m)∑[y⁽ⁱ⁾log h_θ(x⁽ⁱ⁾) + (1−y⁽ⁱ⁾)log(1−h_θ(x⁽ⁱ⁾))]</code></p>
+<p>当 <code>y=1</code> 而预测接近 0，或 <code>y=0</code> 而预测接近 1 时，<code>−log(h_θ(x))</code> 或 <code>−log(1−h_θ(x))</code> 会很大，从而施加更大惩罚。</p>
+<h3 id="归一化与特征离散化"><a href="#归一化与特征离散化" class="headerlink" title="归一化与特征离散化"></a>归一化与特征离散化</h3><ul>
+<li><strong>归一化</strong>：逻辑回归本身不受量纲影响，但其参数用梯度下降求解时受量纲影响很大。若不归一化，不同量纲会导致参数迭代缓慢，影响算法效率。</li>
+<li><strong>特征离散化</strong>：① 逻辑回归是线性模型，离散化可引入非线性关系，增强建模能力；② 连续特征取值范围广，离散化能减少特征空间维度、降低复杂度，减少过拟合；③ 可把异常值归到特定区间，降低其影响。</li>
+</ul>
+<h3 id="多分类与相关特征"><a href="#多分类与相关特征" class="headerlink" title="多分类与相关特征"></a>多分类与相关特征</h3><ul>
+<li><strong>多分类</strong>：把 Sigmoid 换成 Softmax；或把多分类拆成多个二分类，用 OvR（One-vs-Rest）——每次将一类作为正类、其余为负类，训练 N 个二分类器，预测时取最可能的结果。</li>
+<li><strong>高度相关特征</strong>：训练时建议去掉。一方面可解释性更好，另一方面维度降低能大幅提高训练速度。</li>
+<li><strong>非线性能力</strong>：可以引入多项式特征（平方、交叉乘积等），或用核技巧把特征映射到高维，使原始空间呈现非线性决策边界。</li>
+</ul>
+<h3 id="正则化"><a href="#正则化" class="headerlink" title="正则化"></a>正则化</h3><p>过拟合时可在损失后加 L2 正则项 <code>λ/(2m)∑θ_j²</code>。λ 越大，为使 J(θ) 变小参数绝对值就得越小，函数越光滑简单，越不易过拟合。</p>
+<h2 id="三、决策树"><a href="#三、决策树" class="headerlink" title="三、决策树"></a>三、决策树</h2><p>决策树模拟人类决策过程：每个内部结点表示一个属性测试，每个分支表示一个测试输出，每个叶结点代表一种类别，可视为 if-then 规则的集合。从根结点开始测试特征、按取值选择分支，直到叶结点输出结果，整体是自根至叶的递归过程，核心是<strong>最优划分属性的选择</strong>。</p>
+<h3 id="三种分裂方式"><a href="#三种分裂方式" class="headerlink" title="三种分裂方式"></a>三种分裂方式</h3><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>划分标准</th>
+<th>特点与不足</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ID3</td>
+<td>信息增益</td>
+<td>偏向选择取值多的属性；不能处理连续特征（需离散化）；无法处理缺失值；无剪枝，易过拟合</td>
+</tr>
+<tr>
+<td>C4.5</td>
+<td>信息增益比</td>
+<td>解决 ID3 偏向多取值属性的问题；可直接处理连续特征找最优划分点；可处理缺失值；提供后剪枝</td>
+</tr>
+<tr>
+<td>CART</td>
+<td>基尼系数</td>
+<td>既可用于分类也可用于回归；是二叉树</td>
+</tr>
+</tbody></table>
+<h3 id="剪枝"><a href="#剪枝" class="headerlink" title="剪枝"></a>剪枝</h3><ul>
+<li><strong>预剪枝</strong>：设定最大深度、叶子节点数量限制、信息增益最小阈值等，超过或不足即停止划分。由于是贪心策略，速度快，但不保证全局最优。</li>
+<li><strong>后剪枝</strong>：先建完整树再剪，方法包括成本复杂性剪枝（用参数 α 权衡树的深度与拟合程度）、误差降低剪枝、最小误差剪枝、悲观剪枝（基于统计测试判断剪枝是否显著降低误差）。速度较慢。</li>
+</ul>
+<h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：易于理解和解释，可处理离散与连续特征，能处理多输出问题，对异常值和缺失值有一定鲁棒性。<br><strong>缺点</strong>：容易过拟合（生成过于复杂的树）；不稳定，训练数据稍有变化就可能得到完全不同的树；构建需遍历特征空间，大规模数据计算复杂度高；贪心构建可能陷入局部最优。</p>
+<h2 id="四、朴素贝叶斯"><a href="#四、朴素贝叶斯" class="headerlink" title="四、朴素贝叶斯"></a>四、朴素贝叶斯</h2><p>KNN、逻辑回归、决策树都是<strong>判别方法</strong>——直接学习输出 Y 与特征 X 的关系（决策函数 <code>Y=f(X)</code> 或条件分布 <code>P(Y|X)</code>）；朴素贝叶斯则是<strong>生成方法</strong>，先找出联合分布 <code>P(X,Y)</code>，再通过 <code>P(Y|X)=P(X,Y)/P(X)</code> 计算判定结果。它常用于文本分类的 baseline。</p>
+<h3 id="贝叶斯公式与条件独立假设"><a href="#贝叶斯公式与条件独立假设" class="headerlink" title="贝叶斯公式与条件独立假设"></a>贝叶斯公式与条件独立假设</h3><ul>
+<li>先验概率 <code>P(A)</code>：事件发生前的预判概率；后验概率 <code>P(A|B)</code>：事件发生后求得的反向条件概率；<code>P(B|A)</code> 是似然概率，通常由历史数据统计得到。</li>
+<li>贝叶斯公式：<code>P(y_i|X) = P(X|y_i)·P(y_i) / P(X)</code>。分母 P(X) 对任何待分类项都是常数，求最大后验时只需比较分子。</li>
+<li>“<strong>朴素</strong>“指假定所有输入事件之间相互独立（独立事件概率计算更简单）。于是：</li>
+</ul>
+<p><code>P(X|y_i)·P(y_i) = P(y_i)·∏_&#123;j=1&#125;^&#123;n&#125; P(a_j|y_i)</code></p>
+<p>分类时计算各类后验概率，取最大者作为所属类别。</p>
+<h3 id="三种形态"><a href="#三种形态" class="headerlink" title="三种形态"></a>三种形态</h3><p>以文本分类为例，特征 <code>a_j</code> 是单词，类别标签是 y：</p>
+<ul>
+<li><strong>多项式朴素贝叶斯</strong>：直接以单词频次参与统计。先验 <code>P(c) = 类 c 下单词总数 / 整个训练样本单词总数</code>；类条件概率 <code>P(t_k|c) = (类 c 下词 t_k 出现次数之和 + 1) / (类 c 下单词总数 + |V|)</code>，V 为单词表。</li>
+<li><strong>伯努利朴素贝叶斯</strong>：以是否出现（0&#x2F;1）参与统计，先对特征值二值化，假设各特征服从 n 重伯努利分布。</li>
+<li><strong>高斯朴素贝叶斯</strong>：处理连续特征时，假设在类别 y_i 下特征 x 服从高斯分布，用概率密度函数估计似然：</li>
+</ul>
+<p><code>P(x_i|y_k) = 1/√(2πσ²_(yk,i)) · exp(−(x_i−μ_(yk,i))² / (2σ²_(yk,i)))</code></p>
+<p>相比人工把身高划成区间的离散化方式，高斯模型避免了划分粗糙、同区间样本难区分的问题。</p>
+<h3 id="拉普拉斯平滑"><a href="#拉普拉斯平滑" class="headerlink" title="拉普拉斯平滑"></a>拉普拉斯平滑</h3><p>零概率问题指某特征在训练集中未出现过，导致整个实例概率算成 0——不能因为没观察到就武断认为概率为 0。拉普拉斯平滑用”加 1”估计未出现现象的概率：</p>
+<p><code>P(x_i|y) = (N_yi + α) / (N_y + nα)</code></p>
+<p>其中 N_yi 是类 y 下特征 x_i 的特征值之和，N_y 是类 y 全部特征值之和，α 为平滑值（∈[0,1]），n 为特征总数。训练样本很大时加 1 的影响可忽略，却能有效避免零概率。</p>
+<h3 id="优缺点-1"><a href="#优缺点-1" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：算法简单、易实现；对高维特征空间数据表现较好；对缺失数据不敏感——基于独立性假设，异常值对某些特征统计的影响会被其他相对稳定特征抵消。<br><strong>缺点</strong>：特征独立的假设现实里很难满足，特征相关性大时效果不好；连续变量需离散化，可能损失信息；模型过于简单；某特征未在训练集中出现会导致概率估计为 0（可用拉普拉斯平滑缓解，但仍需注意）。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/" class="category-chain-item">机器学习基础</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/PresonalWeb/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/" class="print-no-link">#逻辑回归</a>
+      
+        <a href="/PresonalWeb/tags/%E5%86%B3%E7%AD%96%E6%A0%91/" class="print-no-link">#决策树</a>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF/" class="print-no-link">#朴素贝叶斯</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-knn-svm/" title="经典模型（二）：KNN 与 SVM">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">经典模型（二）：KNN 与 SVM</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/" title="机器学习基础：信息论、模型评估与过拟合">
+                        <span class="hidden-mobile">机器学习基础：信息论、模型评估与过拟合</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

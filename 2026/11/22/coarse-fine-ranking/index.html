@@ -1,0 +1,715 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="召回把候选缩小到百万、千万量级，粗排再压到万级，精排负责最终排序。粗排承上启下，既要用轻量结构快速筛选，又要尽量不破坏精排的”品味”;精排则要充分建模特征交叉与用户行为序列。本文按笔记梳理这条链路上的关键设计。 一、粗排双塔与召回双塔：相同点与四点差异相同点有两处：训练时用户塔与物料塔隔离、解耦建模，不允许 Target Attention 这类交叉结构，也不允许”用户与当前物料在标签上的重合度”">
+<meta property="og:type" content="article">
+<meta property="og:title" content="粗排与精排：从双塔到 CTR 经典模型">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/coarse-fine-ranking/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="召回把候选缩小到百万、千万量级，粗排再压到万级，精排负责最终排序。粗排承上启下，既要用轻量结构快速筛选，又要尽量不破坏精排的”品味”;精排则要充分建模特征交叉与用户行为序列。本文按笔记梳理这条链路上的关键设计。 一、粗排双塔与召回双塔：相同点与四点差异相同点有两处：训练时用户塔与物料塔隔离、解耦建模，不允许 Target Attention 这类交叉结构，也不允许”用户与当前物料在标签上的重合度”">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:35:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.262Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="粗排">
+<meta property="article:tag" content="精排">
+<meta property="article:tag" content="CTR">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>粗排与精排：从双塔到 CTR 经典模型 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="粗排与精排：从双塔到 CTR 经典模型"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:35" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          18 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">粗排与精排：从双塔到 CTR 经典模型</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>召回把候选缩小到百万、千万量级，粗排再压到万级，精排负责最终排序。粗排承上启下，既要用轻量结构快速筛选，又要尽量不破坏精排的”品味”;精排则要充分建模特征交叉与用户行为序列。本文按笔记梳理这条链路上的关键设计。</p>
+<h2 id="一、粗排双塔与召回双塔：相同点与四点差异"><a href="#一、粗排双塔与召回双塔：相同点与四点差异" class="headerlink" title="一、粗排双塔与召回双塔：相同点与四点差异"></a>一、粗排双塔与召回双塔：相同点与四点差异</h2><p><strong>相同点</strong>有两处：训练时用户塔与物料塔隔离、解耦建模，不允许 Target Attention 这类交叉结构，也不允许”用户与当前物料在标签上的重合度”这样的交叉特征；部署时一次请求只需生成一遍用户向量，物料向量离线生成后缓存，被不同用户请求复用。</p>
+<p><strong>差异</strong>有四点：</p>
+<ol>
+<li><strong>物料向量存储方式</strong>：召回候选是百万、千万量级，离线生成向量后还要喂入 FAISS 之类向量数据库建索引；粗排候选至多万量级，直接存内存缓存即可，Item ID 作键、物料向量作值。</li>
+<li><strong>样本选择</strong>：召回负样本的主力必须是随机负采样；粗排可以和精排一样，拿”曝光未点击”当负样本。</li>
+<li><strong>损失函数</strong>：召回主要用 Batch Sampled Softmax，目标是最大化第 i 个样本被选中的概率；粗排的正负样本都受用户真实反馈 y_i 约束，用二元交叉熵 BCE，且只做点积，不涉及 batch 内其他物料。</li>
+<li><strong>向量交互方式</strong>：召回线上要调用 ANN 近邻搜索，受算法限制，用户向量与物料向量只能点积；粗排得到两塔向量后既可以点积，也可以用 DNN 或其他方式交叉。</li>
+</ol>
+<p>改进粗排的思路，归根到底也就是模型结构、目标函数、样本空间这三方面。</p>
+<h2 id="二、精排蒸馏粗排与样本选择偏差"><a href="#二、精排蒸馏粗排与样本选择偏差" class="headerlink" title="二、精排蒸馏粗排与样本选择偏差"></a>二、精排蒸馏粗排与样本选择偏差</h2><p>蒸馏有两条路线。<strong>共同训练</strong>把粗排、精排放进一个模型联合优化，缺点是模型异常庞大，且无法保证两个目标更新参数时不互相干扰；粗精排耦合后维护”牵一发而动全身”，不能灵活应对业务目标。<strong>两阶段</strong>方案则把蒸馏拆开，避开上述耦合。</p>
+<p>样本选择偏差来自”粗排只见过曝光样本”:精排排在后面、没曝光机会的物料，粗排从未学过。缓解方法是在这批未曝光物料里选一部分当粗排负样本——精排结果取头部集合与尾部集合，两两配对再搭配当前用户组成三元组，用 pairwise 建模。也可以把精排结果划分成更多档位，任意前后两档都可组对，用 pairwise LTR 学习偏序关系；优点是刻画更细致，缺点是未曝光物料集庞大、两两组合爆炸，只能每档抽样一部分参与组对。</p>
+<h2 id="三、FTRL：在线学习的三个特性"><a href="#三、FTRL：在线学习的三个特性" class="headerlink" title="三、FTRL：在线学习的三个特性"></a>三、FTRL：在线学习的三个特性</h2><p>FTRL 回答了三个问题。<strong>稳定性</strong>：第 t 步的最优参数不是只最小化第 t 步损失，而是让此前所有步骤的损失之和最小。<strong>稀疏性</strong>：当 z 小于 lambda 时，w 直接变成 0。<strong>高维稀疏特征受训机会不均</strong>：不使用统一步长，而是为每个特征独立设置步长。</p>
+<h2 id="四、CTR-经典模型脉络"><a href="#四、CTR-经典模型脉络" class="headerlink" title="四、CTR 经典模型脉络"></a>四、CTR 经典模型脉络</h2><p><strong>FM</strong>：相对 LR 的优势是自动交叉二阶特征;用隐向量替代二阶交叉权重 w_ij，解决交叉特征稀疏、受训机会少的问题，把 n² 参数降到 nk，减小过拟合;扩展性也更好——训练集没出现过 x_i 与 x_j 的交叉时，w_ij 仍可由 v_i·v_j 给出，而不只能为 0。复杂度从 kn² 优化到 kn。缺点是扩展到三阶参数量容易爆炸。</p>
+<p><strong>FFM</strong>:同一个 feature 面对不同 feature 做交叉时使用不同的隐向量，防止互相干扰;代价是参数量增多、容易过拟合、训练难度增加。</p>
+<p><strong>Wide &amp; Deep</strong>:Wide 加强”记忆”，把训练数据中高频、大众的模式牢牢记住，同时防止 Deep 过度扩展、起类似正则化的作用;Deep 加强”泛化”。Wide 侧放历史信息、人工设计的交叉与共现特征以及 bias 特征，Deep 侧放全量特征做深层交叉。训练上 Wide 常用 FTRL 保证稀疏，Deep 用 Adagrad、Adam 等。与 DeepFM 的联系是 DNN 部分结构相同、都是线性与深度结合;区别是 Wide&amp;Deep 的二阶交叉靠特征工程、Wide 侧稀疏输入而 Deep 侧稠密输入，DeepFM 不需要特征工程，FM 与 DNN 共享 embedding。</p>
+<p><strong>DCN</strong>:动机是只靠 DNN 隐式交叉不够，还应加显式、指定阶数的交叉。v1 的权重是向量 w，v2 把 d 维向量扩成 d×d 矩阵 W 再分解成两个小矩阵相乘，减轻运算与存储压力。缺陷：原始输入维度 d 一般很大，每层 Cross Layer 参数量仍不小，所以只挑潜在重要特征喂入;每层输入输出都是 d 维，只交叉、不压缩提炼。</p>
+<p><strong>Transformer 做特征交叉的缺点</strong>:为了用 Self-Attention，要求各 Field Embedding 长度必须相等，太死板;每层对信息只交叉不压缩，复杂度随序列长度平方增长，太慢。</p>
+<p>把这条线上的模型放在一起看：LR 只用线性特征，低阶与高阶交叉都要手工构造;DNN 能考虑高阶特征，却缺少对低阶交叉与线性特征的照顾;CNN 偏重近邻关系、适合图片;RNN 偏重时序;FM 覆盖线性与低阶交叉但缺高阶;Wide&amp;Deep 覆盖线性与高阶、低阶交叉仍需手动;DeepFM 则同时具备线性、低阶与高阶交叉，且不需要人工做低阶交叉，FM 模块与 Deep 模块共享 Feature Embedding，训练更快也更精确。</p>
+<h2 id="五、特征交叉与序列建模：DIN-的短板与-SIM"><a href="#五、特征交叉与序列建模：DIN-的短板与-SIM" class="headerlink" title="五、特征交叉与序列建模：DIN 的短板与 SIM"></a>五、特征交叉与序列建模：DIN 的短板与 SIM</h2><p>序列建模时，行为序列中的每个元素通常包含 item ID embedding、时间差信息以及视频特征;Embedding 手段有 pooling、按时间差或完成度加权 pooling、Attention。</p>
+<p>DIN 有两个明显缺点：无法建模序列内部关系;无法处理超长序列。改进分两派。<strong>在线派</strong>以 SIM 为代表，用 hard search 或 soft search（ANN 近似搜索）先检索出与 target 相关的子序列，缺点是工程团队要求高。<strong>离线派</strong>一是人工统计长期兴趣指标描述用户兴趣，二是训练辅助模型把长序列映射成兴趣特征——用同一用户的长期行为序列预测其短期行为序列，采用双塔 pairwise 训练，样本是三元组 <code>&lt;LSA, SSA, SSB&gt;</code>，其中 LSA、SSA 分别是 A 用户的长、短序列，SSB 是 B 的短序列。</p>
+<p>DIN 内部用 Attention 把 target 与用户行为序列对齐，笔记里整理了 target 与 behavior 三种交互方式的区别：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>核心目的</th>
+<th>适用场景</th>
+<th>优缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点积</td>
+<td>全局相似性度量</td>
+<td>召回、快速匹配</td>
+<td>高效，但缺乏非线性表达，无法捕捉局部差异</td>
+</tr>
+<tr>
+<td>相加</td>
+<td>特征互补与非线性组合</td>
+<td>多模态融合、位置编码</td>
+<td>增强信息交互，但可能引入冗余</td>
+</tr>
+<tr>
+<td>相减</td>
+<td>差异捕捉与对比学习</td>
+<td>异常检测、负样本挖掘</td>
+<td>突出差异，但可能丢失方向信息</td>
+</tr>
+</tbody></table>
+<p>DIN 的 Attention 与 Transformer 的 Self-Attention 也不同：前者关注范围是与目标相关的局部行为，Query 是目标物品、Key&#x2F;Value 来自用户历史序列，用 Dice 等激活函数做动态权重，位置信息靠序列顺序隐式学习;后者是所有位置平等参与的全局依赖，Q&#x2F;K&#x2F;V 均来自同一序列，用缩放点积注意力并显式加位置编码。Transformer 并行高效但复杂度随序列长度平方增长、缺乏针对性;DIN 能动态聚焦但推理时要为每个目标单独算权重、延迟高，且行为序列稀疏或噪声大时动态激活会失效。</p>
+<p>对照来看，FM&#x2F;FFM&#x2F;DCN 这条线解决的是”特征之间怎么交叉”，DIN&#x2F;SIM 这条线解决的是”用户行为序列怎么被目标 item 激活并压缩成兴趣表示”:前者是静态特征组合，后者是随 target 变化的动态表示。这也是 Wide&amp;Deep 之后，精排模型普遍同时保留交叉模块与序列模块的原因。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="category-chain-item">推荐系统</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/%E7%B2%97%E6%8E%92/" class="print-no-link">#粗排</a>
+      
+        <a href="/PresonalWeb/tags/%E7%B2%BE%E6%8E%92/" class="print-no-link">#精排</a>
+      
+        <a href="/PresonalWeb/tags/CTR/" class="print-no-link">#CTR</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>粗排与精排：从双塔到 CTR 经典模型</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/coarse-fine-ranking/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/feature-engineering-embedding/" title="推荐系统特征工程与 Embedding">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">推荐系统特征工程与 Embedding</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/recall-strategies/" title="召回阶段：协同过滤、双塔、负样本与图召回">
+                        <span class="hidden-mobile">召回阶段：协同过滤、双塔、负样本与图召回</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,767 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="KNN 与 SVM 是两种思路迥异的经典分类器：前者基于实例、靠邻居投票；后者基于间隔最大化、靠少数支持向量定边界。本文整理笔记中关于二者的高频考点。 一、KNN（K 近邻）核心思想与步骤KNN 是一种用于分类和回归的非参数统计方法，采用向量空间模型：”相同类别的案例彼此相似度高”，因此可通过计算与已知类别案例的相似度来评估未知案例的类别。在 KNN 分类中，一个对象的分类由其邻居的”多数表决”确">
+<meta property="og:type" content="article">
+<meta property="og:title" content="经典模型（二）：KNN 与 SVM">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-knn-svm/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="KNN 与 SVM 是两种思路迥异的经典分类器：前者基于实例、靠邻居投票；后者基于间隔最大化、靠少数支持向量定边界。本文整理笔记中关于二者的高频考点。 一、KNN（K 近邻）核心思想与步骤KNN 是一种用于分类和回归的非参数统计方法，采用向量空间模型：”相同类别的案例彼此相似度高”，因此可通过计算与已知类别案例的相似度来评估未知案例的类别。在 KNN 分类中，一个对象的分类由其邻居的”多数表决”确">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:10:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.199Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="KNN">
+<meta property="article:tag" content="SVM">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>经典模型（二）：KNN 与 SVM - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="经典模型（二）：KNN 与 SVM"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:10" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">经典模型（二）：KNN 与 SVM</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>KNN 与 SVM 是两种思路迥异的经典分类器：前者基于实例、靠邻居投票；后者基于间隔最大化、靠少数支持向量定边界。本文整理笔记中关于二者的高频考点。</p>
+<h2 id="一、KNN（K-近邻）"><a href="#一、KNN（K-近邻）" class="headerlink" title="一、KNN（K 近邻）"></a>一、KNN（K 近邻）</h2><h3 id="核心思想与步骤"><a href="#核心思想与步骤" class="headerlink" title="核心思想与步骤"></a>核心思想与步骤</h3><p>KNN 是一种用于分类和回归的非参数统计方法，采用向量空间模型：”相同类别的案例彼此相似度高”，因此可通过计算与已知类别案例的相似度来评估未知案例的类别。在 KNN 分类中，<strong>一个对象的分类由其邻居的”多数表决”确定</strong>——K 个最近邻居中最常见的分类决定了它的类别。</p>
+<p>最近邻算法对噪声数据过于敏感（个别点就能决定结果），KNN 通过把周边多个最近样本纳入决策来解决这个问题，是最近邻算法的延伸。它也是<strong>基于实例的惰性学习</strong>：训练阶段只是把数据保存下来，训练时间开销为 0，把计算推迟到分类时。</p>
+<p>对未知类别点依次执行：</p>
+<ol>
+<li>计算已知类别数据集中的点与当前点的距离；</li>
+<li>按距离递增排序；</li>
+<li>选取距离最小的 K 个点；</li>
+<li>确定前 K 个点所在类别的出现频率；</li>
+<li>返回出现频率最高的类别作为预测分类。</li>
+</ol>
+<p>完整流程还包括收集数据、准备数据（距离计算所需的数值型结构化数据）、分析数据、测试算法计算错误率、使用算法。K 一般不大于 20，二元分类时取奇数有助于避免平票。</p>
+<h3 id="K-值的影响"><a href="#K-值的影响" class="headerlink" title="K 值的影响"></a>K 值的影响</h3><table>
+<thead>
+<tr>
+<th>K 取值</th>
+<th>模型状态</th>
+<th>误差表现</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>过小</td>
+<td>模型复杂，易过拟合</td>
+<td>近似误差减小、估计误差增大</td>
+<td>受噪声和异常点影响大</td>
+</tr>
+<tr>
+<td>过大</td>
+<td>模型简单，易欠拟合</td>
+<td>估计误差减小、近似误差增大</td>
+<td>类别界限模糊，对数据不平衡敏感</td>
+</tr>
+</tbody></table>
+<p>实际应用中一般采用较小的 K 值，并通过交叉选取最优 K（如自助法）。较大的 K 能减小噪声影响，但会让类别间界限变模糊。</p>
+<h3 id="距离度量与归一化"><a href="#距离度量与归一化" class="headerlink" title="距离度量与归一化"></a>距离度量与归一化</h3><p>KNN 依赖空间中相近的点做类别判断，<strong>距离度量标准非常重要</strong>，对很多算法（如聚类）也是核心要素。若特征量纲差异大，某些特征会在距离计算中占主导，严重影响准确性；欧氏距离在数据范围很大时还可能数值溢出。因此 <strong>KNN 通常需要做特征归一化</strong>：既避免单特征主导，也防止溢出。</p>
+<p>原始 KNN 只统计近邻各类别数量而忽略距离，改进方法是引入<strong>距离权重</strong>（如距离倒数），让更近的样本贡献更大。</p>
+<h3 id="如何加速"><a href="#如何加速" class="headerlink" title="如何加速"></a>如何加速</h3><ul>
+<li><strong>KD 树</strong>：组织 k 维空间点的二叉树，适合低维（通常 20 维以下）。构建复杂度 O(n log n)，查找平均 O(log n)，高维效果较差。</li>
+<li><strong>球树</strong>：用超球体组织数据的分层树结构，节点表示空间中的超球体，在高维数据中构建与查询效率优于 KD 树。</li>
+<li><strong>LSH（局部敏感哈希）</strong>：近似最近邻搜索，把数据点投影到低维，用哈希函数把相似点映射到同一桶中。</li>
+<li><strong>其他</strong>：先做 K-means 聚类再在所属簇内搜索；用 PCA &#x2F; t-SNE 降维后再检索。</li>
+</ul>
+<h3 id="优缺点与不平衡处理"><a href="#优缺点与不平衡处理" class="headerlink" title="优缺点与不平衡处理"></a>优缺点与不平衡处理</h3><p><strong>优点</strong>：简单直观、易实现；无需显式训练；对异常值不敏感（基于邻居投票）；精度高、无数据输入假定。<br><strong>缺点</strong>：计算复杂度和内存消耗高（需存储全部样本）；K 值必须事先指定；对样本库容量依赖强；高维下遭遇<strong>维度灾难</strong>（空间指数增长、数据稀疏、距离不可靠），特征相关与冗余还会增加负担。</p>
+<p><strong>不平衡数据处理</strong>：① 重采样——欠采样多数类或过采样（复制&#x2F;合成）少数类；② 距离权重——让近邻贡献更大；③ 阈值调整——让决策偏向少数类。缺失值可删除样本、用均值&#x2F;中位数&#x2F;众数填充，或在计算距离时对缺失特征赋予较低权重。</p>
+<h2 id="二、SVM（支持向量机）"><a href="#二、SVM（支持向量机）" class="headerlink" title="二、SVM（支持向量机）"></a>二、SVM（支持向量机）</h2><h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：</p>
+<ul>
+<li>可处理高维数据：最终决策函数只由少数支持向量确定，计算复杂性取决于支持向量数目而非样本空间维数，某种程度上避免了”维数灾难”；</li>
+<li>泛化能力强：最大化分类间隔，对新样本错误率低，对异常值不敏感；</li>
+<li>可灵活选择线性核、多项式核、高斯核等，适配不同数据；</li>
+<li>少数支持向量决定结果，节省存储空间；</li>
+<li>是凸优化问题，解一定全局最优而非局部最优，理论基础完善，不像神经网络更像黑盒。</li>
+</ul>
+<p><strong>缺点</strong>：大规模数据训练时间很长；参数调节复杂；传统 SVM 只适用于二分类，多分类需 One-vs-All 或 One-vs-One 扩展；对缺失数据敏感；样本不均衡会影响效果。</p>
+<h3 id="原始问题与对偶问题"><a href="#原始问题与对偶问题" class="headerlink" title="原始问题与对偶问题"></a>原始问题与对偶问题</h3><p>把求解 SVM 的原始问题转为对偶问题，原因有二：</p>
+<ol>
+<li><strong>更易求解</strong>——把目标函数和约束全部融入拉格朗日函数，通过它寻找最优点；</li>
+<li><strong>自然引入核函数</strong>——从而推广到非线性分类问题。</li>
+</ol>
+<h3 id="支持向量"><a href="#支持向量" class="headerlink" title="支持向量"></a>支持向量</h3><p>支持向量是训练过程中<strong>位于最大间隔边界上的样本点</strong>。它们是离决策边界最近的样本，决定了边界的位置与形状，起到”支持”和”决策”作用。正因为只由这些点定边界，SVM 对非支持向量上的噪声不敏感。</p>
+<h3 id="松弛变量与惩罚因子-C"><a href="#松弛变量与惩罚因子-C" class="headerlink" title="松弛变量与惩罚因子 C"></a>松弛变量与惩罚因子 C</h3><p>处理过拟合&#x2F;异常点的手段有：引入松弛变量、加入正则化项、合理使用核函数。SVM 是<strong>自带 L2 正则项</strong>的分类器，防过拟合的关键在于调整软间隔松弛变量的惩罚因子 C：<strong>C 越大越不能容忍错分，C 趋于无穷大时退化为硬间隔分类器</strong>。</p>
+<h3 id="核函数"><a href="#核函数" class="headerlink" title="核函数"></a>核函数</h3><p>SVM 可根据数据特点选择不同核函数（线性核、多项式核、高斯核等）。高维下若核函数过于复杂仍会带来问题——核矩阵（所有数据点对的核函数值）计算非常昂贵。对策包括特征选择&#x2F;降维、选择合适核函数避免过度复杂化、增加训练样本减少过拟合风险。</p>
+<h3 id="为什么用-Hinge-Loss"><a href="#为什么用-Hinge-Loss" class="headerlink" title="为什么用 Hinge Loss"></a>为什么用 Hinge Loss</h3><ul>
+<li><strong>间隔最大化</strong>：当 <code>y_i f(x_i) ≥ 1</code>（正确分类且离边界足够远）时损失为 0，鼓励模型不仅分对还要尽量远离边界，从而最大化间隔；</li>
+<li><strong>惩罚错分</strong>：当 <code>y_i f(x_i) &lt; 1</code> 时对样本施加惩罚；</li>
+<li><strong>凸优化</strong>：Hinge Loss 是凸函数，使 SVM 优化问题成为凸优化问题，有唯一全局最优解，训练稳定且可收敛。</li>
+</ul>
+<h3 id="缺失值与样本不均衡"><a href="#缺失值与样本不均衡" class="headerlink" title="缺失值与样本不均衡"></a>缺失值与样本不均衡</h3><ul>
+<li><strong>缺失值敏感</strong>：分类效果与支持向量点有关。若缺失值不是支持向量影响不大；若恰好是支持向量，则会极大影响模型效果。</li>
+<li><strong>样本不均衡</strong>：会有影响——样本少的类别分布不够广，分类超平面会靠近样本少的类别。解决：对多数类与少数类采用不同惩罚因子；或进行采样预处理（上采样增加少数类、下采样减少多数类）。</li>
+</ul>
+<h3 id="LR-与-SVM-的联系与区别"><a href="#LR-与-SVM-的联系与区别" class="headerlink" title="LR 与 SVM 的联系与区别"></a>LR 与 SVM 的联系与区别</h3><p><strong>联系</strong>：都是监督学习的分类算法；二分类下逻辑回归与线性核 SVM 都是线性分类器，学习线性决策边界；都提供对分类结果的解释（特征权重或支持向量重要性）；都是判别式模型。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>逻辑回归</th>
+<th>SVM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>决策边界</td>
+<td>Sigmoid 把线性输出转成概率；可借助特征映射&#x2F;核技巧得到非线性边界</td>
+<td>最大化间隔选择边界，通常线性，可通过核函数处理非线性</td>
+</tr>
+<tr>
+<td>目标函数</td>
+<td>对数似然损失，最大化似然拟合模型</td>
+<td>最小化结构风险（经验误差 + 正则化项）</td>
+</tr>
+<tr>
+<td>噪声与异常值</td>
+<td>似然用到所有样本，较敏感</td>
+<td>由支持向量定义边界，对噪声不敏感</td>
+</tr>
+<tr>
+<td>多分类</td>
+<td>可直接用 One-vs-All</td>
+<td>原始为二分类，需 One-vs-All &#x2F; One-vs-One 扩展</td>
+</tr>
+<tr>
+<td>关注样本</td>
+<td>考虑所有点</td>
+<td>只考虑分界面附近的少数点</td>
+</tr>
+</tbody></table>
+<p>二者在损失函数和样本利用方式上的差异，决定了各自适用的场景。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/" class="category-chain-item">机器学习基础</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/PresonalWeb/tags/KNN/" class="print-no-link">#KNN</a>
+      
+        <a href="/PresonalWeb/tags/SVM/" class="print-no-link">#SVM</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>经典模型（二）：KNN 与 SVM</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-knn-svm/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-ensemble-models/" title="集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/" title="经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯">
+                        <span class="hidden-mobile">经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

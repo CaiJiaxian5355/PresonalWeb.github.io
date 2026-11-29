@@ -1,0 +1,778 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="信息论为机器学习提供了度量”不确定性”的语言，而模型评估与过拟合则决定了我们能否把这种不确定性转化为可靠的预测能力。本文按这几条主线，把笔记中的基础概念串起来。 一、信息论：从熵到互信息熵与自信息熵（Entropy）最初由克劳休斯于 1854 年提出，用于度量体系的混乱程度。热力学第二定律的熵增原理指出：在孤立系统中，体系总是自发向混乱度增大的方向变化。熵越大，表征随机变量的不确定度越大，其含有的">
+<meta property="og:type" content="article">
+<meta property="og:title" content="机器学习基础：信息论、模型评估与过拟合">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="信息论为机器学习提供了度量”不确定性”的语言，而模型评估与过拟合则决定了我们能否把这种不确定性转化为可靠的预测能力。本文按这几条主线，把笔记中的基础概念串起来。 一、信息论：从熵到互信息熵与自信息熵（Entropy）最初由克劳休斯于 1854 年提出，用于度量体系的混乱程度。热力学第二定律的熵增原理指出：在孤立系统中，体系总是自发向混乱度增大的方向变化。熵越大，表征随机变量的不确定度越大，其含有的">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.164Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="信息论">
+<meta property="article:tag" content="模型评估">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>机器学习基础：信息论、模型评估与过拟合 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="机器学习基础：信息论、模型评估与过拟合"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:00" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          24 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">机器学习基础：信息论、模型评估与过拟合</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>信息论为机器学习提供了度量”不确定性”的语言，而模型评估与过拟合则决定了我们能否把这种不确定性转化为可靠的预测能力。本文按这几条主线，把笔记中的基础概念串起来。</p>
+<h2 id="一、信息论：从熵到互信息"><a href="#一、信息论：从熵到互信息" class="headerlink" title="一、信息论：从熵到互信息"></a>一、信息论：从熵到互信息</h2><h3 id="熵与自信息"><a href="#熵与自信息" class="headerlink" title="熵与自信息"></a>熵与自信息</h3><p>熵（Entropy）最初由克劳休斯于 1854 年提出，用于度量体系的混乱程度。热力学第二定律的熵增原理指出：在孤立系统中，体系总是自发向混乱度增大的方向变化。<strong>熵越大，表征随机变量的不确定度越大，其含有的信息量越多。</strong></p>
+<p>生活中极少发生的事情最容易引起关注，而经常发生的事情不会引起注意——吃瓜群众从不会关心”明天太阳会不会东边升起”。也就是说，<strong>信息量的多少与事件发生概率的大小成反比</strong>。对于已发生的事件 i，其提供的信息量为：</p>
+<p><code>I(p_i) = -log(p_i)</code></p>
+<p>这个式子的前提是：概率越大信息量越小；信息量应该大于等于零。通常采用底数为 2（物理上常用 e，数学计算常用 10，计算机相关常用 2），负号保证信息量不为负。</p>
+<h3 id="信息熵（香农熵）"><a href="#信息熵（香农熵）" class="headerlink" title="信息熵（香农熵）"></a>信息熵（香农熵）</h3><p>在机器学习领域，我们提到的熵默认都是信息熵。<code>H(x)</code> 表示消除这个事件不确定性所需要的统计信息量，即信息熵。其公式是各情况信息量的数学期望：</p>
+<p><code>H(X) = -∑_i P(x_i) log P(x_i)</code></p>
+<p>它有如下性质：</p>
+<ul>
+<li>若事件 x 的所有 n 个状态发生概率都一致（均为 1&#x2F;n），则信息熵有极大值；</li>
+<li>对于两个相互独立的事件，它们的信息熵是可加的；</li>
+<li>加入发生概率为 0 的结果并不会有影响；</li>
+<li>不确定性的度量应该是连续的；</li>
+<li>具有更多可能结果的均匀分布有更大的不确定性（”均匀分布熵最大”是相对同一事件而言，不同事件结果数量越多熵也越大）。</li>
+</ul>
+<p>这就意味着，<strong>在决策树算法的计算中，用熵来计算是有短板的</strong>（偏向取值较多的属性），后文 C4.5 采用信息增益比正是对此的改进。</p>
+<h3 id="联合熵与条件熵"><a href="#联合熵与条件熵" class="headerlink" title="联合熵与条件熵"></a>联合熵与条件熵</h3><p>上面考虑的是单个事件，若两个事件同时发生（例如同时抛两枚硬币），就要用联合熵。两个离散随机变量 X、Y 的联合概率分布为 p(X,Y)，则：</p>
+<p><code>H(X, Y) = -∑_x ∑_y p(x, y) log p(x, y)</code></p>
+<p>同时抛两枚硬币有正正、正反、反正、反反四种结果，联合概率均为 1&#x2F;4，每项自信息量为 -log(1&#x2F;4)，代入后 <code>H(X,Y) = 2</code>。</p>
+<p>信息熵代表随机变量的复杂度，条件熵代表在某个条件下随机变量的复杂度，即已知 X 时 Y 的不确定性，定义为条件分布的熵对 X 的数学期望：</p>
+<p><code>H(Y|X) = -∑_(x,y) p(x, y) log p(y|x)</code></p>
+<p>条件熵与联合熵的公式只在 log 项上不同，关系为 <code>H(Y|X) = H(X, Y) - H(X)</code>。展开如下：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">H</span><span class="hljs-params">(Y|X)</span></span> = -∑ <span class="hljs-selector-tag">p</span>(<span class="hljs-attribute">x</span>,y) log[<span class="hljs-built_in">p</span>(x,y)/<span class="hljs-built_in">p</span>(x)]<br>       = -∑ <span class="hljs-selector-tag">p</span>(<span class="hljs-attribute">x</span>,y) log <span class="hljs-built_in">p</span>(x,y) + ∑ <span class="hljs-built_in">p</span>(x,y) log <span class="hljs-built_in">p</span>(x)<br>       = <span class="hljs-built_in">H</span>(X,Y) - <span class="hljs-built_in">H</span>(X)<br></code></pre></td></tr></table></figure>
+
+<h3 id="信息增益与信息增益比"><a href="#信息增益与信息增益比" class="headerlink" title="信息增益与信息增益比"></a>信息增益与信息增益比</h3><ul>
+<li><strong>信息增益 &#x3D; 信息熵 − 条件熵</strong>，代表在某一条件下信息复杂度（不确定性）减少的程度。</li>
+<li><strong>信息增益比 &#x3D; (信息熵 − 条件熵) &#x2F; 结果数</strong>，比如骰子有 6 个面，摇骰子的结果数就是 6。</li>
+</ul>
+<h3 id="交叉熵、KL-散度与互信息"><a href="#交叉熵、KL-散度与互信息" class="headerlink" title="交叉熵、KL 散度与互信息"></a>交叉熵、KL 散度与互信息</h3><p><strong>交叉熵</strong>用来比较两个概率分布 p 和 q，衡量在真实分布下使用非真实分布制定的策略能够消除系统不确定性的大小：</p>
+<p><code>H(p, q) = ∑_x p(x) log(1/q(x)) = -∑_x p(x) log q(x)</code></p>
+<p>其中 p(x) 是真实分布概率，q(x) 是非真实（假设）分布概率。与信息熵相比，唯一不同是 log 里的概率由 p(x) 换成了 q(x)：交叉熵计算的不是 <code>log(p)</code> 在 p 下的期望，而是 <code>log(q)</code> 在 p 下的期望。若假设分布与真实分布一致，则<strong>交叉熵 &#x3D; 信息熵</strong>。它也可推广到连续域：<code>H(p,q) = -∫ p(x) log q(x) dx</code>。</p>
+<p>**相对熵（KL 散度 &#x2F; KL 距离）**衡量用后验分布 q 近似先验分布 p 时造成的信息损失，直白说就是衡量不同策略之间的差异性：</p>
+<p><code>D(p||q) = ∑_&#123;x∈X&#125; p(x) log[p(x)/q(x)] = H(p, q) − H(p)</code></p>
+<p>即<strong>相对熵 &#x3D; 某策略的交叉熵 − 信息熵</strong>。它衡量 q 拟合 p 过程中的信息损耗，损耗越少拟合越好。需要注意：尽管直觉上它是个距离函数，但<strong>KL 散度不是真正的度量</strong>，因为不满足对称性——<code>D_KL(P||Q) ≠ D_KL(Q||P)</code>；不过恒有 <code>D(p||q) ≥ 0</code>。</p>
+<p><strong>互信息</strong>用来表示两个变量 X 与 Y 之间是否有关系以及关系的强弱：</p>
+<p><code>I(X, Y) = ∑_(x,y) p(x,y) log[p(x,y)/(p(x)p(y))]</code></p>
+<p>计算可得，互信息就是信息熵与条件熵之差：<code>I(X,Y) = H(X) − H(X|Y) = H(X) + H(Y) − H(X,Y)</code>。</p>
+<h2 id="二、三种学习范式"><a href="#二、三种学习范式" class="headerlink" title="二、三种学习范式"></a>二、三种学习范式</h2><ul>
+<li><strong>监督学习</strong>（Supervised Learning）：训练集有标记信息，学习方式有分类和回归。从给定训练集中学出一个函数，新数据到来时据此预测结果，训练集中的目标由人标注。</li>
+<li><strong>无监督学习</strong>（Unsupervised Learning）：训练集没有标记信息，学习方式有聚类和降维，常见算法有生成对抗网络（GAN）、聚类。</li>
+<li><strong>强化学习</strong>（Reinforcement Learning）：有延迟和稀疏的反馈标签。通过观察来学习做出何种动作，每个动作都会对环境有所影响，学习对象根据观察到的环境反馈做出判断。</li>
+</ul>
+<p><strong>泛化能力</strong>指学得模型适用于新样本的能力，一般训练样本越大，越有可能获得强泛化能力的模型。按输出值不同，分类问题输出离散值（如垃圾邮件&#x2F;正常邮件），回归问题输出连续值（如房价）；分类又可细分为二分类、多类分类和多标签分类。</p>
+<h2 id="三、模型评估：从经验误差到性能指标"><a href="#三、模型评估：从经验误差到性能指标" class="headerlink" title="三、模型评估：从经验误差到性能指标"></a>三、模型评估：从经验误差到性能指标</h2><h3 id="训练集、测试集与经验误差"><a href="#训练集、测试集与经验误差" class="headerlink" title="训练集、测试集与经验误差"></a>训练集、测试集与经验误差</h3><p><strong>训练集</strong>通过数据让模型确定拟合曲线的参数，<strong>测试集</strong>用于测试已训练好模型的精确度。模型在训练集上的误差称为<strong>经验误差</strong>（Empirical Error），但经验误差并不是越小越好——我们更希望在新数据上也有好的预估结果。</p>
+<h3 id="常用评估指标"><a href="#常用评估指标" class="headerlink" title="常用评估指标"></a>常用评估指标</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>公式与含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>错误率</td>
+<td>分类错误样本数 &#x2F; 样本总数</td>
+</tr>
+<tr>
+<td>准确率 Accuracy</td>
+<td><code>(TN+TP)/(TN+FN+TP+FP)</code>，正确&#x2F;总数</td>
+</tr>
+<tr>
+<td>查准率 Precision</td>
+<td><code>TP/(TP+FP)</code>，预测为正中真正正确的比例</td>
+</tr>
+<tr>
+<td>查全率 Recall</td>
+<td><code>TP/(TP+FN) = TP/P</code>，真正正样本被预测正确的比例</td>
+</tr>
+<tr>
+<td>F-score</td>
+<td><code>F_α = (1+α²)·P·R/(α²·P+R)</code>，α&gt;1 查全率影响更大，α&lt;1 查准率影响更大，α&#x3D;1 即 F1</td>
+</tr>
+<tr>
+<td>P-R 曲线</td>
+<td>纵轴查准率，横轴查全率</td>
+</tr>
+</tbody></table>
+<p>混淆矩阵中，<strong>假阳性率</strong>是负样本中被预测为正的样本比例，<strong>真阳性率</strong>是正样本中被预测为正的样本比例。</p>
+<h3 id="ROC-曲线与-AUC"><a href="#ROC-曲线与-AUC" class="headerlink" title="ROC 曲线与 AUC"></a>ROC 曲线与 AUC</h3><p>很多学习器会为测试样本输出实值或概率预测，再与分类阈值比较：大于阈值为正类，反之为负类。改变阈值相当于在排序中移动”截断点”，因此排序质量本身就体现了学习器在不同任务下的<strong>期望泛化性能</strong>。</p>
+<p>ROC（Receiver Operating Characteristic，受试者工作特征曲线）正是从这一角度评估泛化性能：纵轴是真正例率 <code>TPR = TP/P</code>，横轴是假正例率 <code>FPR = FP/N</code>。绘制时改变不同阈值得到不同的 (FPR, TPR) 点，再连成曲线。我们希望 TP 尽可能大、FP 尽可能小，因此<strong>曲线越靠近左上角越好</strong>。</p>
+<p>**AUC（Area Under ROC Curve）**是 ROC 曲线下的面积，代表样本预测的排序质量。从较高角度看，高 AUC 意味着模型在尽可能多地识别异常用户的同时，对正常用户仍保持较低误判率。AUC 也等于随机抽取一个正样本和一个负样本时，正样本预测值大于负样本的概率；它对正负样本比例不敏感，因此比 PR 曲线更稳健。多分类时可用宏观 AUC（逐类做二分类求 AUC 再汇总）或微观 AUC。</p>
+<h2 id="四、过拟合、欠拟合与应对"><a href="#四、过拟合、欠拟合与应对" class="headerlink" title="四、过拟合、欠拟合与应对"></a>四、过拟合、欠拟合与应对</h2><h3 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h3><ul>
+<li><strong>过拟合</strong>（overfitting）：模型在训练集上表现很好，但在交叉验证集&#x2F;测试集上表现一般，对未知样本预测能力差、泛化能力弱，通常源于模型复杂度过大。拟合曲线的”抖动”——不规则、不光滑——就是过拟合的表现，模型太努力地学习当前样本，甚至把它们”记”了下来。</li>
+<li><strong>欠拟合</strong>（underfitting）：模型未能充分学习数据规律，例如拟合曲线只能正确分类部分样本，分类精度低。</li>
+</ul>
+<h3 id="防止过拟合的常用方法"><a href="#防止过拟合的常用方法" class="headerlink" title="防止过拟合的常用方法"></a>防止过拟合的常用方法</h3><p>笔记中总结的手段有：<strong>Early Stopping、数据集扩增（Data Augmentation）、正则化、Dropout、交叉验证</strong>。</p>
+<ul>
+<li><strong>数据集扩增</strong>：得到更多符合要求的数据，与已有数据独立同分布或近似独立同分布。常见做法有：从数据源头采集更多数据、复制原有数据并加上随机噪声、重采样、根据当前数据集估计分布参数再用该分布产生更多数据。</li>
+<li><strong>Dropout</strong>：通过修改神经网络本身结构实现，训练时随机失活一部分神经元。</li>
+<li><strong>正则化</strong>：在目标函数后添加正则化项，约束参数搜索空间，保证决策边界不会剧烈抖动。</li>
+<li><strong>Early Stopping &#x2F; 交叉验证</strong>：在训练过程中监控验证集表现并及时停止或用多折划分评估模型。</li>
+</ul>
+<h3 id="L1-与-L2-正则化"><a href="#L1-与-L2-正则化" class="headerlink" title="L1 与 L2 正则化"></a>L1 与 L2 正则化</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>L1 正则化</th>
+<th>L2 正则化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心效果</td>
+<td>让参数变稀疏</td>
+<td>让参数趋近于 0</td>
+</tr>
+<tr>
+<td>几何解释</td>
+<td>解空间是菱形，目标函数更容易与其相交在坐标轴上</td>
+<td>解空间是球型，通常不相交于坐标轴</td>
+</tr>
+<tr>
+<td>先验假设</td>
+<td>假设参数服从 Laplace 分布</td>
+<td>假设参数服从正态分布</td>
+</tr>
+</tbody></table>
+<p>以逻辑回归为例，在对数损失上叠加 L2 正则项后：</p>
+<p><code>J(θ) = (1/m)∑[-y⁽ⁱ⁾log h_θ(x⁽ⁱ⁾) − (1−y⁽ⁱ⁾)log(1−h_θ(x⁽ⁱ⁾))] + (λ/2m)∑θ_j²</code></p>
+<p>其中 λ 是正则化系数，表示惩罚程度。λ 越大，为使 J(θ) 小，参数 θ 的绝对值就得越小，对应越光滑简单的函数，也就越不易过拟合；依然可以用梯度下降对加正则项后的损失函数进行优化。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/" class="category-chain-item">机器学习基础</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/PresonalWeb/tags/%E4%BF%A1%E6%81%AF%E8%AE%BA/" class="print-no-link">#信息论</a>
+      
+        <a href="/PresonalWeb/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/" class="print-no-link">#模型评估</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>机器学习基础：信息论、模型评估与过拟合</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-info-theory-and-evaluation/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-linear-logistic-tree-bayes/" title="经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">经典模型（一）：线性回归、逻辑回归、决策树与朴素贝叶斯</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2025/01/19/%E6%B7%BB%E5%8A%A0cmd%E5%88%B0%E9%BC%A0%E6%A0%87%E5%8F%B3%E9%94%AE/" title="添加CMD到鼠标右键">
+                        <span class="hidden-mobile">添加CMD到鼠标右键</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,684 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="FM（Factorization Machine，因子分解机）主要解决数据稀疏情况下特征两两组合的问题。笔记来自一份面试总结，参考了 Factorization Machines 原论文;原 PDF 中的公式以图片形式给出，本文只写可确认的文字结论与结构，不臆造公式细节。 一、二阶交叉与多项式核 SVM 的泛化困境如果只考虑二阶交叉特征，这种组合的使用方式其实和多项式核 SVM 是等价的。但多项式">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FM 模型：稀疏场景下的特征交叉">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/fm-model/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="FM（Factorization Machine，因子分解机）主要解决数据稀疏情况下特征两两组合的问题。笔记来自一份面试总结，参考了 Factorization Machines 原论文;原 PDF 中的公式以图片形式给出，本文只写可确认的文字结论与结构，不臆造公式细节。 一、二阶交叉与多项式核 SVM 的泛化困境如果只考虑二阶交叉特征，这种组合的使用方式其实和多项式核 SVM 是等价的。但多项式">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:05:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.375Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="CTR">
+<meta property="article:tag" content="FM">
+<meta property="article:tag" content="特征交叉">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>FM 模型：稀疏场景下的特征交叉 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="FM 模型：稀疏场景下的特征交叉"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:05" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">FM 模型：稀疏场景下的特征交叉</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>FM（Factorization Machine，因子分解机）主要解决数据稀疏情况下特征两两组合的问题。笔记来自一份面试总结，参考了 Factorization Machines 原论文;原 PDF 中的公式以图片形式给出，本文只写可确认的文字结论与结构，不臆造公式细节。</p>
+<h2 id="一、二阶交叉与多项式核-SVM-的泛化困境"><a href="#一、二阶交叉与多项式核-SVM-的泛化困境" class="headerlink" title="一、二阶交叉与多项式核 SVM 的泛化困境"></a>一、二阶交叉与多项式核 SVM 的泛化困境</h2><p>如果只考虑二阶交叉特征，这种组合的使用方式其实和多项式核 SVM 是等价的。但多项式核 SVM 有一个潜在问题：它对组合特征建模的泛化能力比较弱，因为每一个二阶交叉特征都配备了一个超参数。在 CTR 预估和推荐排序这类场景里，最大特点就是特征的大规模稀疏，这个毛病尤其突出——大量交叉组合在训练集里几乎没出现过，对应的参数根本学不到。</p>
+<p>具体地说，用户 ID、物品 ID、品类、上下文等字段经过 One-Hot 后维度极高，两两组合是 n² 级别，而绝大多数组合在训练样本中从未共现。给每个组合配一个独立参数，等于让绝大多数参数永远得不到更新;即便加正则化，也很难从极少的共现样本里学出可靠权重。这就是”大规模稀疏”与”全参数化交叉”之间的根本矛盾。</p>
+<h2 id="二、FM-的核心改造：用隐向量内积做组合权重"><a href="#二、FM-的核心改造：用隐向量内积做组合权重" class="headerlink" title="二、FM 的核心改造：用隐向量内积做组合权重"></a>二、FM 的核心改造：用隐向量内积做组合权重</h2><p>FM 同样直接引入任意两个特征的二阶组合，但与 SVM 最大的不同在于组合权重的计算方法：FM 对每个特征学习一个大小为 k 的一维向量（隐向量），于是两个特征 x_i 与 x_j 的组合权重用它们对应向量 v_i 与 v_j 的内积 <code>&lt;v_i, v_j&gt;</code> 来表示。这本质上是在对特征做 embedding 化表征。</p>
+<p>关键在于：这里的 embedding 并不依赖某个特定特征组合是否出现过。只要特征 x_i 和其它任意特征组合出现过，它就能学到自己对应的 embedding 向量。这正是 FM 泛化能力强的根本原因——相比 LR 中”训练集没出现 x_i 与 x_j 的交叉，w_ij 就只能是 0”，FM 用 v_i·v_j 替代 w_ij，即便该组合从未共现也能给出合理的权重估计。</p>
+<p>举个直观的例子：某用户看过科幻题材，训练集里”科幻”与”太空”的直接组合很少，但”科幻”与”未来”、”太空”与”探索”各自都出现过。FM 能分别学到这几个特征的 embedding，于是即使”科幻×太空”从未共现，也能用两个隐向量的内积给出一个非零且合理的权重;而全参数化的交叉模型里，这个权重只能停在零或先验值上。泛化正是这样”借”来的。</p>
+<h2 id="三、模型公式结构"><a href="#三、模型公式结构" class="headerlink" title="三、模型公式结构"></a>三、模型公式结构</h2><p>按笔记可以确认的结构是：模型前两项可看作一个线性回归，最后一项是特征交叉项;要学习的参数主要包括 w0、w_i、v_i 三大类。由此，FM 不仅能处理离散稀疏特征，也能处理连续特征。</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-function"><span class="hljs-title">y</span><span class="hljs-params">(x)</span></span> = w0 + Σ_i w_i·x_i + Σ_&#123;i&lt;j&#125; &lt;v_i, v_j&gt;·x_i·x_j<br></code></pre></td></tr></table></figure>
+
+<p>其中交叉项可改写为便于计算的形式，笔记中的手撕实现正是这么写的：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs python">interaction = <span class="hljs-number">0.5</span> * np.<span class="hljs-built_in">sum</span>(<br>    (np.dot(xi, V) ** <span class="hljs-number">2</span>) - np.dot(xi ** <span class="hljs-number">2</span>, V ** <span class="hljs-number">2</span>)<br>)<br></code></pre></td></tr></table></figure>
+
+<p>即 <code>0.5 × [ (Σ_i x_i·v_i)² − Σ_i x_i²·v_i² ]</code>，其中每个 v_i 是 k 维隐向量。这一步变换不依赖特征是否共现，是后续复杂度优化的基础。</p>
+<h2 id="四、复杂度：从-O-kn²-降到-O-kn"><a href="#四、复杂度：从-O-kn²-降到-O-kn" class="headerlink" title="四、复杂度：从 O(kn²) 降到 O(kn)"></a>四、复杂度：从 O(kn²) 降到 O(kn)</h2><p>朴素计算所有两两组合的复杂度是 O(kn²)（n 个特征、k 维隐向量）。经过上述化简后，交叉项只需对 n 个特征各算一次 k 维向量的平方与和，复杂度降为 O(kn)。这一步是 FM 能在大规模稀疏特征上实用的关键——笔记也把它称为”计算复杂度如何从 O(kn²) 到 O(kn) 的关键”。</p>
+<p>相比 LR，FM 的优势可总结为三点：自动交叉二阶特征;用隐向量替代二阶交叉权重，解决交叉特征太稀疏、受训机会少的问题，把 n² 参数量降到 nk、减小过拟合;更具扩展性，未共现的组合也能被表示。代价是扩展到三阶时参数量容易爆炸。</p>
+<h2 id="五、损失函数"><a href="#五、损失函数" class="headerlink" title="五、损失函数"></a>五、损失函数</h2><p>论文中的损失函数用的是损失平方和加上 L2 正则化。笔记里的手撕实现也采用均方误差作为误差信号，并对 w 与 V 施加 reg_lambda 正则：参数更新时 <code>w += lr·(error·x_i − reg_lambda·w)</code>，隐向量按同样的梯度形式带正则更新。也就是说，FM 本身是一个可对接不同损失的函数形式，在回归或平方损失下训练最直接;笔记中没有记录分类场景下的其他损失细节，这里不做延伸。</p>
+<h2 id="六、为什么它适合排序场景"><a href="#六、为什么它适合排序场景" class="headerlink" title="六、为什么它适合排序场景"></a>六、为什么它适合排序场景</h2><p>FM 的另一特点是能对连续特征做处理，并不局限于 One-Hot 之后的稀疏离散特征。从工程角度看，参数量从 n² 降到 nk，复杂度从 O(kn²) 降到 O(kn)，使它在高维稀疏输入上既能训练得动、也能在线实时推理。结构上它保留了线性回归的一阶项与二阶交叉项，含义清晰，因此常被用作 Wide&amp;Deep 中 Wide 侧的补充思路，或作为 DeepFM 的 FM 分支与 DNN 共享 embedding。</p>
+<p>当然它也有边界：扩展到三阶时参数量容易爆炸;二阶交叉仍是隐向量内积这种相对简单的形式，表达能力不如 DNN 的高阶非线性交叉。另外标准 FM 的交叉项对所有特征对一视同仁，并不区分 field，这正是它与 FFM 在设计取向上的根本差别。这些都是后续 FFM、DeepFM、DCN 等模型继续演进的起点。</p>
+<h2 id="七、与-FFM-的对比"><a href="#七、与-FFM-的对比" class="headerlink" title="七、与 FFM 的对比"></a>七、与 FFM 的对比</h2><p>FFM（Field-aware FM）的改进思路是：同一个 feature 面对不同 feature 做交叉时，使用不同的隐向量，防止互相干扰。这也是它名字里 “Field-aware” 的由来——把特征按 field 划分，每个特征在每个 field 下各有一套隐向量。</p>
+<p>代价同样明显：参数量增多，容易过拟合，训练难度增加。因为每个特征要在若干个 field 下各存一套隐向量，参数量大约是特征数 × field 数 × k，比 FM 的 n×k 成倍增长;数据稀疏时这些分 field 的隐向量反而更容易训练不充分。因此 FFM 更适合样本充足、field 划分明确的场景，稀疏严重时未必比 FM 好。从 Embedding 的共享&#x2F;独占角度看，FM 是共享（一套隐向量复用，缓解稀疏、节省存储，但会有干扰），FFM 是独占（不干扰，但参数爆炸、容易训练不充分）。这个取舍也是理解后续”哪些模块该共享、哪些该独占”的起点。</p>
+<p>放到 CTR 模型谱系里：LR 只有线性特征，低阶和高阶交叉都要手工构造;DNN 能捕捉高阶特征但缺少低阶交叉与线性部分;FM 覆盖线性与低阶交叉但缺高阶;Wide&amp;Deep 覆盖线性与高阶、低阶交叉仍需手动;DeepFM 则同时具备线性、低阶与高阶交叉，不需要人工做低阶交叉，且 FM 模块与 DNN 模块共享 Feature Embedding，训练更快也更精确。FM 在其中的位置，正是”用最小成本补上 LR 缺失的二阶交叉”。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E7%BB%8F%E5%85%B8%E6%A8%A1%E5%9E%8B/" class="category-chain-item">经典模型</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/CTR/" class="print-no-link">#CTR</a>
+      
+        <a href="/PresonalWeb/tags/FM/" class="print-no-link">#FM</a>
+      
+        <a href="/PresonalWeb/tags/%E7%89%B9%E5%BE%81%E4%BA%A4%E5%8F%89/" class="print-no-link">#特征交叉</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>FM 模型：稀疏场景下的特征交叉</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/fm-model/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/deepseek-project-ideas/" title="搜广推项目选题参考：一份 DeepSeek 问答记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">搜广推项目选题参考：一份 DeepSeek 问答记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/58-otto-rec/" title="58AI 与 OTTO 推荐竞赛总结">
+                        <span class="hidden-mobile">58AI 与 OTTO 推荐竞赛总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

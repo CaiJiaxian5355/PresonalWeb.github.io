@@ -1,0 +1,690 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="大语言模型会”一本正经地胡说八道”——生成内容看似合理却逻辑混乱或与事实相悖，即幻觉。检索增强生成（RAG）通过引入外部知识缓解这一问题，是当下最热门的应用方向之一。 幻觉成因与 RAG 组成幻觉有两类成因：  训练数据：知识过时（训练截止后的信息不知道）、知识边界（缺乏垂域知识）、知识偏差（爬取数据未核验，含偏见或事实错误）。 模型自身：即使知识在训练数据中，也会因知识长尾（低频知识学得差）、曝">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG、Agent 与 LangChain 实践">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-rag-agent/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="大语言模型会”一本正经地胡说八道”——生成内容看似合理却逻辑混乱或与事实相悖，即幻觉。检索增强生成（RAG）通过引入外部知识缓解这一问题，是当下最热门的应用方向之一。 幻觉成因与 RAG 组成幻觉有两类成因：  训练数据：知识过时（训练截止后的信息不知道）、知识边界（缺乏垂域知识）、知识偏差（爬取数据未核验，含偏见或事实错误）。 模型自身：即使知识在训练数据中，也会因知识长尾（低频知识学得差）、曝">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T14:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.547Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="LangChain">
+<meta property="article:tag" content="Agent">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>RAG、Agent 与 LangChain 实践 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="RAG、Agent 与 LangChain 实践"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 22:00" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">RAG、Agent 与 LangChain 实践</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>大语言模型会”一本正经地胡说八道”——生成内容看似合理却逻辑混乱或与事实相悖，即<strong>幻觉</strong>。检索增强生成（RAG）通过引入外部知识缓解这一问题，是当下最热门的应用方向之一。</p>
+<h2 id="幻觉成因与-RAG-组成"><a href="#幻觉成因与-RAG-组成" class="headerlink" title="幻觉成因与 RAG 组成"></a>幻觉成因与 RAG 组成</h2><p>幻觉有两类成因：</p>
+<ul>
+<li><strong>训练数据</strong>：知识过时（训练截止后的信息不知道）、知识边界（缺乏垂域知识）、知识偏差（爬取数据未核验，含偏见或事实错误）。</li>
+<li><strong>模型自身</strong>：即使知识在训练数据中，也会因知识长尾（低频知识学得差）、曝光偏差（训练与推理不一致）、对齐不当（偏好标注引入不良偏好）、解码偏差（随机因素影响准确性）而答错。实验显示，模型单独回答”树袋熊和考拉的关系”会答错，但先问”考拉的别名”答对后再问就答对了——说明知识其实存在，只是提取失败。</li>
+</ul>
+<p>RAG 的核心思想正如人类查资料：遇到不懂的问题就检索外部信息再回答。它集成了<strong>外部知识库（Corpus）、检索器（Retriever）、生成器（Generator，即大模型）</strong>：检索器把查询编码，从知识库检索相关文档，再与原始问题一起通过 Prompt 交给大模型生成答案。其优势是不更新模型内部知识就能改善幻觉，避免内部知识更新的计算成本与灾难性遗忘。围绕”如何优化”，RAG 有三个核心问题：①如何优化检索器与大模型的协作（黑盒&#x2F;白盒架构）；②如何优化检索过程（知识库构建、查询增强、检索器、检索效率、重排）；③如何优化增强过程（何时、何处、多次增强与降本增效）。</p>
+<h2 id="架构：黑盒与白盒"><a href="#架构：黑盒与白盒" class="headerlink" title="架构：黑盒与白盒"></a>架构：黑盒与白盒</h2><p>按大模型参数是否可感知&#x2F;微调，RAG 架构分两类：<strong>黑盒增强</strong>（如 GPT-4，闭源，只利用输出反馈优化，不访问内部参数）；<strong>白盒增强</strong>（开源模型，允许微调）。还可按是否微调大模型、是否微调检索器进一步细分，例如不微调、仅微调大模型、同时微调检索器与大模型等组合。白盒架构由于能访问模型内部，可让检索器与生成器更紧密协作（如用大模型的交叉注意力得分标注偏好文档来微调检索器）；黑盒架构则靠 Prompt 工程与输出反馈优化，通用性更强但优化空间受限。选择哪种取决于业务对效果、成本与数据安全的要求。</p>
+<p>检索前的<strong>知识库构建</strong>强调全面与高质量：收集多源文档、清洗过滤、分割为合适块并建立索引。<strong>查询增强</strong>则改进原始查询，使其更精确、更易匹配知识库信息——如对模糊查询做改写、分解或补充上下文。这两步与检索器、效率增强、重排共同构成”如何优化检索过程”的完整答案。</p>
+<h2 id="检索：检索器与向量索引"><a href="#检索：检索器与向量索引" class="headerlink" title="检索：检索器与向量索引"></a>检索：检索器与向量索引</h2><p><strong>检索器</strong>分判别式与生成式。判别式又分：</p>
+<ul>
+<li><strong>稀疏检索器</strong>：基于词频统计编码，典型是 TF-IDF 与 BM25。TF-IDF 用词频 TF（词在文档中出现频率，按文档总词数标准化）乘逆文档频率 IDF（log(总文档数&#x2F;含该词文档数)），高词频+低文档频率得高权重，过滤常见词、保留重要词。BM25 在其基础上加入文档长度归一化与词项饱和度调整，大规模数据表现优异。</li>
+<li><strong>稠密检索器</strong>：用神经网络生成低维稠密向量。<strong>交叉编码类</strong>把查询与文档拼接后送 BERT 类编码器，输出 0~1 相似度，交互充分但计算量大，适合少量候选重排；<strong>双编码器类</strong>分别编码查询与文档再算相似度，可离线预存文档向量，适合工业部署但缺乏交互。代表方法 DPR 用两个独立 BERT 编码器映射查询与段落、点积算相似度并用对比学习优化；ColBERT 引入 Token 级交互改善双编码器；长查询可用 Poly-encoder 的 m 个向量捕获多特征。</li>
+<li><strong>生成式检索器</strong>：把文档信息记在模型参数里，直接生成文档标识符 DocID（数字或基于标题&#x2F;URL&#x2F;N-gram），用 T5、BART 等 Encoder-Decoder，经 MLE 训练加数据增强、排名优化。性能仍稍逊稠密检索，且面临输入长度、大规模文档与动态新增文档的挑战。</li>
+</ul>
+<p><strong>检索效率</strong>靠向量索引。三类方法：基于空间划分（KD 树、Ball 树、LSH 哈希）、基于图（NSW、HNSW，小世界网络思想、贪婪遍历逼近最近邻）、基于量化（PQ 乘积量化，把高维空间切分子空间聚类得码本，用码字 ID 序列近似向量，省内存但引入误差，可再精确排序）。工具库方面，Faiss 支持多索引但不完整；向量数据库如 Milvus、Qdrant、Chroma、Weaviate 等整合存储与管理。</p>
+<p><strong>重排</strong>在送入大模型前精选文档：基于交叉编码（如 MiniLM-L5、Cohere）或用大模型上下文学习（RankGPT，用滑动窗口处理超长文档，按相关性降序输出标识符）。</p>
+<h2 id="生成增强：何时-何处-多次与降本增效"><a href="#生成增强：何时-何处-多次与降本增效" class="headerlink" title="生成增强：何时&#x2F;何处&#x2F;多次与降本增效"></a>生成增强：何时&#x2F;何处&#x2F;多次与降本增效</h2><ul>
+<li><strong>何时增强</strong>：判断模型是否具备内部知识，非必要不增强。方法分外部观测法（直接 Prompt 询问、多次询问看一致性、伪训练数据统计量估计）与内部观测法（探测内部神经元状态）。盲目增强可能因外部知识有噪音而”画蛇添足”。</li>
+<li><strong>何处增强</strong>：在输入端、中间层（交叉注意力编码到隐藏状态）或输出端融合知识。</li>
+<li><strong>多次增强</strong>：针对复杂&#x2F;模糊查询做问题细化、迭代检索（如 Tree of Clarifications 的剪枝）。</li>
+<li><strong>降本增效</strong>：去冗余（LongLLMLingua 按困惑度删 Token；FIT-RAG 双标签打分器按事实性与模型偏好删低分子文档）与复用计算（KV-cache 缓存注意力 Key&#x2F;Value 避免重复计算，但随输入变长显存剧增；RAGCache 设计多级动态缓存：KV 张量缓存库、缓存检索器、RAG 控制器，配 PGDSF 替换策略、重排策略与动态推测流水线）。</li>
+</ul>
+<h2 id="Agent、数据合成与工具"><a href="#Agent、数据合成与工具" class="headerlink" title="Agent、数据合成与工具"></a>Agent、数据合成与工具</h2><p>RAG 在 Agent 中扮演重要角色。经典 Agent 框架含四模块：<strong>配置 Profile</strong>（角色设定）、<strong>记忆 Memory</strong>（检索增强辅助记忆读写）、<strong>计划 Planning</strong>（CoT 分解任务、ICL 调控子任务粒度）、<strong>行动 Action</strong>（调用工具 API 执行）。此外，Self-Instruct 用少量人工指令 + 多步调用大模型合成大量多样化指令数据；Text-to-SQL 的 C3 方法由<strong>清晰提示 Clear Prompting、提示校准 Calibration with Hints、一致输出 Consistent Output</strong>三部分组成；GPTs 允许用户用 Prompt 定制专属 GPT（Description 说明功能、Instructions 预设提示），并可配置知识库与搜索&#x2F;画图&#x2F;代码解释器能力。</p>
+<h2 id="LangChain-最小-RAG-流程"><a href="#LangChain-最小-RAG-流程" class="headerlink" title="LangChain 最小 RAG 流程"></a>LangChain 最小 RAG 流程</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># 1) 安装：pip install langchain langchain_community langchain_chroma</span><br><span class="hljs-keyword">from</span> langchain_community.document_loaders <span class="hljs-keyword">import</span> WebBaseLoader<br>docs = WebBaseLoader(<span class="hljs-string">&quot;https://example.com/page&quot;</span>).load()<br><span class="hljs-comment"># 2) 切分文档</span><br><span class="hljs-keyword">from</span> langchain_text_splitters <span class="hljs-keyword">import</span> RecursiveCharacterTextSplitter<br>splits = RecursiveCharacterTextSplitter(<br>    chunk_size=<span class="hljs-number">1000</span>, chunk_overlap=<span class="hljs-number">200</span>).split_documents(docs)<br><span class="hljs-comment"># 3) 建向量索引</span><br><span class="hljs-keyword">from</span> langchain_chroma <span class="hljs-keyword">import</span> Chroma<br><span class="hljs-keyword">from</span> langchain_openai <span class="hljs-keyword">import</span> OpenAIEmbeddings<br>vectorstore = Chroma.from_documents(splits, OpenAIEmbeddings())<br><span class="hljs-comment"># 4) 检索器 + 生成器 + Prompt + LCEL 链</span><br>retriever = vectorstore.as_retriever()<br><span class="hljs-keyword">from</span> langchain_openai <span class="hljs-keyword">import</span> ChatOpenAI<br>llm = ChatOpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo-0125&quot;</span>)<br><span class="hljs-keyword">from</span> langchain <span class="hljs-keyword">import</span> hub<br>prompt = hub.pull(<span class="hljs-string">&quot;rlm/rag-prompt&quot;</span>)<br><span class="hljs-keyword">from</span> langchain_core.runnables <span class="hljs-keyword">import</span> RunnablePassthrough<br><span class="hljs-keyword">from</span> langchain_core.output_parsers <span class="hljs-keyword">import</span> StrOutputParser<br><span class="hljs-keyword">def</span> <span class="hljs-title function_">format_docs</span>(<span class="hljs-params">docs</span>):<br>    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;\n\n&quot;</span>.join(d.page_content <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> docs)<br>rag_chain = (&#123;<span class="hljs-string">&quot;context&quot;</span>: retriever | format_docs,<br>              <span class="hljs-string">&quot;question&quot;</span>: RunnablePassthrough()&#125;<br>             | prompt | llm | StrOutputParser())<br>rag_chain.invoke(<span class="hljs-string">&quot;What is Task Decomposition?&quot;</span>)<br></code></pre></td></tr></table></figure>
+
+<p>LangChain 的六大模块是 Model IO、Retrieval、Chains、Memory、Agents、Callbacks；LlamaIndex 更专注数据索引与检索，适合大数据量场景。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E5%BA%94%E7%94%A8/" class="category-chain-item">应用</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/RAG/" class="print-no-link">#RAG</a>
+      
+        <a href="/PresonalWeb/tags/LangChain/" class="print-no-link">#LangChain</a>
+      
+        <a href="/PresonalWeb/tags/Agent/" class="print-no-link">#Agent</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>RAG、Agent 与 LangChain 实践</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-rag-agent/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/dl-basics-cnn-rnn-lstm/" title="深度学习基础：CNN、RNN、LSTM 与激活函数">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">深度学习基础：CNN、RNN、LSTM 与激活函数</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-prompt-icl-cot/" title="Prompt 工程：上下文学习与思维链">
+                        <span class="hidden-mobile">Prompt 工程：上下文学习与思维链</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

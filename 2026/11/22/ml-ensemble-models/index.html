@@ -1,0 +1,743 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="集成学习通过组合多个学习器来提升性能。按组合方式可分为两大流派：Bagging 降低方差，Boosting 降低偏差。前者以随机森林为代表，后者包括 AdaBoost、GBDT、XGBoost 与 LightGBM。 一、AdaBoostAdaBoost 每轮训练后都会调整样本权重：随着轮数增加，被错误分类的样本的权重逐渐增大；后续分类器为减少带权分类误差，会更重视这些高权重样本并努力把它们分对。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-ensemble-models/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="集成学习通过组合多个学习器来提升性能。按组合方式可分为两大流派：Bagging 降低方差，Boosting 降低偏差。前者以随机森林为代表，后者包括 AdaBoost、GBDT、XGBoost 与 LightGBM。 一、AdaBoostAdaBoost 每轮训练后都会调整样本权重：随着轮数增加，被错误分类的样本的权重逐渐增大；后续分类器为减少带权分类误差，会更重视这些高权重样本并努力把它们分对。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T12:15:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.211Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="集成学习">
+<meta property="article:tag" content="GBDT">
+<meta property="article:tag" content="XGBoost">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 20:15" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>集成学习通过组合多个学习器来提升性能。按组合方式可分为两大流派：<strong>Bagging 降低方差，Boosting 降低偏差</strong>。前者以随机森林为代表，后者包括 AdaBoost、GBDT、XGBoost 与 LightGBM。</p>
+<h2 id="一、AdaBoost"><a href="#一、AdaBoost" class="headerlink" title="一、AdaBoost"></a>一、AdaBoost</h2><p>AdaBoost 每轮训练后都会调整样本权重：随着轮数增加，被错误分类的样本的权重逐渐增大；后续分类器为减少带权分类误差，会更重视这些高权重样本并努力把它们分对。这正是它每轮都有错分样本、却能快速收敛的原因，也体现了”自适应调整”的思路。</p>
+<p><strong>优点</strong>：高精度（组合多个弱分类器构建强分类器）；自适应关注困难样本；加权组合降低过拟合风险；原理简单、易实现。<br><strong>缺点</strong>：对异常值敏感，异常值可能显著影响模型；需迭代多次训练弱分类器并更新权重，训练时间较长；数据不平衡时可能过分关注少数类；弱分类器选择不当会影响最终性能。</p>
+<h2 id="二、随机森林"><a href="#二、随机森林" class="headerlink" title="二、随机森林"></a>二、随机森林</h2><p>随机森林的随机性体现在两方面：</p>
+<ul>
+<li><strong>样本随机</strong>：有放回地从训练集抽取 N 个样本（原训练集大小也是 N）作为每棵树的训练集，各棵树训练集不同且包含重复样本；</li>
+<li><strong>特征随机</strong>：每棵树训练时从所有特征中选部分特征，降低树与树之间的相关性。</li>
+</ul>
+<p>若用全样本训练 m 棵决策树，就失去引入随机性带来的效果，无法提高泛化能力、降低过拟合风险。</p>
+<p><strong>优点</strong>：多棵树投票或平均，预测准确性高、降低单树过拟合风险；对噪声和异常值鲁棒；能处理高维数据、提供特征重要性评估。<br><strong>缺点</strong>：训练与预测时间长（需遍历所有树）；占用内存大。</p>
+<h2 id="三、GBDT"><a href="#三、GBDT" class="headerlink" title="三、GBDT"></a>三、GBDT</h2><h3 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h3><ol>
+<li><strong>初始化</strong>：用简单模型（如单棵决策树）训练初始模型；</li>
+<li><strong>迭代训练</strong>：每轮根据上一轮预测与真实标签的差异（残差）训练新决策树来拟合，<strong>一般用负梯度拟合</strong>；</li>
+<li><strong>更新模型</strong>：把新树加入模型，更新整体预测；</li>
+<li><strong>终止</strong>：达到预定迭代次数或满足终止条件。</li>
+</ol>
+<h3 id="为什么拟合负梯度而不是残差"><a href="#为什么拟合负梯度而不是残差" class="headerlink" title="为什么拟合负梯度而不是残差"></a>为什么拟合负梯度而不是残差</h3><ul>
+<li><strong>灵活性</strong>：适用于任何可微损失函数，不局限于 MSE；</li>
+<li><strong>准确性</strong>：负梯度更准确地反映损失函数的变化，能更有效地最小化损失；</li>
+<li><strong>通用性</strong>：只需相应定义损失函数，就能处理回归、分类、排序等任务。</li>
+</ul>
+<p>梯度向量 G 的长度与训练样本数相同：有 N 个样本，G 的长度就是 N。</p>
+<h3 id="正则化与特征重要性"><a href="#正则化与特征重要性" class="headerlink" title="正则化与特征重要性"></a>正则化与特征重要性</h3><p>正则化手段包括：定义每轮学习步长 v、定义样本子采样比例 r、控制树的数量或深度、对每轮决策树剪枝。</p>
+<p>特征重要性衡量方式：① 基于分裂指标或分裂次数——统计所有树中各特征带来的不纯度减少（或信息增益）累积值；② 置换重要性（Permutation Importance）——随机打乱某特征值后看验证集准确率下降多少，下降越多越重要。</p>
+<h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p><strong>优点</strong>：预测准确率高；自动捕捉复杂特征交互，无需人工特征工程；对噪声和异常值较鲁棒；能提供特征重要性排序。<br><strong>缺点</strong>：顺序迭代、难以并行，训练时间长；树数量、深度、学习率等参数调节难度高；需存储多棵树，内存占用大。</p>
+<h2 id="四、XGBoost"><a href="#四、XGBoost" class="headerlink" title="四、XGBoost"></a>四、XGBoost</h2><h3 id="相对-GBDT-的改进"><a href="#相对-GBDT-的改进" class="headerlink" title="相对 GBDT 的改进"></a>相对 GBDT 的改进</h3><ul>
+<li><strong>正则化</strong>：引入 L1（叶节点个数）和 L2（叶节点权重平方和）正则项控制模型复杂度；</li>
+<li><strong>二阶泰勒展开</strong>：用损失函数的二阶导数近似，提高训练速度和精度，更准确估计叶子节点分裂增益，帮助更快收敛；</li>
+<li><strong>并行计算</strong>：树本身难并行，但对特征分割点寻找做了优化——预排序与近似算法（如直方图）可在特征维度并行；</li>
+<li><strong>缺失值处理</strong>：自动处理，分裂时把缺失值分配到增益更大的左子树或右子树，预测时按训练时方向选择；</li>
+<li><strong>列采样</strong>：类似随机森林，支持数据采样与列抽样，既降过拟合又减少计算。</li>
+</ul>
+<h3 id="最佳分裂点选择"><a href="#最佳分裂点选择" class="headerlink" title="最佳分裂点选择"></a>最佳分裂点选择</h3><ul>
+<li><strong>暴力</strong>：枚举所有可能，不现实；</li>
+<li><strong>贪心</strong>：二重循环遍历每个特征，按特征值从小到大排序后逐一划分左右；</li>
+<li><strong>近似</strong>：压缩特征数（按树随机、按层随机）与压缩切分点个数（以二阶导数值为权重分桶），并分全局策略与局部策略。</li>
+</ul>
+<h3 id="并行方式"><a href="#并行方式" class="headerlink" title="并行方式"></a>并行方式</h3><ul>
+<li><strong>Block 结构</strong>：训练前按特征对数据进行排序并存入块结构，避免每次找分裂点都重新排序；</li>
+<li><strong>特征并行</strong>：构建每层时并行考虑所有特征找最优分割点，再选全局最优；</li>
+<li><strong>数据并行</strong>：把数据分给多个处理器各自计算梯度统计，再汇总求全局最优分割点；</li>
+<li><strong>近似算法</strong>：基于分位数把连续特征划成桶，在桶上并行计算梯度信息。</li>
+</ul>
+<p>防过拟合手段：正则、列抽样与行抽样、shrink（收缩步长）。缺点是计算资源要求高、参数调优复杂。</p>
+<h2 id="五、LightGBM"><a href="#五、LightGBM" class="headerlink" title="五、LightGBM"></a>五、LightGBM</h2><p>LightGBM 相对 XGBoost 的改进：</p>
+<ul>
+<li><strong>leaf-wise 分裂</strong>：XGBoost 用 level-wise，LightGBM 用 leaf-wise（需限制深度）；</li>
+<li><strong>基于直方图的决策树算法</strong>：把连续特征值离散成直方图，减少计算量并可并行；</li>
+<li><strong>直方图做差加速</strong>：子节点直方图 &#x3D; 父节点直方图 − 兄弟节点直方图；</li>
+<li><strong>支持类别特征</strong>：无需预先独热编码，自动处理缺失值；</li>
+<li><strong>GOSS（单边梯度采样）</strong>；</li>
+<li><strong>EFB（互斥特征捆绑）</strong>：捆绑完全互斥或冲突率在限制内的特征，减少特征维度。</li>
+</ul>
+<p>GOSS 从减少样本角度入手：按梯度绝对值降序排序，保留绝对值最大的 a 个样本，从剩余小梯度样本中随机选 b 个，并把这 b 个样本乘以 <code>(1−a)/b</code>，使算法更关注训练不足的样本而不过多改变原分布，最后用这 a+b 个样本计算信息增益。</p>
+<p><strong>优点</strong>：高效快速、内存占用低、可处理大规模数据、支持类别特征、自动处理缺失值。<br><strong>缺点</strong>：快速学习与复杂模型能力也带来过拟合风险（尤其数据量小时）；参数调优较复杂。</p>
+<h2 id="六、随机森林-vs-GBDT，以及高维稀疏数据"><a href="#六、随机森林-vs-GBDT，以及高维稀疏数据" class="headerlink" title="六、随机森林 vs GBDT，以及高维稀疏数据"></a>六、随机森林 vs GBDT，以及高维稀疏数据</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>随机森林</th>
+<th>GBDT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集成思路</td>
+<td>Bagging，降低方差</td>
+<td>Boosting，降低偏差</td>
+</tr>
+<tr>
+<td>基学习器关系</td>
+<td>样本与特征随机，树间低相关、可并行</td>
+<td>顺序迭代，每轮拟合负梯度，难并行</td>
+</tr>
+<tr>
+<td>主要优势</td>
+<td>抗噪、鲁棒、高维可用</td>
+<td>高准确率、捕捉复杂特征交互、可解释特征重要性</td>
+</tr>
+</tbody></table>
+<p><strong>为什么高维稀疏数据下 LR 优于 GBDT</strong>：树模型对稀疏特征的切分收益非常小，只能从少量非 0 信息上学习；线性模型的正则项惩罚权重，而树模型惩罚的是深度与叶子个数——在高维稀疏数据中，少量样本会对结果产生非常大的影响、非常容易过拟合，而线性模型的权重惩罚能很好地处理这一点。综上，带正则化的线性模型更不容易对稀疏特征过拟合。同样的原因也解释了为什么 one-hot 特征不太适合树模型。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80/" class="category-chain-item">机器学习基础</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/PresonalWeb/tags/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/" class="print-no-link">#集成学习</a>
+      
+        <a href="/PresonalWeb/tags/GBDT/" class="print-no-link">#GBDT</a>
+      
+        <a href="/PresonalWeb/tags/XGBoost/" class="print-no-link">#XGBoost</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>集成学习：AdaBoost、随机森林、GBDT、XGBoost 与 LightGBM</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/ml-ensemble-models/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-optimization-regularization-loss/" title="优化、正则化与损失函数：训练技巧八股总结">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">优化、正则化与损失函数：训练技巧八股总结</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/ml-knn-svm/" title="经典模型（二）：KNN 与 SVM">
+                        <span class="hidden-mobile">经典模型（二）：KNN 与 SVM</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

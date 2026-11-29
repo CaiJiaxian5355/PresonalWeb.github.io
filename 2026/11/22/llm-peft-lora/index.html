@@ -1,0 +1,712 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="预训练大模型在通用语料上积累了丰富知识，但开源模型的训练数据有限，在医学、金融、法学等垂直领域存在知识边界，需要下游任务适配。上下文学习与指令微调是两条有效途径，但各有缺陷；参数高效微调（PEFT）正是为弥补这些不足而生。 上下文学习 vs 指令微调**上下文学习（In-Context Learning）**把任务转化为生成任务，通过设计 Prompt 驱动模型完成下游任务。Few-shot IC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PEFT 与 LoRA：大模型高效微调">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-peft-lora/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="预训练大模型在通用语料上积累了丰富知识，但开源模型的训练数据有限，在医学、金融、法学等垂直领域存在知识边界，需要下游任务适配。上下文学习与指令微调是两条有效途径，但各有缺陷；参数高效微调（PEFT）正是为弥补这些不足而生。 上下文学习 vs 指令微调**上下文学习（In-Context Learning）**把任务转化为生成任务，通过设计 Prompt 驱动模型完成下游任务。Few-shot IC">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:45:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.494Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="PEFT">
+<meta property="article:tag" content="LoRA">
+<meta property="article:tag" content="微调">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>PEFT 与 LoRA：大模型高效微调 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="PEFT 与 LoRA：大模型高效微调"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:45" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          16 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">PEFT 与 LoRA：大模型高效微调</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>预训练大模型在通用语料上积累了丰富知识，但开源模型的训练数据有限，在医学、金融、法学等垂直领域存在知识边界，需要<strong>下游任务适配</strong>。上下文学习与指令微调是两条有效途径，但各有缺陷；参数高效微调（PEFT）正是为弥补这些不足而生。</p>
+<h2 id="上下文学习-vs-指令微调"><a href="#上下文学习-vs-指令微调" class="headerlink" title="上下文学习 vs 指令微调"></a>上下文学习 vs 指令微调</h2><p>**上下文学习（In-Context Learning）**把任务转化为生成任务，通过设计 Prompt 驱动模型完成下游任务。Few-shot ICL 把样本-标签对转为自然语言指令与示例，拼接测试样本一起输入，无需更新任何参数即可快速把单一模型用于多种任务。但它有两个缺点：性能与微调仍有差距，且 Prompt 设计耗费人力、不同 Prompt 差异大；推理代价会随样例增多快速增加。</p>
+<p><strong>指令微调（Instruction Tuning）<strong>先构建指令数据集再做监督微调，让模型学习并遵循任务指令。指令数据通常包含指令（任务描述）、可选示例、问题与回答，构建有两条路：①</strong>数据集成</strong>——用模板把带标签的自然语言数据集转为 <code>&lt;输入, 输出&gt;</code> 指令对，如 Flan、P3；②<strong>大语言模型生成</strong>——人工手写少量指令数据，再用 GPT-3.5-Turbo、GPT-4 等闭源模型扩展，如 InstructWild、Self-Instruct。微调后模型的指令跟随能力显著提升，但代价高昂：以 LLaMA2-7B 为例，全量微调需要近 60GB 内存，消费级 RTX4090（24GB）根本无法完成。</p>
+<h2 id="PEFT-三大类"><a href="#PEFT-三大类" class="headerlink" title="PEFT 三大类"></a>PEFT 三大类</h2><p>参数高效微调旨在避免微调全部参数，只更新一小部分参数以降低成本。主流方法分三类：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>思想</th>
+<th>典型方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参数附加方法</td>
+<td>冻结原模型，只微调新增的小模块</td>
+<td>Prompt-tuning、Prefix-tuning、Adapter-tuning、Proxy-tuning</td>
+</tr>
+<tr>
+<td>参数选择方法</td>
+<td>只选部分参数微调，冻结其余</td>
+<td>BitFit、Child-tuning、FishMask</td>
+</tr>
+<tr>
+<td>低秩适配方法</td>
+<td>用低秩矩阵近似权重更新</td>
+<td>LoRA、AdaLoRA、DyLoRA、DoRA</td>
+</tr>
+</tbody></table>
+<p>PEFT 的优势有三：计算效率高（更新参数少）、存储效率高（微调后只需存少量参数）、适应性强（无需重训整个模型即可切换任务）。在 A100（80GB）上的对比显示，全量微调 7B&#x2F;12B 模型会显存溢出（OOM），而 LoRA 分别只需 32GB&#x2F;56GB，让单卡微调成为可能。</p>
+<h2 id="主流方法要点"><a href="#主流方法要点" class="headerlink" title="主流方法要点"></a>主流方法要点</h2><ul>
+<li><strong>Prompt-tuning（加在输入）</strong>：在输入嵌入前拼接可微分的连续张量（软提示）。输入 X∈R^{n×d}，软提示 P∈R^{m×d}，拼成 <code>[P;X]∈R^&#123;(m+n)×d&#125;</code> 送入 Transformer，训练时只更新 P。软提示长度通常 20 以上，用词表 Token 或类名初始化优于随机初始化。T5-XXL 用 Prompt-tuning 只需 20480 个参数（软提示长度 5），还能用单一冻结模型做多任务。它最初的动机是自动学习提示词，替代不可微的硬提示（Hard prompt）。</li>
+<li><strong>Prefix-tuning（加在模型）</strong>：把连续可训练前缀插入到每一层注意力模块的键 K 和值 V 之前（P_k、P_v），相比 Prompt-tuning 参数量更大。为稳定优化，通常先用 MLP 重参数化，训练完丢弃 MLP 只留前缀参数。</li>
+<li><strong>Adapter-tuning（加在模型）</strong>：在注意力层与全连接层之后插入适配器模块，采用瓶颈结构——下投影压缩到低维、非线性映射、上投影还原。训练时冻结原参数，只微调适配器、层正则化与分类层。</li>
+<li><strong>BitFit（参数选择）</strong>：只优化网络每层的偏置项（Biases）与任务分类头。偏置仅占总参数约 0.08%–0.09%，参数效率极高，在 GLUE 上可与全量微调媲美，甚至某些任务更好；且允许更大学习率、优化更稳定。但主要在 BERT&#x2F;RoBERTa 等小模型上验证，大模型表现尚不明确。</li>
+</ul>
+<h2 id="LoRA：低秩适配"><a href="#LoRA：低秩适配" class="headerlink" title="LoRA：低秩适配"></a>LoRA：低秩适配</h2><p><strong>核心公式</strong>：基于”过参数化模型固有维度很低”的假设，LoRA 把权重更新矩阵 ΔW 低秩分解为两个小矩阵 B∈R^{d×r}、A∈R^{r×k}（r ≪ min{d,k}）：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">W</span> = W₀ + α·B·A<br></code></pre></td></tr></table></figure>
+
+<p>其中 α 是缩放因子。初始化时 <strong>A 用随机高斯分布、B 用零</strong>（这样训练开始时 ΔW&#x3D;0，不扰动预训练权重）。训练中固定 W₀，只微调 A、B，更新参数量为 r×(d+k)，远小于全量的 d×k。原本 LoRA 应用于注意力层权重，后续工作表明用于 FFN 层还能进一步提升性能。它不增加推理延迟，且训练后可把 B、A 从模型分离封装成<strong>可插拔插件</strong>。</p>
+<p><strong>参数效率案例</strong>：LLaMA2-7B 第一个 FFN 层权重全量微调需 11008×4096 ≈ 4509 万参数；r&#x3D;4 时 LoRA 只需 11008×4 + 4×4096 &#x3D; 60416 个参数，不到原参数量的千分之一。</p>
+<p><strong>显存对比</strong>：微调显存包括权重、激活、梯度、优化器四部分。RTX4090（24GB）上 LLaMA2-7B 全量微调约需 60GB（溢出），LoRA 只需约 23GB——优化器内存减少约 25GB、梯度内存减少约 14GB，虽因增量参数使权重&#x2F;激活略增约 2GB，但整体大幅下降；反向传播涉及参数更少，速度还提升约 1.9 倍。</p>
+<h2 id="LoRA-变体"><a href="#LoRA-变体" class="headerlink" title="LoRA 变体"></a>LoRA 变体</h2><p>复杂任务（如数学推理）上 LoRA 与全量微调仍有差距，变体从三个角度改进：</p>
+<ul>
+<li><strong>打破低秩瓶颈</strong>：ReLoRA 提出合并-重置（merge-and-reinit），周期性地把 LoRA 模块合并进主模型 <code>Wᵢ ← Wᵢ + αBᵢAᵢ</code>，再把 A 置零、B 用 Kaiming 重新初始化，并用幅度剪枝重置优化器状态。多次低秩更新累积成高秩，接近全秩训练效果。</li>
+<li><strong>动态秩分配</strong>：AdaLoRA 把 ΔW 参数化为 SVD 形式 <code>W = W₀ + PΛQ</code>（P、Q 正交，Λ 为奇异值对角阵），按梯度-权重乘积的移动平均构造重要性得分，迭代剪枝不重要的奇异值，并加正交性惩罚保证稳定。</li>
+<li><strong>训练过程优化</strong>：DoRA（权重分解低秩适应）把预训练权重分解为<strong>大小向量 m 与方向矩阵 V</strong>，只对方向分量施加 LoRA，约束梯度更新聚焦方向变化，增强训练稳定性、缓解过拟合与超参敏感。</li>
+<li><strong>插件化泛化</strong>：LoRAHub 把多个任务的 LoRA 插件逐元素线性加权组合成单一模块，再用无梯度方法（Shiwa）在新任务示例上自适应学习组合权重，融合多任务能力迁移到新任务。</li>
+</ul>
+<p>从实践角度看，PEFT 的价值不只是”省显存”：由于每个任务只需保存一份很小的增量参数，同一基座模型可以同时服务多个任务，推理时按任务加载对应插件即可；训练后插件可与基座合并，不引入额外推理延迟。Hugging Face 的 HF-PEFT 库已把这些方法封装成开箱即用的工具，在表格数据处理、金融 Text-to-SQL 等垂直场景都有落地。需要注意的是，LoRA 的秩 r 并非越大越好——冗余的秩会带来性能与效率退化，因此 AdaLoRA 等动态分配方法才有意义；而在数学推理等复杂任务上，LoRA 与全量微调仍有差距，选用时要结合任务复杂度权衡。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E5%BE%AE%E8%B0%83/" class="category-chain-item">微调</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/PEFT/" class="print-no-link">#PEFT</a>
+      
+        <a href="/PresonalWeb/tags/LoRA/" class="print-no-link">#LoRA</a>
+      
+        <a href="/PresonalWeb/tags/%E5%BE%AE%E8%B0%83/" class="print-no-link">#微调</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>PEFT 与 LoRA：大模型高效微调</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-peft-lora/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-model-editing/" title="模型编辑：精准修改大模型知识">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">模型编辑：精准修改大模型知识</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-llama-architecture/" title="LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU">
+                        <span class="hidden-mobile">LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

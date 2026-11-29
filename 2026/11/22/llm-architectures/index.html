@@ -1,0 +1,835 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="绝大多数大语言模型以 Transformer 为核心，并演化出三种经典架构：Encoder-only、Encoder-Decoder 与 Decoder-only。本文从注意力矩阵与适用任务切入，梳理三大架构及 BERT、T5、GPT 等主流模型的演进。 三种架构：注意力矩阵与适用任务三种架构都源自 Transformer，但注意力矩阵显著不同，决定了功能与适用任务：    架构 注意力矩阵 特点">
+<meta property="og:type" content="article">
+<meta property="og:title" content="三大架构与主流模型演进">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-architectures/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="绝大多数大语言模型以 Transformer 为核心，并演化出三种经典架构：Encoder-only、Encoder-Decoder 与 Decoder-only。本文从注意力矩阵与适用任务切入，梳理三大架构及 BERT、T5、GPT 等主流模型的演进。 三种架构：注意力矩阵与适用任务三种架构都源自 Transformer，但注意力矩阵显著不同，决定了功能与适用任务：    架构 注意力矩阵 特点">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:35:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.457Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="BERT">
+<meta property="article:tag" content="GPT">
+<meta property="article:tag" content="T5">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>三大架构与主流模型演进 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="三大架构与主流模型演进"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:35" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          18 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">三大架构与主流模型演进</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>绝大多数大语言模型以 Transformer 为核心，并演化出三种经典架构：Encoder-only、Encoder-Decoder 与 Decoder-only。本文从注意力矩阵与适用任务切入，梳理三大架构及 BERT、T5、GPT 等主流模型的演进。</p>
+<h2 id="三种架构：注意力矩阵与适用任务"><a href="#三种架构：注意力矩阵与适用任务" class="headerlink" title="三种架构：注意力矩阵与适用任务"></a>三种架构：注意力矩阵与适用任务</h2><p>三种架构都源自 Transformer，但<strong>注意力矩阵</strong>显著不同，决定了功能与适用任务：</p>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>注意力矩阵</th>
+<th>特点</th>
+<th>适用任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Encoder-only</td>
+<td>“完全”的双向注意力</td>
+<td>每个 Token 依赖整个输入序列</td>
+<td>NLU 判别任务（情感分析、文本分类、命名实体识别）</td>
+</tr>
+<tr>
+<td>Encoder-Decoder</td>
+<td>编码器双向 + 解码器下三角 + 交叉注意力</td>
+<td>解码只关注已生成 Token，交叉注意力参考编码上下文</td>
+<td>条件生成（机器翻译、摘要、问答）</td>
+</tr>
+<tr>
+<td>Decoder-only</td>
+<td>“下三角”掩码自注意力</td>
+<td>单向，只能依赖历史 Token，自回归生成</td>
+<td>无条件开放生成（故事、新闻、对话）</td>
+</tr>
+</tbody></table>
+<p>Encoder-only 双向注意力能同时利用前后文，深入理解语义，但缺少解码器，做生成需反复掩码预测、多次前向传播，计算昂贵；Encoder-Decoder 加了解码器能处理复杂 Seq2Seq，但参数量与计算量庞大；Decoder-only 删去编码器与交叉注意力，结构轻、可扩展性强，配合大规模预训练数据生成质量高，但在参数规模有限时理解复杂输入不如 Encoder-Decoder。</p>
+<p><strong>演进原因</strong>：早期（2018 前后）受限于参数规模，BERT 的上下文理解比 GPT-1 的生成能力更亮眼，Encoder-only 广受探索；随着翻译等生成需求增长，2019 年末 Encoder-Decoder 成为主流；2019 年末起算力快速发展，研究者靠扩大参数激发生成能力，Decoder-only 参数易扩展，2021 年后在 GPT-3 推动下占据主流。主流架构经历了 <strong>Encoder-only → Encoder-Decoder → Decoder-only</strong> 的更迭，根源在于生成能力与计算效率的差异。</p>
+<h2 id="Encoder-only-代表模型对比"><a href="#Encoder-only-代表模型对比" class="headerlink" title="Encoder-only 代表模型对比"></a>Encoder-only 代表模型对比</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>时间</th>
+<th>参数量（亿）</th>
+<th>语料规模</th>
+<th>预训练任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BERT</td>
+<td>2018.10</td>
+<td>1.1 &#x2F; 3.4</td>
+<td>约 15GB（33 亿 Token）</td>
+<td>MLM + NSP</td>
+</tr>
+<tr>
+<td>RoBERTa</td>
+<td>2019.07</td>
+<td>1.2 &#x2F; 3.5</td>
+<td>约 160GB</td>
+<td>Dynamic MLM</td>
+</tr>
+<tr>
+<td>ALBERT</td>
+<td>2019.09</td>
+<td>0.12 &#x2F; 0.18 &#x2F; 0.6 &#x2F; 2.2</td>
+<td>约 15GB</td>
+<td>MLM + SOP</td>
+</tr>
+<tr>
+<td>ELECTRA</td>
+<td>2020.03</td>
+<td>0.28 &#x2F; 2.2 &#x2F; 6.6</td>
+<td>约 20–200GB</td>
+<td>RTD</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>BERT</strong>：Base 12 层&#x2F;隐维 768&#x2F;12 头&#x2F;1.1 亿参数，Large 24 层&#x2F;1024&#x2F;16 头&#x2F;3.4 亿。用 BookCorpus（约 8 亿 Token）+ 维基百科（约 25 亿 Token）预训练，提出<strong>掩码语言建模 MLM</strong>（随机遮掩约 15% Token 做完形填空）与<strong>下文预测 NSP</strong>（判断两句是否连续）。用 [CLS] 聚合整句表示、[SEP] 分隔句子。</li>
+<li><strong>RoBERTa</strong>：结构上与 BERT 基本一致，但用更大语料（加入 CC-News、OpenWebText、Stories）、更大 batch、更长训练；<strong>移除 NSP</strong>，把静态掩码改为<strong>动态掩码</strong>（数据复制 10 份分别掩码），提升多样性。</li>
+<li><strong>ALBERT</strong>：通过<strong>参数因子分解</strong>（Embedding 先降到 E&#x3D;128 再升到 H，约省至 1&#x2F;6~1&#x2F;8 参数）与<strong>跨层参数共享</strong>（只学第一层参数共享给所有层）大幅压缩参数；把 NSP 换成<strong>句序预测 SOP</strong>（判断两句是否正序&#x2F;反序）。</li>
+<li><strong>ELECTRA</strong>：引入生成器-判别器结构，生成器做 MLM 恢复掩码，判别器做<strong>替换词检测 RTD</strong>（判断每个 Token 是否被替换），对所有 Token 学习而不只是 15%，训练效率更高。三种版本为 Small(0.28 亿)&#x2F;Base(2.2 亿)&#x2F;Large(6.6 亿)。</li>
+</ul>
+<p>BERT 的下游适配依赖特殊标记：序列开头加 [CLS]（Classification Token），句尾加 [SEP]。[CLS] 通过注意力聚合整句信息，生成固定长度向量——文本分类时接到全连接层判断情感；问答时输入”[CLS] 问题 [SEP] 文本 [SEP]”，用 [CLS] 接两个全连接层输出答案起止位置；语义相似度可拼两段文本后接线性层，或直接用余弦相似度比较 [CLS] 向量。ALBERT 则进一步提出 Base&#x2F;Large&#x2F;XLarge&#x2F;XXLarge 四个版本，通过参数分解与跨层共享把参数压到 0.12~2.2 亿。</p>
+<p>这些模型参数上限止步 6.6 亿，预训练任务服务于自然语言理解，难以应对生成式任务。</p>
+<h2 id="Encoder-Decoder-代表模型"><a href="#Encoder-Decoder-代表模型" class="headerlink" title="Encoder-Decoder 代表模型"></a>Encoder-Decoder 代表模型</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>时间</th>
+<th>参数量（亿）</th>
+<th>语料规模</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T5</td>
+<td>2019.10</td>
+<td>0.6–110</td>
+<td>750GB</td>
+</tr>
+<tr>
+<td>mT5</td>
+<td>2020.10</td>
+<td>3–130</td>
+<td>9.7TB</td>
+</tr>
+<tr>
+<td>T0</td>
+<td>2021.10</td>
+<td>30–110</td>
+<td>约 400GB</td>
+</tr>
+<tr>
+<td>BART</td>
+<td>2019.10</td>
+<td>1.4–4</td>
+<td>约 20GB</td>
+</tr>
+<tr>
+<td>mBART</td>
+<td>2020.06</td>
+<td>0.4–6.1</td>
+<td>约 1TB</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>T5（Text-to-Text Transfer Transformer）</strong>：把翻译、摘要、问答统一为”文本到文本”框架，用不同输入前缀指示任务，可视为早期 Prompt 应用。提供 Small(0.6 亿) 到 11B(110 亿) 五个版本。在 C4 语料上提出 <strong>Span Corruption</strong>：选 15% Token，把连续 3 个 Token 作为一个 span 整体掩码，让模型预测整段连续文本，更利于摘要、问答、文本补全。</li>
+<li><strong>BART</strong>：结构与原始 Transformer 相同，用与 RoBERTa 相同的约 160GB 语料。以<strong>重建被破坏文本</strong>为目标，用五种破坏任务：Token 遮挡（随机替换为 [MASK]）、Token 删除（随机删词，训练推断位置与内容）、连续文本填空（span 整体替换，长度服从 λ&#x3D;3 的泊松分布，长度为 0 则插入一个 [MASK]，训练推断片段及其长度）、句子打乱（随机打乱句序）、文档旋转（随机选一个 Token 作为新开头）。这些任务锻炼模型对文本结构与语义的深入理解，增强面对不完整信息时的鲁棒性。</li>
+</ul>
+<p>T5 的统一框架还衍生出 mT5（支持 100 多种语言）、T0（多任务训练增强零样本）、Flan-T5（专注指令微调）等变体；BART 也有跨语言生成的 mBART。Encoder-Decoder 模型参数上限已达 110 亿，在翻译、摘要、问答等任务上效果优于 Encoder-only。</p>
+<h2 id="Decoder-only-代表模型"><a href="#Decoder-only-代表模型" class="headerlink" title="Decoder-only 代表模型"></a>Decoder-only 代表模型</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>时间</th>
+<th>参数量（亿）</th>
+<th>语料规模</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-1</td>
+<td>2018.06</td>
+<td>1.17</td>
+<td>约 5GB</td>
+</tr>
+<tr>
+<td>GPT-2</td>
+<td>2019.02</td>
+<td>1.24 &#x2F; 3.55 &#x2F; 7.74 &#x2F; 15</td>
+<td>40GB</td>
+</tr>
+<tr>
+<td>GPT-3</td>
+<td>2020.05</td>
+<td>最高 1750</td>
+<td>1TB</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>2022.11</td>
+<td>未知</td>
+<td>未知</td>
+</tr>
+<tr>
+<td>GPT-4 &#x2F; GPT-4o</td>
+<td>2023.03 &#x2F; 2024.05</td>
+<td>未知</td>
+<td>未知</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>GPT-1</strong>：12 个解码块、隐维 768、12 头，用 BookCorpus 做<strong>下一词预测</strong>，开创 Decoder-only 无监督文本生成先河；结构上与 BERT-Base 高度类似，本质区别是掩码单向注意力 vs 双向注意力。</li>
+<li><strong>GPT-2</strong>：延续 Decoder-only，四个版本（Small&#x2F;Medium&#x2F;Large&#x2F;XL）最大 15 亿参数，用 40GB 经清洗的 WebText，任务泛化能力改善，部分任务可零样本、无需微调。GPT-1 则受限于数据量与参数量，生成能力不足，且其单向注意力在理解上下文上有欠缺——四个月后 BERT 凭借双向编码”遮盖”了它的锋芒，但 GPT-1 作为 Decoder-only 的开端意义重大。</li>
+<li><strong>GPT-3</strong>：最高 1750 亿参数、近 1TB 语料，涌现出**上下文学习（ICL）**能力，无需微调仅靠任务描述或少量示例即可完成多种任务；自第三代起走向闭源。</li>
+<li><strong>InstructGPT 与 RLHF</strong>：在 GPT-3 基础上，InstructGPT 通过**人类反馈强化学习（RLHF）**提升指令跟随能力，是 ChatGPT 前身。RLHF 三步：①有监督微调（收集”问题-人类回答”对）；②训练奖励模型（人工对多候选输出排名，训练打分模型）；③强化学习微调（用奖励模型评分，通过强化学习优化语言模型）。RLHF 计算成本高——奖励模型训练复杂、需多模型联合训练。</li>
+<li><strong>DPO（直接偏好优化，斯坦福 2023）</strong>：为克服 RLHF 效率缺陷，直接用人类偏好数据训练模型，省略单独构建奖励模型与复杂强化学习步骤。它先收集包含多个响应的人类偏好数据并标注偏好顺序，再据此增加优选响应、降低次优响应的概率，显著简化对齐流程、提升训练效率与模型稳定性，但在处理复杂人类偏好时可能略逊于 RLHF。</li>
+</ul>
+<p>GPT 系列参数与语料呈激增趋势：GPT-1 用 12 个解码块、隐维 768、12 头，1.17 亿参数；GPT-2 四个版本从 1.24 亿到 15 亿，用 40GB WebText；GPT-3 参数最高 1750 亿、语料近 1TB，设计了从 Small 到 1750 亿的多个版本。ChatGPT 版本起转向闭源，具体参数与数据不再公开，但根据扩展法则可推测其规模继续增长。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="category-chain-item">大模型</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84/" class="category-chain-item">模型架构</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/PresonalWeb/tags/BERT/" class="print-no-link">#BERT</a>
+      
+        <a href="/PresonalWeb/tags/GPT/" class="print-no-link">#GPT</a>
+      
+        <a href="/PresonalWeb/tags/T5/" class="print-no-link">#T5</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>三大架构与主流模型演进</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/llm-architectures/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-llama-architecture/" title="LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">LLaMA 架构细节：RoPE、RMSNorm 与 SwiGLU</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-attention-transformer/" title="注意力机制与 Transformer 手写要点">
+                        <span class="hidden-mobile">注意力机制与 Transformer 手写要点</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

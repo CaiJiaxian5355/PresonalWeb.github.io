@@ -1,0 +1,796 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/PresonalWeb/img/fluid.png">
+  <link rel="icon" href="/PresonalWeb/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Cai Jiaxian">
+  <meta name="keywords" content="个人博客,技术,生活,记录">
+  
+    <meta name="description" content="先说明来源：这一篇不是介绍 DeepSeek 模型原理，而是一份与 DeepSeek 的问答记录——用户问”有没有搜广推的项目”，模型给出的一串项目方向建议。原文前半段是模型的思考过程，后半段是正式回答。这里只把可用的选型信息整理出来。 思考过程本身也透露了选型逻辑：模型先假设用户可能在学习机器学习或数据科学、准备求职，想借项目提升技能、积累经验;也可能已有一定基础，需要结合深度学习的复杂项目。接">
+<meta property="og:type" content="article">
+<meta property="og:title" content="搜广推项目选题参考：一份 DeepSeek 问答记录">
+<meta property="og:url" content="https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/deepseek-project-ideas/index.html">
+<meta property="og:site_name" content="CJX 的个人网站">
+<meta property="og:description" content="先说明来源：这一篇不是介绍 DeepSeek 模型原理，而是一份与 DeepSeek 的问答记录——用户问”有没有搜广推的项目”，模型给出的一串项目方向建议。原文前半段是模型的思考过程，后半段是正式回答。这里只把可用的选型信息整理出来。 思考过程本身也透露了选型逻辑：模型先假设用户可能在学习机器学习或数据科学、准备求职，想借项目提升技能、积累经验;也可能已有一定基础，需要结合深度学习的复杂项目。接">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-22T13:10:00.000Z">
+<meta property="article:modified_time" content="2026-11-22T16:44:57.389Z">
+<meta property="article:author" content="Cai Jiaxian">
+<meta property="article:tag" content="推荐系统">
+<meta property="article:tag" content="项目">
+<meta property="article:tag" content="DeepSeek">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>搜广推项目选题参考：一份 DeepSeek 问答记录 - CJX 的个人网站</title>
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/hint.min.css" />
+
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/PresonalWeb/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/PresonalWeb/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/PresonalWeb/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"caijiaxian5355.github.io","root":"/PresonalWeb/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/source/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/PresonalWeb/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/PresonalWeb/js/utils.js" ></script>
+  <script  src="/PresonalWeb/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/PresonalWeb/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/PresonalWeb/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/PresonalWeb/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="搜广推项目选题参考：一份 DeepSeek 问答记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-22 21:10" pubdate>
+          2026年11月22日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          16 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">搜广推项目选题参考：一份 DeepSeek 问答记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>先说明来源：这一篇不是介绍 DeepSeek 模型原理，而是一份与 DeepSeek 的问答记录——用户问”有没有搜广推的项目”，模型给出的一串项目方向建议。原文前半段是模型的思考过程，后半段是正式回答。这里只把可用的选型信息整理出来。</p>
+<p>思考过程本身也透露了选型逻辑：模型先假设用户可能在学习机器学习或数据科学、准备求职，想借项目提升技能、积累经验;也可能已有一定基础，需要结合深度学习的复杂项目。接着它把模糊的需求拆成几类——项目创意、数据集推荐、技术栈建议、完整项目结构指导，并判断用户更偏向”方向性建议”而非完整代码。随后又补充了四点考量：项目要可实施，数据集是否容易获取、有没有现成资源（MovieLens、Criteo 等）;要给出具体工具框架（TensorFlow、PySpark、Faiss）与评估指标（准确率、AUC）;要平衡算法优化与系统架构，覆盖从数据处理到模型部署的全流程;最后提醒数据稀疏性、冷启动、实时性等常见挑战。基于这些判断，它决定分门别类覆盖搜索、广告、推荐三个领域，每个项目写清目标、技术点、数据集与评估指标，并给出工具和挑战应对方法。</p>
+<h2 id="一、九个项目方向"><a href="#一、九个项目方向" class="headerlink" title="一、九个项目方向"></a>一、九个项目方向</h2><p><strong>推荐系统方向</strong></p>
+<ol>
+<li><strong>基于协同过滤的电影推荐系统</strong>：目标是个性化电影推荐。数据用 MovieLens 用户评分;算法用 Item-CF、User-CF，可扩展隐语义模型（矩阵分解、ALS）。评估用 RMSE（评分预测）与 Top-N 推荐的准确率&#x2F;召回率。</li>
+<li><strong>深度学习推荐模型（CTR 预估）</strong>：预测用户点击广告概率。数据用 Criteo 公开广告点击率数据集;实现 LR、FM、DeepFM、DCN、Wide&amp;Deep 等经典模型;特征工程处理稀疏特征（One-Hot、Embedding）。评估用 AUC、LogLoss。</li>
+<li><strong>多任务学习推荐系统</strong>：同时优化 CTR 与 CVR。模型用 ESMM（原文写作 ESSM）或 MMoE，模拟点击与购买的多任务数据;挑战是解决样本选择偏差。</li>
+</ol>
+<p><strong>广告系统方向</strong></p>
+<ol start="4">
+<li><strong>广告竞价策略模拟</strong>：模拟 GSP、VCG 等拍卖机制，实现广告主出价、平台排序与计费逻辑，并加入预算约束和 CTR 预估。评估看平台收入与广告主 ROI。</li>
+<li><strong>广告定向投放优化</strong>：根据用户画像精准投放，用 K-Means、DBSCAN 等做用户分群，按 DMP（数据管理平台）逻辑结合时间、地点、设备等上下文特征。</li>
+</ol>
+<p><strong>搜索系统方向</strong></p>
+<ol start="6">
+<li><strong>搜索引擎基础实现</strong>：构建简易搜索引擎。倒排索引可用 Elasticsearch 或手写实现;做查询理解（分词、同义词扩展）;排序用 BM25、TF-IDF。</li>
+<li><strong>语义搜索与向量召回</strong>：用语义相似度替代关键词匹配。文本向量化用 BERT、Sentence-BERT;向量检索用 Faiss、Annoy;数据集可用 Quora Question Pairs 判断问题相似性。</li>
+</ol>
+<p><strong>综合项目</strong></p>
+<ol start="8">
+<li><strong>端到端推荐系统全流程</strong>：覆盖数据收集 → 特征工程 → 模型训练 → 在线服务。技术栈：Spark&#x2F;Pandas 做数据处理，TensorFlow&#x2F;PyTorch 训练，Flask&#x2F;Django + Redis 做在线服务与用户特征存储，部署可选 Docker + Kubernetes。</li>
+<li><strong>冷启动解决方案</strong>：解决新用户&#x2F;新物品推荐。技术点包括基于内容的推荐（文本&#x2F;图像特征提取）、元学习（Meta Learning）或迁移学习。</li>
+</ol>
+<p>九个方向可以压缩成一张速览表，便于按自己的基础挑选：</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>核心目标</th>
+<th>关键技术</th>
+<th>评估&#x2F;关注点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>协同过滤电影推荐</td>
+<td>个性化推荐</td>
+<td>Item-CF、User-CF、矩阵分解</td>
+<td>RMSE、Top-N 准确率&#x2F;召回率</td>
+</tr>
+<tr>
+<td>CTR 预估</td>
+<td>预测广告点击概率</td>
+<td>LR、FM、DeepFM、DCN、Wide&amp;Deep</td>
+<td>AUC、LogLoss</td>
+</tr>
+<tr>
+<td>多任务推荐</td>
+<td>同时优化 CTR&#x2F;CVR</td>
+<td>ESMM、MMoE</td>
+<td>样本选择偏差</td>
+</tr>
+<tr>
+<td>广告竞价模拟</td>
+<td>模拟拍卖</td>
+<td>GSP、VCG、预算约束</td>
+<td>平台收入、广告主 ROI</td>
+</tr>
+<tr>
+<td>定向投放</td>
+<td>按画像投放</td>
+<td>K-Means、DBSCAN、DMP</td>
+<td>分群与上下文特征</td>
+</tr>
+<tr>
+<td>搜索引擎</td>
+<td>搭建简易搜索</td>
+<td>倒排索引、BM25、TF-IDF</td>
+<td>分词、查询理解</td>
+</tr>
+<tr>
+<td>语义搜索</td>
+<td>语义召回</td>
+<td>BERT、Sentence-BERT、Faiss</td>
+<td>问题相似性</td>
+</tr>
+<tr>
+<td>端到端系统</td>
+<td>全流程贯通</td>
+<td>Spark、PyTorch、Flask、Redis</td>
+<td>工程闭环</td>
+</tr>
+<tr>
+<td>冷启动方案</td>
+<td>新用户&#x2F;新物品</td>
+<td>内容推荐、元学习、迁移学习</td>
+<td>稀疏场景适配</td>
+</tr>
+</tbody></table>
+<h2 id="二、常用工具与数据集"><a href="#二、常用工具与数据集" class="headerlink" title="二、常用工具与数据集"></a>二、常用工具与数据集</h2><p>记录里给出的清单如下：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>工具&#x2F;数据集</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据处理</td>
+<td>Spark、Pandas</td>
+</tr>
+<tr>
+<td>模型训练</td>
+<td>TensorFlow、PyTorch、XGBoost</td>
+</tr>
+<tr>
+<td>向量检索</td>
+<td>Faiss、Annoy</td>
+</tr>
+<tr>
+<td>搜索引擎</td>
+<td>Elasticsearch、Solr</td>
+</tr>
+<tr>
+<td>推荐数据</td>
+<td>MovieLens、Amazon Reviews</td>
+</tr>
+<tr>
+<td>广告数据</td>
+<td>Criteo、Avazu</td>
+</tr>
+<tr>
+<td>搜索数据</td>
+<td>MS MARCO、WikiQA</td>
+</tr>
+</tbody></table>
+<h2 id="三、如何提升项目竞争力"><a href="#三、如何提升项目竞争力" class="headerlink" title="三、如何提升项目竞争力"></a>三、如何提升项目竞争力</h2><p>原文的四条建议是：</p>
+<ol>
+<li><strong>业务结合</strong>：模拟真实场景，如电商、短视频，而不是只跑通一个孤立模型。</li>
+<li><strong>优化细节</strong>：把特征工程、模型调参、AB 测试做扎实。</li>
+<li><strong>开源复现</strong>：复现经典论文或工业方案，如 YouTube 推荐、阿里 DIEN。</li>
+<li><strong>部署上线</strong>：用 Flask&#x2F;Django 提供 API，展示工程能力。</li>
+</ol>
+<h2 id="四、选题时该一并考虑的问题"><a href="#四、选题时该一并考虑的问题" class="headerlink" title="四、选题时该一并考虑的问题"></a>四、选题时该一并考虑的问题</h2><p>模型的思考过程里还提到了几个值得提前想清楚的点：项目要平衡理论与实践，覆盖从数据处理到模型部署的全流程;数据集是否容易获取、有没有现成资源;项目深度与广度如何取舍——有的侧重算法优化，有的侧重系统架构;以及常见挑战，比如数据稀疏性、冷启动问题、实时性要求。</p>
+<p>选型时还要匹配自身阶段。原文明确区分了两类情况：初学者更适合从基础项目入手，比如协同过滤电影推荐、CTR 预估或简易搜索引擎，先把数据、模型、评估这条主线跑通;有一定经验的人则可以考虑结合深度学习的多任务、语义向量召回，乃至端到端系统与冷启动方案，这类项目同时考验算法与工程能力。把项目按”目标—技术点—数据集—评估指标”四项写清楚，再补上工具与挑战应对，基本就形成了一份可执行的选题说明。</p>
+<p>作为问答记录，这份建议的价值在于给出了一张”搜广推项目地图”:推荐方向从协同过滤到 CTR 再到多任务，广告方向从竞价机制到定向投放，搜索方向从倒排索引到向量召回，最后由端到端系统和冷启动收口。它只提供方向，具体代码和实施方案原文表示可以按需进一步展开。</p>
+<p>原文最后还交代了这套建议的输出组织方式：分门别类列出不同领域的项目想法，每个项目写明目标、技术点、数据集与评估指标，并额外补充常用工具和应对挑战的方法，方便读者按自身情况选择、形成清晰的实施路径。若需要某个方向的详细方案或具体代码，可以再进一步提出。这也提示我们，使用这类问答记录时要把它当”选题清单”而非”实施方案”:真正决定项目质量的，仍是自己把特征工程、调参、AB 测试和部署这些细节做扎实。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/" class="category-chain-item">搜广推</a>
+  
+  
+    <span>></span>
+    
+  <a href="/PresonalWeb/categories/%E6%90%9C%E5%B9%BF%E6%8E%A8/%E9%A1%B9%E7%9B%AE%E9%80%89%E9%A2%98/" class="category-chain-item">项目选题</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/PresonalWeb/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="print-no-link">#推荐系统</a>
+      
+        <a href="/PresonalWeb/tags/%E9%A1%B9%E7%9B%AE/" class="print-no-link">#项目</a>
+      
+        <a href="/PresonalWeb/tags/DeepSeek/" class="print-no-link">#DeepSeek</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>搜广推项目选题参考：一份 DeepSeek 问答记录</div>
+      <div>https://caijiaxian5355.github.io/PresonalWeb/2026/11/22/deepseek-project-ideas/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Cai Jiaxian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/llm-language-model-basics/" title="语言模型基础：从 n-grams 到 Transformer">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">语言模型基础：从 n-grams 到 Transformer</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/PresonalWeb/2026/11/22/fm-model/" title="FM 模型：稀疏场景下的特征交叉">
+                        <span class="hidden-mobile">FM 模型：稀疏场景下的特征交叉</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/PresonalWeb/assets/static/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/PresonalWeb/assets/static/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/PresonalWeb/assets/static/jquery.min.js" ></script>
+<script  src="/PresonalWeb/assets/static/js/bootstrap.min.js" ></script>
+<script  src="/PresonalWeb/js/events.js" ></script>
+<script  src="/PresonalWeb/js/plugins.js" ></script>
+
+
+  <script  src="/PresonalWeb/assets/static/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/PresonalWeb/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=/PresonalWeb/assets/static/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/PresonalWeb/assets/static/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/PresonalWeb/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/PresonalWeb/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
